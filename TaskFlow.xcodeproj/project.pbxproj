@@ -1,0 +1,683 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		07EC01EC5570BE13234FA52E /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24A8F042C454FC42A9F6DC5D /* HomeView.swift */; };
+		277FA2B95A96C62A065B1517 /* AddTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98BD4AE8F5F141BD59AD7D4E /* AddTaskView.swift */; };
+		349DBE6F96C3B9CDBFC16449 /* Task.swift in Sources */ = {isa = PBXBuildFile; fileRef = D522D2ABDB8A186B2DDAF4F3 /* Task.swift */; };
+		3CC307D9700E91DF2D56A1D4 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BC759420D158D992ED4EE3 /* SplashView.swift */; };
+		5536F567E324939095BAEFDC /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE8003E592DB562F21D27DD2 /* ProfileView.swift */; };
+		584B01E90216A6851D3264D5 /* NotificationHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26C7A6F8C720283F98D6016C /* NotificationHelper.swift */; };
+		77B51B20BDC6641E1683F97D /* TaskFlowWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 094B20080017728536803A3F /* TaskFlowWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8C8F74929EC82B7397B1D0DC /* TaskFlowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCA763C8691777376935C1E1 /* TaskFlowApp.swift */; };
+		985BCE87F26D7100DE273FB0 /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BFDB5FC5469A55D66B94A45 /* CalendarView.swift */; };
+		9FD068B062AD567534AE90A3 /* AppStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B971A3D411C5E122C6D0EEF /* AppStrings.swift */; };
+		A0102A81AC9A75F07578A74C /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F524FA2EE3567879E862FAFA /* Extensions.swift */; };
+		A26D8715B2A9BA04F127C336 /* SwipeableTaskRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63DBC8B69EBF3ACB0D30F5D8 /* SwipeableTaskRow.swift */; };
+		A66B3A43AADEEB15354B66D5 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B6E4D3DACE63A651779A011 /* AppColors.swift */; };
+		ABD1C94478884D03BDEF005A /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7C81996B84C79538E34A1F9A /* SwiftUI.framework */; };
+		ACE2128591F2C29CA1DA82BA /* TaskViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B960712EB4A3F9ED1ED3AF9B /* TaskViewModel.swift */; };
+		B7D6706D5D83A787514EA753 /* TaskFlowWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B080700DC7FCB0D02C4E6FD3 /* TaskFlowWidget.swift */; };
+		BC21549AB81ADE9E4D38F516 /* CircularProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88FFC228ECFD14F39C5B70A4 /* CircularProgress.swift */; };
+		BD667D271026B94D5F041F11 /* NotificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AAC5312B4852956C18ACD3F /* NotificationView.swift */; };
+		C0971B07F5A2D043B4A540AC /* ProfileSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 742CD3A1E6BD9FF40FAA3B66 /* ProfileSetupView.swift */; };
+		CB70E9B8A8413A09CA89CFA4 /* CustomBottomNav.swift in Sources */ = {isa = PBXBuildFile; fileRef = F401E2F2DD0A84E9837C8003 /* CustomBottomNav.swift */; };
+		CE8915B81A7D94B17D927390 /* TasksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D2EB99AB955CF415839FF21 /* TasksView.swift */; };
+		D4ED9C99E000D227B2C78BD3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D1811F189551CF202B03C56C /* Assets.xcassets */; };
+		D9E6E230B8D4DD6B946D2FF5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EFAB26100F323CC9EEC650C /* ContentView.swift */; };
+		F79995A59037B1EF4F45C52B /* WheelTimePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E4146DF7407A5AE1CB3266D /* WheelTimePicker.swift */; };
+		FA5F3CD801F6F83197F6D721 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01DEC5E26983D53F9D2E53F9 /* WidgetKit.framework */; };
+		FE8BC62115C43380DC77B502 /* TaskItemCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45F06491A78203D78997641F /* TaskItemCard.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B049C481CFB76357B39D7A83 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 459B1CC7F4080FE20BFFA295 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 82DD59315FFDFD4DD3B225F2;
+			remoteInfo = TaskFlowWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		26307A536872AB83462636F8 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				77B51B20BDC6641E1683F97D /* TaskFlowWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		01DEC5E26983D53F9D2E53F9 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		094B20080017728536803A3F /* TaskFlowWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TaskFlowWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		09AE62E98FA111629360AB0D /* TaskFlow.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TaskFlow.entitlements; sourceTree = "<group>"; };
+		0D2EB99AB955CF415839FF21 /* TasksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasksView.swift; sourceTree = "<group>"; };
+		1BFDB5FC5469A55D66B94A45 /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
+		24A8F042C454FC42A9F6DC5D /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		26C7A6F8C720283F98D6016C /* NotificationHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationHelper.swift; sourceTree = "<group>"; };
+		2AAC5312B4852956C18ACD3F /* NotificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationView.swift; sourceTree = "<group>"; };
+		2EFAB26100F323CC9EEC650C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		3A09B08CE838DDE26CFB0B56 /* TaskFlowWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TaskFlowWidget.entitlements; sourceTree = "<group>"; };
+		42EB3C767F279BE3B892BABE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		45F06491A78203D78997641F /* TaskItemCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskItemCard.swift; sourceTree = "<group>"; };
+		63DBC8B69EBF3ACB0D30F5D8 /* SwipeableTaskRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeableTaskRow.swift; sourceTree = "<group>"; };
+		6B971A3D411C5E122C6D0EEF /* AppStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStrings.swift; sourceTree = "<group>"; };
+		6E4146DF7407A5AE1CB3266D /* WheelTimePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelTimePicker.swift; sourceTree = "<group>"; };
+		742CD3A1E6BD9FF40FAA3B66 /* ProfileSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileSetupView.swift; sourceTree = "<group>"; };
+		7C81996B84C79538E34A1F9A /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		88FFC228ECFD14F39C5B70A4 /* CircularProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularProgress.swift; sourceTree = "<group>"; };
+		98BD4AE8F5F141BD59AD7D4E /* AddTaskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTaskView.swift; sourceTree = "<group>"; };
+		9B6E4D3DACE63A651779A011 /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
+		9DE882F15158CDB02827105A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B080700DC7FCB0D02C4E6FD3 /* TaskFlowWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskFlowWidget.swift; sourceTree = "<group>"; };
+		B960712EB4A3F9ED1ED3AF9B /* TaskViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskViewModel.swift; sourceTree = "<group>"; };
+		BE8003E592DB562F21D27DD2 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		D1811F189551CF202B03C56C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D522D2ABDB8A186B2DDAF4F3 /* Task.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Task.swift; sourceTree = "<group>"; };
+		E6FF2BD4A15C028AD24D7738 /* TaskFlow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TaskFlow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F401E2F2DD0A84E9837C8003 /* CustomBottomNav.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomBottomNav.swift; sourceTree = "<group>"; };
+		F524FA2EE3567879E862FAFA /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		F6BC759420D158D992ED4EE3 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		FCA763C8691777376935C1E1 /* TaskFlowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskFlowApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0DDC2C8960E9C4741DE023B2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FA5F3CD801F6F83197F6D721 /* WidgetKit.framework in Frameworks */,
+				ABD1C94478884D03BDEF005A /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		004B4C54997B996C4DF822A9 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				88FFC228ECFD14F39C5B70A4 /* CircularProgress.swift */,
+				F401E2F2DD0A84E9837C8003 /* CustomBottomNav.swift */,
+				63DBC8B69EBF3ACB0D30F5D8 /* SwipeableTaskRow.swift */,
+				45F06491A78203D78997641F /* TaskItemCard.swift */,
+				6E4146DF7407A5AE1CB3266D /* WheelTimePicker.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		15AE1EB6A0DEF679A9C46D7E /* AddTask */ = {
+			isa = PBXGroup;
+			children = (
+				98BD4AE8F5F141BD59AD7D4E /* AddTaskView.swift */,
+			);
+			path = AddTask;
+			sourceTree = "<group>";
+		};
+		207E24C944C19F44134D97F7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E6FF2BD4A15C028AD24D7738 /* TaskFlow.app */,
+				094B20080017728536803A3F /* TaskFlowWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2B257A3AF0F1C0467A9133C5 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				7C81996B84C79538E34A1F9A /* SwiftUI.framework */,
+				01DEC5E26983D53F9D2E53F9 /* WidgetKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		2EB9C66581AE0D020C3E6E99 /* TaskFlow */ = {
+			isa = PBXGroup;
+			children = (
+				09AE62E98FA111629360AB0D /* TaskFlow.entitlements */,
+				4B6E0D3A117608983F6AB524 /* App */,
+				004B4C54997B996C4DF822A9 /* Components */,
+				589CD664CB1E95ED83817FC7 /* Data */,
+				5A70153EA0B07D525EC993FE /* Models */,
+				4D2616B4285563B7490E9D7B /* Resources */,
+				4A678967C7253A38E629D18F /* Utils */,
+				754FC95552C4E554EFCD006F /* ViewModels */,
+				8D5D3B6803DBB4801307D62D /* Views */,
+			);
+			path = TaskFlow;
+			sourceTree = "<group>";
+		};
+		4A678967C7253A38E629D18F /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				9B6E4D3DACE63A651779A011 /* AppColors.swift */,
+				6B971A3D411C5E122C6D0EEF /* AppStrings.swift */,
+				F524FA2EE3567879E862FAFA /* Extensions.swift */,
+				26C7A6F8C720283F98D6016C /* NotificationHelper.swift */,
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
+		4B6E0D3A117608983F6AB524 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2EFAB26100F323CC9EEC650C /* ContentView.swift */,
+				FCA763C8691777376935C1E1 /* TaskFlowApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		4D2616B4285563B7490E9D7B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D1811F189551CF202B03C56C /* Assets.xcassets */,
+				9DE882F15158CDB02827105A /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		589CD664CB1E95ED83817FC7 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		5A2D11AFA4CD7686AEC41199 /* Calendar */ = {
+			isa = PBXGroup;
+			children = (
+				1BFDB5FC5469A55D66B94A45 /* CalendarView.swift */,
+			);
+			path = Calendar;
+			sourceTree = "<group>";
+		};
+		5A70153EA0B07D525EC993FE /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				D522D2ABDB8A186B2DDAF4F3 /* Task.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		6151D1F004CEEEED12C57DE5 /* TaskFlowWidget */ = {
+			isa = PBXGroup;
+			children = (
+				42EB3C767F279BE3B892BABE /* Info.plist */,
+				3A09B08CE838DDE26CFB0B56 /* TaskFlowWidget.entitlements */,
+				B080700DC7FCB0D02C4E6FD3 /* TaskFlowWidget.swift */,
+			);
+			path = TaskFlowWidget;
+			sourceTree = "<group>";
+		};
+		754FC95552C4E554EFCD006F /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				B960712EB4A3F9ED1ED3AF9B /* TaskViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		8D5D3B6803DBB4801307D62D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				15AE1EB6A0DEF679A9C46D7E /* AddTask */,
+				5A2D11AFA4CD7686AEC41199 /* Calendar */,
+				ECBDA044AE60E2AACB5146AE /* Home */,
+				9ADD58DFE9A0B268749F47AC /* Notifications */,
+				F812FDFCEF188CD0DA0952EA /* Profile */,
+				BE0CDB9E048A64F972885723 /* ProfileSetup */,
+				BDDCA77D3040ACA20088921E /* Splash */,
+				E4241FCC9E55C3E43D561EE0 /* Tasks */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		9ADD58DFE9A0B268749F47AC /* Notifications */ = {
+			isa = PBXGroup;
+			children = (
+				2AAC5312B4852956C18ACD3F /* NotificationView.swift */,
+			);
+			path = Notifications;
+			sourceTree = "<group>";
+		};
+		BDDCA77D3040ACA20088921E /* Splash */ = {
+			isa = PBXGroup;
+			children = (
+				F6BC759420D158D992ED4EE3 /* SplashView.swift */,
+			);
+			path = Splash;
+			sourceTree = "<group>";
+		};
+		BE0CDB9E048A64F972885723 /* ProfileSetup */ = {
+			isa = PBXGroup;
+			children = (
+				742CD3A1E6BD9FF40FAA3B66 /* ProfileSetupView.swift */,
+			);
+			path = ProfileSetup;
+			sourceTree = "<group>";
+		};
+		E4241FCC9E55C3E43D561EE0 /* Tasks */ = {
+			isa = PBXGroup;
+			children = (
+				0D2EB99AB955CF415839FF21 /* TasksView.swift */,
+			);
+			path = Tasks;
+			sourceTree = "<group>";
+		};
+		EA5549F0888D0EB8D063E2AB = {
+			isa = PBXGroup;
+			children = (
+				2EB9C66581AE0D020C3E6E99 /* TaskFlow */,
+				6151D1F004CEEEED12C57DE5 /* TaskFlowWidget */,
+				2B257A3AF0F1C0467A9133C5 /* Frameworks */,
+				207E24C944C19F44134D97F7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		ECBDA044AE60E2AACB5146AE /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				24A8F042C454FC42A9F6DC5D /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		F812FDFCEF188CD0DA0952EA /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				BE8003E592DB562F21D27DD2 /* ProfileView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		82DD59315FFDFD4DD3B225F2 /* TaskFlowWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F377A2462A260165B6794BBC /* Build configuration list for PBXNativeTarget "TaskFlowWidget" */;
+			buildPhases = (
+				9BF3DD5293C369D7230A517A /* Sources */,
+				0DDC2C8960E9C4741DE023B2 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TaskFlowWidget;
+			packageProductDependencies = (
+			);
+			productName = TaskFlowWidget;
+			productReference = 094B20080017728536803A3F /* TaskFlowWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		8EB882D1DD71FB7B601277B7 /* TaskFlow */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 700F8A9F5C77845F169ADC30 /* Build configuration list for PBXNativeTarget "TaskFlow" */;
+			buildPhases = (
+				B5D61055E5668D749507AAB3 /* Sources */,
+				43FF09B7902C461C03BC307F /* Resources */,
+				26307A536872AB83462636F8 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2DA9CD01D4AD1FE92BBC3DE0 /* PBXTargetDependency */,
+			);
+			name = TaskFlow;
+			packageProductDependencies = (
+			);
+			productName = TaskFlow;
+			productReference = E6FF2BD4A15C028AD24D7738 /* TaskFlow.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		459B1CC7F4080FE20BFFA295 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 364E626E1155324FDBAD76FB /* Build configuration list for PBXProject "TaskFlow" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = EA5549F0888D0EB8D063E2AB;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 207E24C944C19F44134D97F7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8EB882D1DD71FB7B601277B7 /* TaskFlow */,
+				82DD59315FFDFD4DD3B225F2 /* TaskFlowWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		43FF09B7902C461C03BC307F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D4ED9C99E000D227B2C78BD3 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9BF3DD5293C369D7230A517A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B7D6706D5D83A787514EA753 /* TaskFlowWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B5D61055E5668D749507AAB3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				277FA2B95A96C62A065B1517 /* AddTaskView.swift in Sources */,
+				A66B3A43AADEEB15354B66D5 /* AppColors.swift in Sources */,
+				9FD068B062AD567534AE90A3 /* AppStrings.swift in Sources */,
+				985BCE87F26D7100DE273FB0 /* CalendarView.swift in Sources */,
+				BC21549AB81ADE9E4D38F516 /* CircularProgress.swift in Sources */,
+				D9E6E230B8D4DD6B946D2FF5 /* ContentView.swift in Sources */,
+				CB70E9B8A8413A09CA89CFA4 /* CustomBottomNav.swift in Sources */,
+				A0102A81AC9A75F07578A74C /* Extensions.swift in Sources */,
+				07EC01EC5570BE13234FA52E /* HomeView.swift in Sources */,
+				584B01E90216A6851D3264D5 /* NotificationHelper.swift in Sources */,
+				BD667D271026B94D5F041F11 /* NotificationView.swift in Sources */,
+				C0971B07F5A2D043B4A540AC /* ProfileSetupView.swift in Sources */,
+				5536F567E324939095BAEFDC /* ProfileView.swift in Sources */,
+				3CC307D9700E91DF2D56A1D4 /* SplashView.swift in Sources */,
+				A26D8715B2A9BA04F127C336 /* SwipeableTaskRow.swift in Sources */,
+				349DBE6F96C3B9CDBFC16449 /* Task.swift in Sources */,
+				8C8F74929EC82B7397B1D0DC /* TaskFlowApp.swift in Sources */,
+				FE8BC62115C43380DC77B502 /* TaskItemCard.swift in Sources */,
+				ACE2128591F2C29CA1DA82BA /* TaskViewModel.swift in Sources */,
+				CE8915B81A7D94B17D927390 /* TasksView.swift in Sources */,
+				F79995A59037B1EF4F45C52B /* WheelTimePicker.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2DA9CD01D4AD1FE92BBC3DE0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 82DD59315FFDFD4DD3B225F2 /* TaskFlowWidget */;
+			targetProxy = B049C481CFB76357B39D7A83 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0524130D7C6D7A54FC5419DD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = TaskFlowWidget/TaskFlowWidget.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = KC4AHW89F6;
+				INFOPLIST_FILE = TaskFlowWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vnresource.taskflow.widget;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7A5B40EC06AF21E16E18B799 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = TaskFlowWidget/TaskFlowWidget.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = KC4AHW89F6;
+				INFOPLIST_FILE = TaskFlowWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vnresource.taskflow.widget;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CA1325731EBDDEC32DE0E166 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TaskFlow/TaskFlow.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = KC4AHW89F6;
+				INFOPLIST_FILE = TaskFlow/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.vnresource.taskflow;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CDCC9F8ED6B54C9683905AD3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TaskFlow/TaskFlow.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = KC4AHW89F6;
+				INFOPLIST_FILE = TaskFlow/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.vnresource.taskflow;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D85F6240A131663417FB339A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Cần camera để chụp ảnh đại diện";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Cần truy cập thư viện ảnh để chọn ảnh đại diện";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E4BE12C86481E4E124DD8A49 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Cần camera để chụp ảnh đại diện";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Cần truy cập thư viện ảnh để chọn ảnh đại diện";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		364E626E1155324FDBAD76FB /* Build configuration list for PBXProject "TaskFlow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E4BE12C86481E4E124DD8A49 /* Debug */,
+				D85F6240A131663417FB339A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		700F8A9F5C77845F169ADC30 /* Build configuration list for PBXNativeTarget "TaskFlow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CDCC9F8ED6B54C9683905AD3 /* Debug */,
+				CA1325731EBDDEC32DE0E166 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F377A2462A260165B6794BBC /* Build configuration list for PBXNativeTarget "TaskFlowWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A5B40EC06AF21E16E18B799 /* Debug */,
+				0524130D7C6D7A54FC5419DD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 459B1CC7F4080FE20BFFA295 /* Project object */;
+}

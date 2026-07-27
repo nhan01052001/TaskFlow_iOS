@@ -10,6 +10,8 @@ struct ContentView: View {
     @State private var showNotifications = false
     @State private var showAddSpending = false
     @EnvironmentObject var spendingViewModel: SpendingViewModel
+    @EnvironmentObject var chatViewModel: ChatViewModel
+    @State private var showChat = false
 
     var body: some View {
         Group {
@@ -77,6 +79,8 @@ struct ContentView: View {
                 showAddSpending: $showAddSpending,
                 taskViewModel: viewModel
             )
+
+            ChatBubbleView(showChat: $showChat)
         }
         .ignoresSafeArea(.keyboard)
         .sheet(isPresented: $showAddTask, onDismiss: { viewModel.resetForm() }) {
@@ -87,6 +91,9 @@ struct ContentView: View {
         }
         .sheet(isPresented: $showNotifications) {
             NotificationView(viewModel: viewModel)
+        }
+        .fullScreenCover(isPresented: $showChat) {
+            ChatView(viewModel: chatViewModel)
         }
         .onOpenURL { url in
             if url.scheme == "taskflow", url.host == "addtask" {

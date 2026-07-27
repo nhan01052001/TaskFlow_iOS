@@ -12,7 +12,7 @@ struct TaskFlowApp: App {
                 .environmentObject(localization)
                 .environmentObject(categoryManager)
         }
-        .modelContainer(for: [Task.self, SpendingTransaction.self, CustomCategoryRecord.self])
+        .modelContainer(for: [Task.self, SpendingTransaction.self, CustomCategoryRecord.self, ChatMessage.self])
     }
 }
 
@@ -33,13 +33,20 @@ struct AppContainerView: View {
 struct AppRootView: View {
     @StateObject private var viewModel: TaskViewModel
     @StateObject private var spendingViewModel: SpendingViewModel
+    @StateObject private var chatViewModel: ChatViewModel
     @EnvironmentObject var localization: LocalizationManager
 
     init(modelContext: ModelContext) {
-        _viewModel = StateObject(wrappedValue: TaskViewModel(modelContext: modelContext))
-        _spendingViewModel = StateObject(
-            wrappedValue: SpendingViewModel(repository: SDSpendingRepository(context: modelContext))
-        )
+        let taskVM = TaskViewModel(modelContext: modelContext)
+        let spendingVM = SpendingViewModel(repository: SDSpendingRepository(context: modelContext))
+        _viewModel = StateObject(wrappedValue: taskVM)
+        _spendingViewModel = StateObject(wrappedValue: spendingVM)
+        _chatViewModel = StateObject(wrappedValue: ChatViewModel(
+            repository: SDChatRepository(context: modelContext),
+            taskViewModel: taskVM,
+            spendingViewModel: spendingVM,
+            localization: LocalizationManager.shared
+        ))
     }
 
     var body: some View {
@@ -47,5 +54,6 @@ struct AppRootView: View {
             .preferredColorScheme(viewModel.isDarkMode ? .dark : .light)
             .environmentObject(viewModel)
             .environmentObject(spendingViewModel)
+            .environmentObject(chatViewModel)
     }
 }

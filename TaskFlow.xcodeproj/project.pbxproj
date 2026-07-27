@@ -36,6 +36,7 @@
 		349DBE6F96C3B9CDBFC16449 /* Task.swift in Sources */ = {isa = PBXBuildFile; fileRef = D522D2ABDB8A186B2DDAF4F3 /* Task.swift */; };
 		3CC307D9700E91DF2D56A1D4 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BC759420D158D992ED4EE3 /* SplashView.swift */; };
 		400A91E9C4F588C32350398B /* GlobalFAB.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCA4C2A762D3288804078682 /* GlobalFAB.swift */; };
+		8DDF86E95056BE34FE3F88FE /* ChatBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13CE43640BA56C2ABCA1BD5D /* ChatBubbleView.swift */; };
 		427B3094CE2E10BE8D337165 /* SpendingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1519090096418149D6ADB946 /* SpendingViewModel.swift */; };
 		4BB03E2D43FAE1F422881B47 /* TaskDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 864A2A299E0276942454B5C3 /* TaskDetailView.swift */; };
 		54B0957B8C42B16882B01635 /* AmountExtractorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 305555EBC9BA3DD97604DAAE /* AmountExtractorTests.swift */; };
@@ -171,6 +172,7 @@
 		D522D2ABDB8A186B2DDAF4F3 /* Task.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Task.swift; sourceTree = "<group>"; };
 		DC11A8EC5B80A6E6BDE81295 /* SwiftDataRepositories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataRepositories.swift; sourceTree = "<group>"; };
 		DCA4C2A762D3288804078682 /* GlobalFAB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalFAB.swift; sourceTree = "<group>"; };
+		13CE43640BA56C2ABCA1BD5D /* ChatBubbleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatBubbleView.swift; sourceTree = "<group>"; };
 		E6FF2BD4A15C028AD24D7738 /* TaskFlow.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TaskFlow.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E92DA0D08316CFF75AAF1FB0 /* TaskFlowTestsPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskFlowTestsPlaceholder.swift; sourceTree = "<group>"; };
 		F401E2F2DD0A84E9837C8003 /* CustomBottomNav.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomBottomNav.swift; sourceTree = "<group>"; };
@@ -198,6 +200,7 @@
 			isa = PBXGroup;
 			children = (
 				88FFC228ECFD14F39C5B70A4 /* CircularProgress.swift */,
+				13CE43640BA56C2ABCA1BD5D /* ChatBubbleView.swift */,
 				F401E2F2DD0A84E9837C8003 /* CustomBottomNav.swift */,
 				DCA4C2A762D3288804078682 /* GlobalFAB.swift */,
 				63DBC8B69EBF3ACB0D30F5D8 /* SwipeableTaskRow.swift */,
@@ -662,6 +665,7 @@
 				CB70E9B8A8413A09CA89CFA4 /* CustomBottomNav.swift in Sources */,
 				A0102A81AC9A75F07578A74C /* Extensions.swift in Sources */,
 				400A91E9C4F588C32350398B /* GlobalFAB.swift in Sources */,
+				8DDF86E95056BE34FE3F88FE /* ChatBubbleView.swift in Sources */,
 				07EC01EC5570BE13234FA52E /* HomeView.swift in Sources */,
 				2213EE3A028560A9B13E36E3 /* MigrationManager.swift in Sources */,
 				584B01E90216A6851D3264D5 /* NotificationHelper.swift in Sources */,

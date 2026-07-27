@@ -1,0 +1,44 @@
+import Foundation
+
+enum IntentKind {
+    case createTask, createSpending, queryTasksToday, querySpending, faq, unknown
+}
+
+struct MatchedIntent {
+    let kind: IntentKind
+    let faqEntry: ChatFAQEntry?
+}
+
+struct IntentRule {
+    let kind: IntentKind
+    let vi: [String]
+    let en: [String]
+}
+
+enum ChatIntentRules {
+    /// Order matters: interrogative "query" phrasing is checked before imperative
+    /// "create" phrasing, because a query like "chi tiêu tháng này bao nhiêu" would
+    /// otherwise falsely match the createSpending rule's "chi " keyword.
+    static let orderedRules: [IntentRule] = [
+        IntentRule(
+            kind: .queryTasksToday,
+            vi: ["có việc gì", "làm gì hôm nay", "việc hôm nay"],
+            en: ["what's on today", "tasks today", "today's tasks", "what do i have today"]
+        ),
+        IntentRule(
+            kind: .querySpending,
+            vi: ["bao nhiêu", "nhiều nhất", "tiêu gì"],
+            en: ["how much", "spending this", "most on"]
+        ),
+        IntentRule(
+            kind: .createTask,
+            vi: ["thêm việc", "thêm công việc", "tạo việc", "tạo công việc", "nhắc tôi"],
+            en: ["add task", "create task", "remind me to"]
+        ),
+        IntentRule(
+            kind: .createSpending,
+            vi: ["chi ", "tiêu ", "mua ", "trả "],
+            en: ["spent", "i paid", "bought"]
+        ),
+    ]
+}

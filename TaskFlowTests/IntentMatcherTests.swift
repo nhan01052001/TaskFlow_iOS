@@ -1,0 +1,46 @@
+import XCTest
+@testable import TaskFlow
+
+final class IntentMatcherTests: XCTestCase {
+    func testCreateTaskVietnamese() {
+        XCTAssertEqual(IntentMatcher.match("thêm việc học bài lúc 8h tối mai").kind, .createTask)
+    }
+
+    func testCreateTaskEnglish() {
+        XCTAssertEqual(IntentMatcher.match("add task study tomorrow 8pm").kind, .createTask)
+    }
+
+    func testCreateSpendingVietnamese() {
+        XCTAssertEqual(IntentMatcher.match("chi 50k ăn sáng").kind, .createSpending)
+    }
+
+    func testCreateSpendingEnglish() {
+        XCTAssertEqual(IntentMatcher.match("spent 50k on breakfast").kind, .createSpending)
+    }
+
+    func testQueryTasksToday() {
+        XCTAssertEqual(IntentMatcher.match("hôm nay có việc gì").kind, .queryTasksToday)
+    }
+
+    func testQueryTasksTodayEnglish() {
+        XCTAssertEqual(IntentMatcher.match("what's on today").kind, .queryTasksToday)
+    }
+
+    func testQuerySpendingDoesNotFalsePositiveAsCreateSpending() {
+        XCTAssertEqual(IntentMatcher.match("tháng này tiêu gì nhiều nhất").kind, .querySpending)
+    }
+
+    func testQuerySpendingEnglish() {
+        XCTAssertEqual(IntentMatcher.match("how much did i spend today").kind, .querySpending)
+    }
+
+    func testFAQMatch() {
+        let result = IntentMatcher.match("làm sao để đổi ngôn ngữ")
+        XCTAssertEqual(result.kind, .faq)
+        XCTAssertNotNil(result.faqEntry)
+    }
+
+    func testUnknownFallback() {
+        XCTAssertEqual(IntentMatcher.match("xyz random gibberish 123").kind, .unknown)
+    }
+}

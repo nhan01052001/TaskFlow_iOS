@@ -120,6 +120,16 @@ class TaskViewModel: ObservableObject {
         fetchTasks()
     }
 
+    @discardableResult
+    func quickAddTask(title: String, category: String, priority: String, dueDate: Date, timeStr: String, notes: String = "") -> Task {
+        let task = Task(title: title, category: category, priority: priority, dueDate: dueDate.startOfDay, timeStr: timeStr, notes: notes)
+        modelContext.insert(task)
+        saveContext()
+        NotificationHelper.shared.scheduleNotification(for: task, offsetMinutes: notificationOffset)
+        fetchTasks()
+        return task
+    }
+
     func saveTask() {
         if let editing = editingTask {
             editing.title = formTitle

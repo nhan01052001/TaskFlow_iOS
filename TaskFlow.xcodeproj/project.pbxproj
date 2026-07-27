@@ -22,7 +22,11 @@
 		0C4B098E08FD4EECB6407A43 /* ChatFAQData.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA486707C8DD443498FD402E /* ChatFAQData.swift */; };
 		D4C84DFF405DC238DF9DC362 /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE037CFD0D1496E4A6F0FB2C /* ChatMessage.swift */; };
 		C5A94CCDA192420CB7997D28 /* IntentMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEC3EA4BE8A04720BF31ACC0 /* IntentMatcher.swift */; };
+		26D3A412F87A4FCCA3784937 /* ChatTitleCleaner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C205081262F4738AE06E95F /* ChatTitleCleaner.swift */; };
+		064C6EDE11B548A6A2252441 /* ChatIntentHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11864B2AF9B24022B8DADB61 /* ChatIntentHandler.swift */; };
 		D6906F2513C84ABE8827B54F /* IntentMatcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7AD1FB3AE549E594C18CA0 /* IntentMatcherTests.swift */; };
+		656E9F3BA3F4405EA17D704D /* ChatTitleCleanerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA3967C221644DDAAF6B20E /* ChatTitleCleanerTests.swift */; };
+		F6996F6C154D457587E219C7 /* ChatIntentHandlerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0532D34E25437B91BBBA3B /* ChatIntentHandlerTests.swift */; };
 		04FF953EA0D348189A376906 /* DateTimeExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE7284560D1475C854DCA40 /* DateTimeExtractor.swift */; };
 		9D1D58F298A04B12B810DA9A /* DateTimeExtractorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED69FFDD20EE40CEAF600F62 /* DateTimeExtractorTests.swift */; };
 		349DBE6F96C3B9CDBFC16449 /* Task.swift in Sources */ = {isa = PBXBuildFile; fileRef = D522D2ABDB8A186B2DDAF4F3 /* Task.swift */; };
@@ -124,6 +128,10 @@
 		AE037CFD0D1496E4A6F0FB2C /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
 		BEC3EA4BE8A04720BF31ACC0 /* IntentMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentMatcher.swift; sourceTree = "<group>"; };
 		8B7AD1FB3AE549E594C18CA0 /* IntentMatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentMatcherTests.swift; sourceTree = "<group>"; };
+		6C205081262F4738AE06E95F /* ChatTitleCleaner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTitleCleaner.swift; sourceTree = "<group>"; };
+		11864B2AF9B24022B8DADB61 /* ChatIntentHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatIntentHandler.swift; sourceTree = "<group>"; };
+		BAA3967C221644DDAAF6B20E /* ChatTitleCleanerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTitleCleanerTests.swift; sourceTree = "<group>"; };
+		5E0532D34E25437B91BBBA3B /* ChatIntentHandlerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatIntentHandlerTests.swift; sourceTree = "<group>"; };
 		8FE7284560D1475C854DCA40 /* DateTimeExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateTimeExtractor.swift; sourceTree = "<group>"; };
 		ED69FFDD20EE40CEAF600F62 /* DateTimeExtractorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateTimeExtractorTests.swift; sourceTree = "<group>"; };
 		42EB3C767F279BE3B892BABE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -379,6 +387,8 @@
 			BEC3EA4BE8A04720BF31ACC0 /* IntentMatcher.swift */,
 				8FE7284560D1475C854DCA40 /* DateTimeExtractor.swift */,
 				C268B7F00CD127B67277D1E6 /* TextNormalizer.swift */,
+				6C205081262F4738AE06E95F /* ChatTitleCleaner.swift */,
+				11864B2AF9B24022B8DADB61 /* ChatIntentHandler.swift */,
 			);
 			path = Chat;
 			sourceTree = "<group>";
@@ -452,6 +462,8 @@
 				ED69FFDD20EE40CEAF600F62 /* DateTimeExtractorTests.swift */,
 				E92DA0D08316CFF75AAF1FB0 /* TaskFlowTestsPlaceholder.swift */,
 				F93CD75C9B48839AF86173EB /* TextNormalizerTests.swift */,
+				BAA3967C221644DDAAF6B20E /* ChatTitleCleanerTests.swift */,
+				5E0532D34E25437B91BBBA3B /* ChatIntentHandlerTests.swift */,
 			);
 			path = TaskFlowTests;
 			sourceTree = "<group>";
@@ -587,6 +599,8 @@
 				9D1D58F298A04B12B810DA9A /* DateTimeExtractorTests.swift in Sources */,
 				7F682BE5D600DA71E31EE0C2 /* TaskFlowTestsPlaceholder.swift in Sources */,
 				10201BB4254F8592B6B4120F /* TextNormalizerTests.swift in Sources */,
+				656E9F3BA3F4405EA17D704D /* ChatTitleCleanerTests.swift in Sources */,
+				F6996F6C154D457587E219C7 /* ChatIntentHandlerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -612,6 +626,8 @@
 			0C4B098E08FD4EECB6407A43 /* ChatFAQData.swift in Sources */,
 			D4C84DFF405DC238DF9DC362 /* ChatMessage.swift in Sources */,
 			C5A94CCDA192420CB7997D28 /* IntentMatcher.swift in Sources */,
+				26D3A412F87A4FCCA3784937 /* ChatTitleCleaner.swift in Sources */,
+				064C6EDE11B548A6A2252441 /* ChatIntentHandler.swift in Sources */,
 				841CCAE5761C511E32CC246E /* AppBackup.swift in Sources */,
 				04FF953EA0D348189A376906 /* DateTimeExtractor.swift in Sources */,
 				A66B3A43AADEEB15354B66D5 /* AppColors.swift in Sources */,

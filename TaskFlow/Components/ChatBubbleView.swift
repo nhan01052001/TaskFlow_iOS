@@ -19,36 +19,56 @@ struct ChatBubbleView: View {
     }
 
     var body: some View {
-        Circle()
-            .fill(Color.tfPrimaryContainer)
-            .frame(width: 56, height: 56)
-            .shadow(color: Color.tfPrimaryContainer.opacity(0.45), radius: 10, x: 0, y: 5)
-            .overlay(
-                Image(systemName: "message.fill")
-                    .font(.system(size: 22))
-                    .foregroundStyle(.white)
-            )
-            .position(x: position.x + dragOffset.width, y: position.y + dragOffset.height)
-            .gesture(
-                DragGesture()
-                    .updating($dragOffset) { value, state, _ in
-                        state = value.translation
-                    }
-                    .onEnded { value in
-                        var newPosition = CGPoint(
-                            x: position.x + value.translation.width,
-                            y: position.y + value.translation.height
-                        )
-                        newPosition.x = min(max(newPosition.x, 28), Self.bounds.width - 28)
-                        newPosition.y = min(max(newPosition.y, 28), Self.bounds.height - 28)
-                        position = newPosition
-                        if let data = try? JSONEncoder().encode(newPosition) {
-                            UserDefaults.standard.set(data, forKey: Self.positionKey)
+        GeometryReader { geometry in
+            Circle()
+                .fill(Color.tfPrimaryContainer)
+                .frame(width: 56, height: 56)
+                .shadow(color: Color.tfPrimaryContainer.opacity(0.45), radius: 10, x: 0, y: 5)
+                .overlay(
+                    Image(systemName: "message.fill")
+                        .font(.system(size: 22))
+                        .foregroundStyle(.white)
+                )
+                .position(x: position.x + dragOffset.width, y: position.y + dragOffset.height)
+                .gesture(
+                    DragGesture()
+                        .updating($dragOffset) { value, state, _ in
+                            state = value.translation
                         }
-                    }
-            )
-            .onTapGesture {
-                showChat = true
-            }
+                        .onEnded { value in
+                            let newPosition = Self.clampedPosition(
+                                current: position,
+                                translation: value.translation,
+                                containerSize: geometry.size
+                            )
+                            position = newPosition
+                            if let data = try? JSONEncoder().encode(newPosition) {
+                                UserDefaults.standard.set(data, forKey: Self.positionKey)
+                            }
+                        }
+                )
+                .onTapGesture {
+                    showChat = true
+                }
+        }
+    }
+
+    /// Clamps the bubble's post-drag position so it stays fully within the
+    /// actual container it is rendered in (as reported by `GeometryReader`),
+    /// rather than the full physical screen — which can be larger than the
+    /// visible container once safe areas / tab bars are accounted for and
+    /// would otherwise let the bubble be dragged off-screen permanently.
+    static func clampedPosition(current: CGPoint, translation: CGSize, containerSize: CGSize) -> CGPoint {
+        var newPosition = CGPoint(
+            x: current.x + translation.width,
+            y: current.y + translation.height
+        )
+        let minX: CGFloat = 28
+        let minY: CGFloat = 28
+        let maxX = max(minX, containerSize.width - 28)
+        let maxY = max(minY, containerSize.height - 28)
+        newPosition.x = min(max(newPosition.x, minX), maxX)
+        newPosition.y = min(max(newPosition.y, minY), maxY)
+        return newPosition
     }
 }

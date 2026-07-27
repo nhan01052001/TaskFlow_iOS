@@ -30,30 +30,44 @@ struct AppContainerView: View {
     }
 }
 
-struct AppRootView: View {
-    @StateObject private var viewModel: TaskViewModel
-    @StateObject private var spendingViewModel: SpendingViewModel
-    @StateObject private var chatViewModel: ChatViewModel
-    @EnvironmentObject var localization: LocalizationManager
+/// Holds the app's top-level ViewModels so `AppRootView` can construct them
+/// exactly once, inside a single `@StateObject`'s autoclosure, instead of
+/// hoisting construction into local `let`s that would otherwise run on every
+/// `AppRootView` re-initialization (which happens whenever its parent
+/// re-renders, not just once on first appearance).
+@MainActor
+final class AppViewModels: ObservableObject {
+    let taskViewModel: TaskViewModel
+    let spendingViewModel: SpendingViewModel
+    let chatViewModel: ChatViewModel
 
     init(modelContext: ModelContext) {
         let taskVM = TaskViewModel(modelContext: modelContext)
         let spendingVM = SpendingViewModel(repository: SDSpendingRepository(context: modelContext))
-        _viewModel = StateObject(wrappedValue: taskVM)
-        _spendingViewModel = StateObject(wrappedValue: spendingVM)
-        _chatViewModel = StateObject(wrappedValue: ChatViewModel(
+        self.taskViewModel = taskVM
+        self.spendingViewModel = spendingVM
+        self.chatViewModel = ChatViewModel(
             repository: SDChatRepository(context: modelContext),
             taskViewModel: taskVM,
             spendingViewModel: spendingVM,
             localization: LocalizationManager.shared
-        ))
+        )
+    }
+}
+
+struct AppRootView: View {
+    @StateObject private var appViewModels: AppViewModels
+    @EnvironmentObject var localization: LocalizationManager
+
+    init(modelContext: ModelContext) {
+        _appViewModels = StateObject(wrappedValue: AppViewModels(modelContext: modelContext))
     }
 
     var body: some View {
-        ContentView(viewModel: viewModel)
-            .preferredColorScheme(viewModel.isDarkMode ? .dark : .light)
-            .environmentObject(viewModel)
-            .environmentObject(spendingViewModel)
-            .environmentObject(chatViewModel)
+        ContentView(viewModel: appViewModels.taskViewModel)
+            .preferredColorScheme(appViewModels.taskViewModel.isDarkMode ? .dark : .light)
+            .environmentObject(appViewModels.taskViewModel)
+            .environmentObject(appViewModels.spendingViewModel)
+            .environmentObject(appViewModels.chatViewModel)
     }
 }

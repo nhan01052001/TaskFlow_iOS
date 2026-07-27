@@ -14,14 +14,26 @@ enum ChatTitleCleaner {
     static func clean(_ text: String) -> String {
         var result = text
         for phrase in triggerPhrases + dateTimePhrases {
-            result = result.replacingOccurrences(of: phrase, with: " ", options: [.caseInsensitive])
+            result = removeWholeWord(phrase, from: result)
         }
         result = result.replacingOccurrences(
-            of: #"\d{1,2}(?:[:h]\d{0,2}|\s*(?:am|pm))"#,
+            of: #"\d{1,2}(?:[:h]\d{0,2}|\s*(?:am|pm)\b)"#,
             with: " ",
             options: [.regularExpression, .caseInsensitive]
         )
         result = result.replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
         return result.trimmingCharacters(in: .whitespacesAndNewlines.union(CharacterSet(charactersIn: ",.")))
+    }
+
+    /// Removes `phrase` only when it appears as a whole word/phrase (word-boundary
+    /// anchored), so bare substring matches like "mai" inside "email" are not
+    /// stripped out of unrelated words.
+    private static func removeWholeWord(_ phrase: String, from text: String) -> String {
+        let escaped = NSRegularExpression.escapedPattern(for: phrase)
+        guard let regex = try? NSRegularExpression(pattern: "\\b\(escaped)\\b", options: [.caseInsensitive]) else {
+            return text
+        }
+        let range = NSRange(text.startIndex..., in: text)
+        return regex.stringByReplacingMatches(in: text, range: range, withTemplate: " ")
     }
 }

@@ -74,6 +74,12 @@ class ChatViewModel: ObservableObject {
         default:
             break
         }
+        // Clear the undo affordance on the message that was just undone so the
+        // Undo button disappears and a second tap can't re-trigger the undo
+        // (and insert a duplicate "Đã hoàn tác." notice) for an entity that no
+        // longer exists.
+        message.actionType = nil
+        message.relatedEntityId = nil
         repository.insert(ChatMessage(text: localization.strings.chatUndone, isFromUser: false))
         repository.save()
         fetchMessages()

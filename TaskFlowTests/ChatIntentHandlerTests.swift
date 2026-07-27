@@ -30,6 +30,19 @@ final class ChatIntentHandlerTests: XCTestCase {
         XCTAssertEqual(taskVM.allTasks.first?.timeStr, "20:00")
     }
 
+    func testCreateTaskWithEmailInTitleIsNotMisdetectedAsTomorrow() throws {
+        let (taskVM, spendingVM) = try makeViewModels()
+        _ = ChatIntentHandler.respond(
+            to: "thêm việc gửi email cho sếp",
+            taskViewModel: taskVM, spendingViewModel: spendingVM,
+            strings: LocalizationManager.shared.strings, language: "vi"
+        )
+        XCTAssertEqual(taskVM.allTasks.count, 1)
+        let task = try XCTUnwrap(taskVM.allTasks.first)
+        XCTAssertEqual(task.title, "gửi email cho sếp")
+        XCTAssertTrue(task.dueDate.isSameDay(as: Date()))
+    }
+
     func testCreateSpendingCreatesNegativeAmountWithCanonicalCategory() throws {
         let (taskVM, spendingVM) = try makeViewModels()
         let reply = ChatIntentHandler.respond(
@@ -62,6 +75,42 @@ final class ChatIntentHandlerTests: XCTestCase {
             strings: LocalizationManager.shared.strings, language: "vi"
         )
         XCTAssertTrue(reply.text.contains("Ngôn ngữ"))
+    }
+
+    func testQuerySpendingReportsTodayTotalAndTopCategory() throws {
+        let (taskVM, spendingVM) = try makeViewModels()
+        spendingVM.addTransaction(SpendingTransaction(title: "Ăn uống", amount: -30_000, category: .food))
+        spendingVM.addTransaction(SpendingTransaction(title: "Di chuyển", amount: -10_000, category: .transport))
+
+        let reply = ChatIntentHandler.respond(
+            to: "hôm nay chi bao nhiêu",
+            taskViewModel: taskVM, spendingViewModel: spendingVM,
+            strings: LocalizationManager.shared.strings, language: "vi"
+        )
+
+        let strings = LocalizationManager.shared.strings
+        XCTAssertTrue(reply.text.contains(strings.periodToday))
+        XCTAssertTrue(reply.text.contains(40_000.0.toCurrency()))
+        XCTAssertTrue(reply.text.contains(SpendingCategory.food.rawValue))
+        XCTAssertTrue(reply.text.contains(30_000.0.toCurrency()))
+    }
+
+    func testQueryTasksTodayListsExistingTask() throws {
+        let (taskVM, spendingVM) = try makeViewModels()
+        _ = taskVM.quickAddTask(
+            title: "Họp nhóm", category: "Công việc", priority: "Thấp",
+            dueDate: Date(), timeStr: "09:00"
+        )
+
+        let reply = ChatIntentHandler.respond(
+            to: "hôm nay có việc gì",
+            taskViewModel: taskVM, spendingViewModel: spendingVM,
+            strings: LocalizationManager.shared.strings, language: "vi"
+        )
+
+        XCTAssertTrue(reply.text.contains("Họp nhóm"))
+        XCTAssertTrue(reply.text.contains("09:00"))
+        XCTAssertNil(reply.actionType)
     }
 
     func testUnknownFallsBackToUnknownReply() throws {

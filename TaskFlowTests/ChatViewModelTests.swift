@@ -43,6 +43,24 @@ final class ChatViewModelTests: XCTestCase {
         XCTAssertEqual(chatVM.messages.last?.text, LocalizationManager.shared.strings.chatUndone)
     }
 
+    func testUndoClearsActionTypeAndIsReentrancySafe() throws {
+        let (chatVM, taskVM, _) = try makeChatViewModel()
+        chatVM.send("thêm việc học bài lúc 8h tối mai")
+        let botMessage = chatVM.messages[1]
+
+        chatVM.undo(botMessage)
+        XCTAssertNil(botMessage.actionType)
+        XCTAssertNil(botMessage.relatedEntityId)
+        XCTAssertEqual(chatVM.messages.count, 3)
+
+        // Invoking undo again on the same (now-cleared) message must be a no-op:
+        // no duplicate "Đã hoàn tác." notice, no crash from deleting an
+        // already-deleted task.
+        chatVM.undo(botMessage)
+        XCTAssertTrue(taskVM.allTasks.isEmpty)
+        XCTAssertEqual(chatVM.messages.count, 3)
+    }
+
     func testIsPremiumUserDefaultsFalse() throws {
         let (chatVM, _, _) = try makeChatViewModel()
         XCTAssertFalse(chatVM.isPremiumUser)

@@ -13,11 +13,23 @@ enum DateTimeExtractor {
 
         if folded.contains("ngay mot") || folded.contains("day after tomorrow") {
             date = cal.date(byAdding: .day, value: 2, to: date) ?? date
-        } else if folded.contains("mai") || folded.contains("tomorrow") {
+        } else if containsWord("mai", in: folded) || containsWord("tomorrow", in: folded) {
             date = cal.date(byAdding: .day, value: 1, to: date) ?? date
         }
 
         return ParsedDateTime(date: date, timeStr: extractTimeStr(from: folded))
+    }
+
+    /// Matches `word` as a whole word (word-boundary anchored) rather than a bare
+    /// substring, so words like "email"/"mail" don't get misdetected as containing
+    /// the date keyword "mai".
+    private static func containsWord(_ word: String, in text: String) -> Bool {
+        let escaped = NSRegularExpression.escapedPattern(for: word)
+        guard let regex = try? NSRegularExpression(pattern: "\\b\(escaped)\\b", options: [.caseInsensitive]) else {
+            return text.contains(word)
+        }
+        let range = NSRange(text.startIndex..., in: text)
+        return regex.firstMatch(in: text, range: range) != nil
     }
 
     private static func extractTimeStr(from foldedText: String) -> String {

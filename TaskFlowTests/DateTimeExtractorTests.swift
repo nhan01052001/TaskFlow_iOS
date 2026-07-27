@@ -42,4 +42,9 @@ final class DateTimeExtractorTests: XCTestCase {
         let result = DateTimeExtractor.extract(from: "họp lúc 20:30", referenceDate: reference)
         XCTAssertEqual(result.timeStr, "20:30")
     }
+
+    func testEmailWordDoesNotTriggerTomorrow() {
+        let result = DateTimeExtractor.extract(from: "thêm việc gửi email cho sếp", referenceDate: reference)
+        XCTAssertTrue(result.date.isSameDay(as: reference))
+    }
 }

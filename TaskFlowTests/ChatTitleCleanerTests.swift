@@ -13,4 +13,12 @@ final class ChatTitleCleanerTests: XCTestCase {
     func testLeavesPlainTitleUntouched() {
         XCTAssertEqual(ChatTitleCleaner.clean("thêm việc gọi điện cho khách"), "gọi điện cho khách")
     }
+
+    func testDoesNotMangleWordContainingMaiSubstring() {
+        XCTAssertEqual(ChatTitleCleaner.clean("thêm việc gửi email cho sếp"), "gửi email cho sếp")
+    }
+
+    func testDoesNotEatLetterAfterAmPmSuffix() {
+        XCTAssertEqual(ChatTitleCleaner.clean("thêm việc 9amazing task"), "9amazing task")
+    }
 }

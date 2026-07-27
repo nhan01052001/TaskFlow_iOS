@@ -45,3 +45,17 @@ final class SDCategoryRepository: CategoryRepository {
 
     func save() { try? context.save() }
 }
+
+final class SDChatRepository: ChatRepository {
+    private let context: ModelContext
+    init(context: ModelContext) { self.context = context }
+
+    func fetchAll() -> [ChatMessage] {
+        let descriptor = FetchDescriptor<ChatMessage>(sortBy: [SortDescriptor(\.createdAt, order: .forward)])
+        return (try? context.fetch(descriptor)) ?? []
+    }
+
+    func insert(_ message: ChatMessage) { context.insert(message) }
+    func delete(_ message: ChatMessage) { context.delete(message) }
+    func save() { try? context.save() }
+}

@@ -19,3 +19,10 @@ protocol CategoryRepository {
     func delete(key: String)
     func save()
 }
+
+protocol ChatRepository {
+    func fetchAll() -> [ChatMessage]
+    func insert(_ message: ChatMessage)
+    func delete(_ message: ChatMessage)
+    func save()
+}

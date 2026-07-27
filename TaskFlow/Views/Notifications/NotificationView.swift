@@ -29,10 +29,10 @@ struct NotificationView: View {
                         emptyState
                     } else {
                         if !todayItems.isEmpty {
-                            notiSection(title: "Hôm nay", items: todayItems)
+                            notiSection(title: strings.today, items: todayItems)
                         }
                         if !olderItems.isEmpty {
-                            notiSection(title: "Trước đó", items: olderItems)
+                            notiSection(title: strings.notiBefore, items: olderItems)
                         }
                         if todayItems.isEmpty && olderItems.isEmpty {
                             upcomingState
@@ -68,7 +68,7 @@ struct NotificationView: View {
 
             VStack(spacing: 0) {
                 ForEach(Array(items.enumerated()), id: \.element.id) { index, task in
-                    NotiItemRow(task: task, colorScheme: colorScheme)
+                    NotiItemRow(task: task, strings: strings, colorScheme: colorScheme)
                     if index < items.count - 1 {
                         Divider()
                             .padding(.leading, 74)
@@ -114,10 +114,10 @@ struct NotificationView: View {
                     .font(.system(size: 32))
                     .foregroundStyle(Color.tfPrimaryContainer.opacity(0.5))
             }
-            Text("Chưa có thông báo")
+            Text(strings.upcomingStateEmpty)
                 .font(.system(size: 18, weight: .semibold))
                 .foregroundStyle(colorScheme == .dark ? .white : Color.tfOnSurface)
-            Text("Các nhắc nhở công việc sẽ hiển thị ở đây")
+            Text(strings.upcomingStateEmptySub)
                 .font(.subheadline)
                 .foregroundStyle(Color.tfOutline)
                 .multilineTextAlignment(.center)
@@ -131,6 +131,7 @@ struct NotificationView: View {
 
 private struct NotiItemRow: View {
     let task: Task
+    let strings: AppStrings
     let colorScheme: ColorScheme
 
     private var isOverdue: Bool {
@@ -156,34 +157,32 @@ private struct NotiItemRow: View {
     }
 
     private var notiTitle: String {
-        if task.isCompleted { return "Hoàn thành nhiệm vụ" }
-        if isOverdue { return "Quá hạn" }
-        return "Nhắc nhở công việc"
+        if task.isCompleted { return strings.notiTaskCompleted }
+        if isOverdue { return strings.notiOverdue }
+        return strings.notiReminder
     }
 
     private var notiDesc: String {
         if task.isCompleted {
-            return "Bạn đã hoàn thành công việc \"\(task.title)\". Tuyệt vời!"
+            return strings.notiCompletedTaskDesc(task.title)
         }
         if isOverdue {
             let days = Calendar.current.dateComponents([.day], from: task.dueDate, to: Date()).day ?? 0
-            return "Công việc \"\(task.title)\" đã quá hạn \(days) ngày."
+            return strings.notiOverdueTaskDesc(task.title, days)
         }
-        let timeHint = task.timeStr.isEmpty ? "chưa đặt giờ" : task.timeStr
-        return "\"\(task.title)\" sẽ bắt đầu lúc \(timeHint). Vui lòng chuẩn bị."
+        let timeHint = task.timeStr.isEmpty ? strings.notiNoTimeSet : task.timeStr
+        return strings.notiUpcomingTaskDesc(task.title, timeHint)
     }
 
     private var timeLabel: String {
         if task.isCompleted {
-            return task.completedTimeStr.flatMap {
-                $0.components(separatedBy: " ").last
-            } ?? ""
+            return task.completedTimeStr ?? ""
         }
         if isOverdue {
             let days = Calendar.current.dateComponents([.day], from: task.dueDate, to: Date()).day ?? 0
-            return "\(days) ngày"
+            return strings.notiOverdueDays(days)
         }
-        return task.timeStr.isEmpty ? "Hôm nay" : task.timeStr
+        return task.timeStr.isEmpty ? strings.today : task.timeStr
     }
 
     private var showDot: Bool {

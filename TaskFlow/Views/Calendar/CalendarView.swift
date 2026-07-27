@@ -259,7 +259,11 @@ struct CalendarDayCell: View {
 struct CalendarTaskRow: View {
     let task: Task
     let onToggle: () -> Void
+    @EnvironmentObject var localization: LocalizationManager
+    @EnvironmentObject var categoryManager: CategoryManager
     @Environment(\.colorScheme) var colorScheme
+
+    private var strings: AppStrings { localization.strings }
 
     var body: some View {
         HStack(spacing: 12) {
@@ -296,12 +300,12 @@ struct CalendarTaskRow: View {
 
             Spacer()
 
-            Text(task.category)
+            Text(strings.localizedCategory(task.category))
                 .font(.caption)
                 .padding(.horizontal, 8)
                 .padding(.vertical, 4)
-                .background(AppTheme.categoryLightColor(task.category))
-                .foregroundStyle(AppTheme.categoryColor(task.category))
+                .background(categoryManager.lightColor(for: task.category))
+                .foregroundStyle(categoryManager.color(for: task.category))
                 .clipShape(Capsule())
         }
         .padding(12)

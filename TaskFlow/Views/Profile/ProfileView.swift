@@ -15,6 +15,7 @@ struct ProfileView: View {
     @State private var showExportShare = false
     @State private var exportURL: URL? = nil
     @State private var showImportPicker = false
+    @State private var showImportError = false
 
     private var strings: AppStrings { localization.strings }
 
@@ -79,7 +80,7 @@ struct ProfileView: View {
                             }
 
                             VStack(alignment: .leading, spacing: 4) {
-                                Text(viewModel.userName.isEmpty ? "Người dùng" : viewModel.userName)
+                                Text(viewModel.userName.isEmpty ? strings.defaultUser : viewModel.userName)
                                     .font(.system(size: 18, weight: .semibold))
                                 if !viewModel.userEmail.isEmpty {
                                     Text(viewModel.userEmail)
@@ -234,14 +235,23 @@ struct ProfileView: View {
                 }
             }
             .fileImporter(isPresented: $showImportPicker, allowedContentTypes: [.json]) { result in
-                if case .success(let url) = result {
-                    guard url.startAccessingSecurityScopedResource() else { return }
-                    defer { url.stopAccessingSecurityScopedResource() }
+                switch result {
+                case .success(let url):
+                    let didStartScoping = url.startAccessingSecurityScopedResource()
+                    defer { if didStartScoping { url.stopAccessingSecurityScopedResource() } }
                     if let data = try? Data(contentsOf: url),
-                       let json = String(data: data, encoding: .utf8) {
-                        viewModel.importFromJSON(json)
+                       let json = String(data: data, encoding: .utf8),
+                       viewModel.importFromJSON(json) {
+                        // imported successfully
+                    } else {
+                        showImportError = true
                     }
+                case .failure:
+                    showImportError = true
                 }
+            }
+            .alert(strings.importError, isPresented: $showImportError) {
+                Button(strings.confirm) {}
             }
         }
     }

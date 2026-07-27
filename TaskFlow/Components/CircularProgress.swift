@@ -5,15 +5,18 @@ struct CircularProgressView: View {
     let done: Int
     let total: Int
     let badge: String
+    @EnvironmentObject var localization: LocalizationManager
+
+    private var strings: AppStrings { localization.strings }
 
     var body: some View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Công việc hôm nay")
+                Text(strings.tasksToday)
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(.white)
 
-                Text("Bạn đã hoàn thành \(done) trong \(total) mục tiêu.")
+                Text(strings.progressDescription(done, total))
                     .font(.system(size: 13))
                     .foregroundStyle(.white.opacity(0.9))
 

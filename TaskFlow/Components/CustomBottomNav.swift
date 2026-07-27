@@ -8,18 +8,21 @@ struct CustomBottomNav: View {
 
     private var strings: AppStrings { localization.strings }
 
-    private let items: [(icon: String, label: KeyPath<AppStrings, String>)] = [
-        ("house.fill", \.navHome),
-        ("checkmark.square.fill", \.navTasks),
-        ("calendar", \.navCalendar),
-        ("person.fill", \.navProfile)
-    ]
+    private var items: [(icon: String, label: String)] {
+        [
+            ("house.fill",            strings.navHome),
+            ("banknote.fill",         strings.navSpending),
+            ("checkmark.square.fill", strings.navTasks),
+            ("calendar",              strings.navCalendar),
+            ("person.fill",           strings.navProfile)
+        ]
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             Divider().opacity(0.3)
             HStack(spacing: 0) {
-                ForEach(0..<4) { index in
+                ForEach(0..<5) { index in
                     Button {
                         withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
                             selectedTab = index
@@ -30,14 +33,14 @@ struct CustomBottomNav: View {
                                 if selectedTab == index {
                                     Capsule()
                                         .fill(Color.tfPrimaryContainer.opacity(0.15))
-                                        .frame(width: 56, height: 32)
+                                        .frame(width: 48, height: 28)
                                 }
                                 Image(systemName: items[index].icon)
-                                    .font(.system(size: 20, weight: selectedTab == index ? .semibold : .regular))
+                                    .font(.system(size: 18, weight: selectedTab == index ? .semibold : .regular))
                                     .foregroundStyle(selectedTab == index ? Color.tfPrimaryContainer : Color.gray)
                             }
-                            Text(strings[keyPath: items[index].label])
-                                .font(.system(size: 10, weight: selectedTab == index ? .semibold : .regular))
+                            Text(items[index].label)
+                                .font(.system(size: 9, weight: selectedTab == index ? .semibold : .regular))
                                 .foregroundStyle(selectedTab == index ? Color.tfPrimaryContainer : Color.gray)
                         }
                         .frame(maxWidth: .infinity)

@@ -7,39 +7,44 @@ struct TasksView: View {
     @EnvironmentObject var localization: LocalizationManager
     @Environment(\.colorScheme) var colorScheme
 
-    @State private var showFilterSheet = false
-    @State private var sortOption = "Mới nhất"
-    @State private var categoryFilter = "Tất cả"
-    @State private var pendingSortOption = "Mới nhất"
-    @State private var pendingCategoryFilter = "Tất cả"
+    // Canonical (language-independent) filter state
+    @State private var sortKey = "newest"          // "newest" | "oldest" | "priority"
+    @State private var categoryKey = "all"         // "all" | canonical category
+    @State private var pendingSortKey = "newest"
+    @State private var pendingCategoryKey = "all"
+    @State private var selectedTask: Task? = nil
 
     private var strings: AppStrings { localization.strings }
 
-    private var statusTabs: [String] {
-        [strings.filterAll, strings.filterInProgress, strings.filterDone]
+    private struct StatusTab {
+        let key: String
+        let label: String
+    }
+
+    private var statusTabs: [StatusTab] {
+        [StatusTab(key: "all", label: strings.filterAll),
+         StatusTab(key: "inprogress", label: strings.filterInProgress),
+         StatusTab(key: "done", label: strings.filterDone)]
     }
 
     private var displayedTasks: [Task] {
         var tasks = viewModel.filteredTasks
 
-        if categoryFilter != "Tất cả" && categoryFilter != "All" {
-            tasks = tasks.filter { $0.category == categoryFilter }
+        if categoryKey != "all" {
+            tasks = tasks.filter { $0.category == categoryKey }
         }
 
-        switch sortOption {
-        case "Cũ nhất", "Oldest":
-            tasks = tasks.sorted { $0.createdAt < $1.createdAt }
-        case "Ưu tiên", "Priority":
-            tasks = tasks.sorted { $0.priorityOrder < $1.priorityOrder }
-        default:
-            tasks = tasks.sorted { $0.createdAt > $1.createdAt }
+        switch sortKey {
+        case "oldest":   tasks = tasks.sorted { $0.createdAt < $1.createdAt }
+        case "priority": tasks = tasks.sorted { $0.priorityOrder < $1.priorityOrder }
+        default:         tasks = tasks.sorted { $0.createdAt > $1.createdAt }
         }
 
         return tasks
     }
 
     private var isFilterActive: Bool {
-        sortOption != "Mới nhất" || categoryFilter != "Tất cả"
+        sortKey != "newest" || categoryKey != "all"
     }
 
     private var pendingTodayCount: Int {
@@ -78,7 +83,7 @@ struct TasksView: View {
                 .padding(.bottom, 12)
 
                 // Page title
-                Text("Danh sách công việc")
+                Text(strings.taskListTitle)
                     .font(.system(size: 22, weight: .bold))
                     .foregroundStyle(colorScheme == .dark ? .white : Color.tfOnSurface)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -132,21 +137,21 @@ struct TasksView: View {
                 // Status filter tabs
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
-                        ForEach(statusTabs, id: \.self) { tab in
+                        ForEach(statusTabs, id: \.key) { tab in
                             Button {
-                                viewModel.selectedFilterStatus = tab
+                                viewModel.selectedFilterStatus = tab.key
                             } label: {
-                                Text(tab)
+                                Text(tab.label)
                                     .font(.system(size: 14, weight: .semibold))
                                     .padding(.horizontal, 20)
                                     .padding(.vertical, 9)
                                     .background(
-                                        viewModel.selectedFilterStatus == tab
+                                        viewModel.selectedFilterStatus == tab.key
                                             ? Color.tfPrimaryContainer
                                             : (colorScheme == .dark ? Color.tfSurfaceDark : Color.tfSurfaceVariant.opacity(0.6))
                                     )
                                     .foregroundStyle(
-                                        viewModel.selectedFilterStatus == tab ? .white : Color.tfOutline
+                                        viewModel.selectedFilterStatus == tab.key ? .white : Color.tfOutline
                                     )
                                     .clipShape(Capsule())
                             }
@@ -177,6 +182,9 @@ struct TasksView: View {
                                     viewModel.deleteTask(task)
                                 })
                                 .padding(.horizontal)
+                                .onTapGesture {
+                                    selectedTask = task
+                                }
                             }
 
                             // Footer
@@ -185,7 +193,7 @@ struct TasksView: View {
                                     Image(systemName: "checkmark.circle")
                                         .font(.system(size: 14))
                                         .foregroundStyle(Color.tfOutline)
-                                    Text("Bạn còn \(pendingTodayCount) công việc cần làm hôm nay")
+                                    Text(strings.tasksRemaining(pendingTodayCount))
                                         .font(.system(size: 12))
                                         .foregroundStyle(Color.tfOutline)
                                 }
@@ -195,7 +203,7 @@ struct TasksView: View {
                                     Image(systemName: "checkmark.circle.fill")
                                         .font(.system(size: 14))
                                         .foregroundStyle(Color.tfSuccess)
-                                    Text("Bạn đã hoàn thành tất cả công việc hôm nay 🎉")
+                                    Text(strings.allTasksDoneToday)
                                         .font(.system(size: 12))
                                         .foregroundStyle(Color.tfOutline)
                                 }
@@ -228,25 +236,30 @@ struct TasksView: View {
             }
             .sheet(isPresented: $showFilterSheet) {
                 FilterSheetView(
-                    sortOption: $pendingSortOption,
-                    categoryFilter: $pendingCategoryFilter,
+                    sortKey: $pendingSortKey,
+                    categoryKey: $pendingCategoryKey,
                     strings: strings,
                     onApply: {
-                        sortOption = pendingSortOption
-                        categoryFilter = pendingCategoryFilter
+                        sortKey = pendingSortKey
+                        categoryKey = pendingCategoryKey
                         showFilterSheet = false
                     },
                     onReset: {
-                        pendingSortOption = "Mới nhất"
-                        pendingCategoryFilter = "Tất cả"
-                        sortOption = "Mới nhất"
-                        categoryFilter = "Tất cả"
+                        pendingSortKey = "newest"
+                        pendingCategoryKey = "all"
+                        sortKey = "newest"
+                        categoryKey = "all"
                     }
                 )
                 .presentationDetents([.medium])
             }
+            .sheet(item: $selectedTask) { task in
+                TaskDetailView(task: task, viewModel: viewModel)
+            }
         }
     }
+
+    @State private var showFilterSheet = false
 
     @ViewBuilder
     private var avatarView: some View {
@@ -280,30 +293,21 @@ struct TasksListCard: View {
     let task: Task
     let onToggle: () -> Void
     let onDelete: () -> Void
+    @EnvironmentObject var localization: LocalizationManager
+    @EnvironmentObject var categoryManager: CategoryManager
     @Environment(\.colorScheme) var colorScheme
 
-    private var chipBg: Color {
-        switch task.category {
-        case "Công việc": return Color.tfPrimaryContainer.opacity(0.12)
-        case "Cá nhân":   return Color.tfTertiary.opacity(0.12)
-        case "Học tập":   return Color.tfSecondary.opacity(0.12)
-        default:          return Color.tfOutline.opacity(0.1)
-        }
-    }
+    private var strings: AppStrings { localization.strings }
 
-    private var chipFg: Color {
-        switch task.category {
-        case "Công việc": return Color.tfPrimaryContainer
-        case "Cá nhân":   return Color.tfTertiary
-        case "Học tập":   return Color.tfSecondary
-        default:          return Color.tfOutline
-        }
-    }
+    private var chipBg: Color { categoryManager.lightColor(for: task.category) }
+    private var chipFg: Color { categoryManager.color(for: task.category) }
 
     private var timeLabel: String {
-        if task.isCompleted, let t = task.completedTimeStr { return t }
+        if task.isCompleted, let t = task.completedTimeStr {
+            return strings.completedAt(t)
+        }
         let dateStr = task.dueDate.isSameDay(as: Date())
-            ? "Hôm nay"
+            ? strings.today
             : task.dueDate.formatted(as: "dd/MM")
         return task.timeStr.isEmpty ? dateStr : "\(task.timeStr) - \(dateStr)"
     }
@@ -357,8 +361,8 @@ struct TasksListCard: View {
 
                 Spacer(minLength: 4)
 
-                // Category chip
-                Text(task.category)
+                // Category chip (localized)
+                Text(strings.localizedCategory(task.category))
                     .font(.system(size: 11, weight: .medium))
                     .lineLimit(1)
                     .padding(.horizontal, 10)
@@ -380,18 +384,29 @@ struct TasksListCard: View {
     }
 }
 
-// MARK: - Filter Sheet (unchanged)
+// MARK: - Filter Sheet
 
 struct FilterSheetView: View {
-    @Binding var sortOption: String
-    @Binding var categoryFilter: String
+    @Binding var sortKey: String
+    @Binding var categoryKey: String
     let strings: AppStrings
     let onApply: () -> Void
     let onReset: () -> Void
     @Environment(\.colorScheme) var colorScheme
 
-    private let sortOptions = ["Mới nhất", "Cũ nhất", "Ưu tiên"]
-    private let categories = ["Tất cả", "Công việc", "Cá nhân", "Học tập", "Khác"]
+    private var sortOptions: [(key: String, label: String)] {
+        [("newest", strings.sortNewest),
+         ("oldest", strings.sortOldest),
+         ("priority", strings.sortPriority)]
+    }
+
+    private var categoryOptions: [(key: String, label: String)] {
+        [("all",       strings.filterAll),
+         ("Công việc", strings.catWork),
+         ("Cá nhân",   strings.catPersonal),
+         ("Học tập",   strings.catStudy),
+         ("Khác",      strings.catOther)]
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -413,16 +428,16 @@ struct FilterSheetView: View {
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
-                        ForEach(sortOptions, id: \.self) { opt in
+                        ForEach(sortOptions, id: \.key) { opt in
                             Button {
-                                sortOption = opt
+                                sortKey = opt.key
                             } label: {
-                                Text(opt)
+                                Text(opt.label)
                                     .font(.system(size: 14))
                                     .padding(.horizontal, 14)
                                     .padding(.vertical, 8)
-                                    .background(sortOption == opt ? Color.tfPrimaryContainer : (colorScheme == .dark ? Color.tfSurfaceDark : Color.tfSurfaceVariant))
-                                    .foregroundStyle(sortOption == opt ? .white : Color.tfOnSurface)
+                                    .background(sortKey == opt.key ? Color.tfPrimaryContainer : (colorScheme == .dark ? Color.tfSurfaceDark : Color.tfSurfaceVariant))
+                                    .foregroundStyle(sortKey == opt.key ? .white : Color.tfOnSurface)
                                     .clipShape(Capsule())
                             }
                         }
@@ -439,16 +454,16 @@ struct FilterSheetView: View {
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
-                        ForEach(categories, id: \.self) { cat in
+                        ForEach(categoryOptions, id: \.key) { opt in
                             Button {
-                                categoryFilter = cat
+                                categoryKey = opt.key
                             } label: {
-                                Text(cat)
+                                Text(opt.label)
                                     .font(.system(size: 14))
                                     .padding(.horizontal, 14)
                                     .padding(.vertical, 8)
-                                    .background(categoryFilter == cat ? Color.tfPrimaryContainer : (colorScheme == .dark ? Color.tfSurfaceDark : Color.tfSurfaceVariant))
-                                    .foregroundStyle(categoryFilter == cat ? .white : Color.tfOnSurface)
+                                    .background(categoryKey == opt.key ? Color.tfPrimaryContainer : (colorScheme == .dark ? Color.tfSurfaceDark : Color.tfSurfaceVariant))
+                                    .foregroundStyle(categoryKey == opt.key ? .white : Color.tfOnSurface)
                                     .clipShape(Capsule())
                             }
                         }

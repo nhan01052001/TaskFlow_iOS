@@ -10,9 +10,14 @@ struct AppStrings: Sendable {
     let navTasks: String
     let navCalendar: String
     let navProfile: String
+    let navSpending: String
+
+    // Greeting
+    let goodMorning: String
+    let goodAfternoon: String
+    let goodEvening: String
 
     // Home
-    let greeting: @Sendable (String) -> String
     let progressCard: String
     let tasksToday: String
     let tasksCompleted: String
@@ -25,6 +30,11 @@ struct AppStrings: Sendable {
     let badgeAlmost: String
     let badgeKeepGoing: String
     let badgeStart: String
+    let taskListTitle: String
+    let tasksCountLabel: @Sendable (Int) -> String
+    let tasksRemaining: @Sendable (Int) -> String
+    let allTasksDoneToday: String
+    let progressDescription: @Sendable (Int, Int) -> String
 
     // Tasks
     let searchPlaceholder: String
@@ -55,6 +65,7 @@ struct AppStrings: Sendable {
     let save: String
     let cancel: String
     let quote: String
+    let selectTime: String
 
     // Calendar
     let calendarTitle: String
@@ -76,12 +87,14 @@ struct AppStrings: Sendable {
     let language: String
     let exportTasks: String
     let importTasks: String
+    let importError: String
     let deleteAll: String
     let deleteAllConfirm: String
     let changeQuote: String
     let quoteHint: String
     let version: String
     let getStarted: String
+    let defaultUser: String
 
     // Profile Setup
     let setupTitle: String
@@ -94,6 +107,20 @@ struct AppStrings: Sendable {
     let custom: String
     let customGoalTitle: String
     let customGoalHint: String
+    let setupGoalHint: String
+
+    // Splash
+    let sloganText: String
+
+    // Task Detail
+    let taskDetailTitle: String
+    let statusCompleted: String
+    let statusInProgress: String
+    let labelCategory: String
+    let labelPriority: String
+    let labelTime: String
+    let labelNotes: String
+    let completedAt: @Sendable (String) -> String
 
     // Notifications
     let notificationsTitle: String
@@ -103,12 +130,37 @@ struct AppStrings: Sendable {
     let notificationsCompleted: String
     let notificationTaskDesc: @Sendable (String, String, String) -> String
     let notificationCompletedDesc: @Sendable (String) -> String
+    let notiBefore: String
+    let notiTaskCompleted: String
+    let notiOverdue: String
+    let notiReminder: String
+    let notiCompletedTaskDesc: @Sendable (String) -> String
+    let notiOverdueTaskDesc: @Sendable (String, Int) -> String
+    let notiUpcomingTaskDesc: @Sendable (String, String) -> String
+    let notiOverdueDays: @Sendable (Int) -> String
+    let notiNoTimeSet: String
+    let upcomingStateEmpty: String
+    let upcomingStateEmptySub: String
 
     // Categories
     let catWork: String
     let catPersonal: String
     let catStudy: String
     let catOther: String
+    let catHealth: String
+    let catShopping: String
+    let catFinance: String
+    let categoriesNavTitle: String
+    let searchCategory: String
+    let tasksCountShort: @Sendable (Int) -> String
+    let totalCountLabel: @Sendable (Int) -> String
+    let doneCountLabel: @Sendable (Int) -> String
+    let noTasksInCategory: String
+    let addCategoryTitle: String
+    let addCategorySubtitle: String
+    let addCategoryPlaceholder: String
+    let deleteCategory: String
+    let deleteCategoryConfirm: @Sendable (String) -> String
 
     // Priorities
     let priLow: String
@@ -125,7 +177,35 @@ struct AppStrings: Sendable {
     let noTime: String
     let delete: String
     let confirm: String
+    let greeting: @Sendable (String) -> String
 }
+
+// MARK: - Category / Priority helpers
+
+extension AppStrings {
+    func localizedCategory(_ canonical: String) -> String {
+        switch canonical {
+        case "Công việc":  return catWork
+        case "Cá nhân":   return catPersonal
+        case "Học tập":   return catStudy
+        case "Sức khoẻ":  return catHealth
+        case "Mua sắm":   return catShopping
+        case "Tài chính": return catFinance
+        case "Khác":       return catOther
+        default:           return canonical
+        }
+    }
+
+    func localizedPriority(_ canonical: String) -> String {
+        switch canonical {
+        case "Cao":       return priHigh
+        case "Trung bình": return priMedium
+        default:           return priLow
+        }
+    }
+}
+
+// MARK: - Vietnamese
 
 nonisolated(unsafe) let viStrings = AppStrings(
     appName: "TaskFlow",
@@ -134,7 +214,10 @@ nonisolated(unsafe) let viStrings = AppStrings(
     navTasks: "Công việc",
     navCalendar: "Lịch",
     navProfile: "Hồ sơ",
-    greeting: { "Xin chào, \($0)!" },
+    navSpending: "Chi tiêu",
+    goodMorning: "Chào buổi sáng",
+    goodAfternoon: "Chào buổi chiều",
+    goodEvening: "Chào buổi tối",
     progressCard: "Tiến độ hôm nay",
     tasksToday: "Công việc hôm nay",
     tasksCompleted: "Đã hoàn thành",
@@ -147,6 +230,11 @@ nonisolated(unsafe) let viStrings = AppStrings(
     badgeAlmost: "Sắp xong! 🚀",
     badgeKeepGoing: "Cố gắng lên! 💪",
     badgeStart: "Bắt đầu thôi! ✨",
+    taskListTitle: "Danh sách công việc",
+    tasksCountLabel: { "\($0) công việc" },
+    tasksRemaining: { "Bạn còn \($0) công việc cần làm hôm nay" },
+    allTasksDoneToday: "Bạn đã hoàn thành tất cả công việc hôm nay 🎉",
+    progressDescription: { "Bạn đã hoàn thành \($0) trong \($1) mục tiêu." },
     searchPlaceholder: "Tìm kiếm công việc...",
     filterTitle: "Lọc & Sắp xếp",
     sortBy: "Sắp xếp theo",
@@ -173,6 +261,7 @@ nonisolated(unsafe) let viStrings = AppStrings(
     save: "Lưu",
     cancel: "Hủy",
     quote: "\"Hành trình ngàn dặm bắt đầu từ một bước chân.\"",
+    selectTime: "Chọn giờ",
     calendarTitle: "Lịch",
     tasksOnDate: { "Công việc ngày \($0) tháng \($1) năm \($2)" },
     profileTitle: "Hồ sơ",
@@ -187,15 +276,17 @@ nonisolated(unsafe) let viStrings = AppStrings(
     darkMode: "Chế độ tối",
     reminder: "Nhắc nhở trước",
     reminderMinutes: { "\($0) phút" },
-    language: "Ngôn ngữ: Tiếng Việt",
+    language: "Ngôn ngữ",
     exportTasks: "Xuất dữ liệu",
     importTasks: "Nhập dữ liệu",
+    importError: "Không thể đọc file này. Vui lòng chọn đúng file JSON đã xuất từ TaskFlow.",
     deleteAll: "Xóa tất cả",
     deleteAllConfirm: "Bạn có chắc muốn xóa tất cả công việc? Hành động này không thể hoàn tác.",
     changeQuote: "Thay đổi câu trích dẫn",
     quoteHint: "Nhập câu trích dẫn yêu thích...",
     version: "TaskFlow v1.0 • Made with ❤️",
     getStarted: "Bắt đầu",
+    defaultUser: "Người dùng",
     setupTitle: "Chào mừng đến TaskFlow!",
     setupSubtitle: "Hãy thiết lập hồ sơ của bạn",
     yourName: "Họ và tên",
@@ -206,6 +297,16 @@ nonisolated(unsafe) let viStrings = AppStrings(
     custom: "Tùy chỉnh",
     customGoalTitle: "Mục tiêu tùy chỉnh",
     customGoalHint: "Nhập số (1-99)",
+    setupGoalHint: "Chọn số lượng nhiệm vụ bạn muốn hoàn thành mỗi ngày.",
+    sloganText: "Quản lý thông minh, sống trọn từng giây",
+    taskDetailTitle: "Chi tiết công việc",
+    statusCompleted: "Hoàn thành",
+    statusInProgress: "Đang thực hiện",
+    labelCategory: "Danh mục",
+    labelPriority: "Mức độ ưu tiên",
+    labelTime: "Thời gian",
+    labelNotes: "Ghi chú chi tiết",
+    completedAt: { "Hoàn thành lúc \($0)" },
     notificationsTitle: "Thông báo",
     notificationsEmpty: "Chưa có thông báo",
     notificationsEmptySub: "Tạo công việc để nhận nhắc nhở",
@@ -213,10 +314,35 @@ nonisolated(unsafe) let viStrings = AppStrings(
     notificationsCompleted: "Lịch sử hoàn thành",
     notificationTaskDesc: { "Công việc: \($0) • Danh mục: \($1) • Ưu tiên: \($2)" },
     notificationCompletedDesc: { "Đã hoàn thành lúc \($0)" },
+    notiBefore: "Trước đó",
+    notiTaskCompleted: "Hoàn thành nhiệm vụ",
+    notiOverdue: "Quá hạn",
+    notiReminder: "Nhắc nhở công việc",
+    notiCompletedTaskDesc: { "Bạn đã hoàn thành công việc \"\($0)\". Tuyệt vời!" },
+    notiOverdueTaskDesc: { "Công việc \"\($0)\" đã quá hạn \($1) ngày." },
+    notiUpcomingTaskDesc: { "\"\($0)\" sẽ bắt đầu lúc \($1). Vui lòng chuẩn bị." },
+    notiOverdueDays: { "\($0) ngày" },
+    notiNoTimeSet: "chưa đặt giờ",
+    upcomingStateEmpty: "Chưa có thông báo",
+    upcomingStateEmptySub: "Các nhắc nhở công việc sẽ hiển thị ở đây",
     catWork: "Công việc",
     catPersonal: "Cá nhân",
     catStudy: "Học tập",
     catOther: "Khác",
+    catHealth: "Sức khoẻ",
+    catShopping: "Mua sắm",
+    catFinance: "Tài chính",
+    categoriesNavTitle: "Danh mục",
+    searchCategory: "Tìm kiếm danh mục...",
+    tasksCountShort: { "\($0) công việc" },
+    totalCountLabel: { "\($0) tổng" },
+    doneCountLabel: { "\($0) xong" },
+    noTasksInCategory: "Chưa có công việc nào",
+    addCategoryTitle: "Thêm danh mục",
+    addCategorySubtitle: "Tạo mới",
+    addCategoryPlaceholder: "Tên danh mục...",
+    deleteCategory: "Xóa danh mục",
+    deleteCategoryConfirm: { "Bạn có muốn xóa danh mục \"\($0)\"? Các công việc trong danh mục này sẽ không bị xóa." },
     priLow: "Thấp",
     priMedium: "Trung bình",
     priHigh: "Cao",
@@ -227,8 +353,11 @@ nonisolated(unsafe) let viStrings = AppStrings(
     tomorrow: "Ngày mai",
     noTime: "Chưa đặt giờ",
     delete: "Xóa",
-    confirm: "Xác nhận"
+    confirm: "Xác nhận",
+    greeting: { "Xin chào, \($0)!" }
 )
+
+// MARK: - English
 
 nonisolated(unsafe) let enStrings = AppStrings(
     appName: "TaskFlow",
@@ -237,7 +366,10 @@ nonisolated(unsafe) let enStrings = AppStrings(
     navTasks: "Tasks",
     navCalendar: "Calendar",
     navProfile: "Profile",
-    greeting: { "Hello, \($0)!" },
+    navSpending: "Spending",
+    goodMorning: "Good morning",
+    goodAfternoon: "Good afternoon",
+    goodEvening: "Good evening",
     progressCard: "Today's Progress",
     tasksToday: "Today's Tasks",
     tasksCompleted: "Completed",
@@ -250,6 +382,11 @@ nonisolated(unsafe) let enStrings = AppStrings(
     badgeAlmost: "Almost there! 🚀",
     badgeKeepGoing: "Keep going! 💪",
     badgeStart: "Let's start! ✨",
+    taskListTitle: "Task List",
+    tasksCountLabel: { "\($0) tasks" },
+    tasksRemaining: { "You have \($0) tasks left today" },
+    allTasksDoneToday: "You've completed all tasks today 🎉",
+    progressDescription: { "You've completed \($0) of \($1) goals." },
     searchPlaceholder: "Search tasks...",
     filterTitle: "Filter & Sort",
     sortBy: "Sort by",
@@ -276,6 +413,7 @@ nonisolated(unsafe) let enStrings = AppStrings(
     save: "Save",
     cancel: "Cancel",
     quote: "\"A journey of a thousand miles begins with a single step.\"",
+    selectTime: "Select Time",
     calendarTitle: "Calendar",
     tasksOnDate: { "Tasks on \($1)/\($0)/\($2)" },
     profileTitle: "Profile",
@@ -290,15 +428,17 @@ nonisolated(unsafe) let enStrings = AppStrings(
     darkMode: "Dark Mode",
     reminder: "Reminder before",
     reminderMinutes: { "\($0) min" },
-    language: "Language: English",
+    language: "Language",
     exportTasks: "Export Data",
     importTasks: "Import Data",
+    importError: "Couldn't read this file. Please select a valid JSON file exported from TaskFlow.",
     deleteAll: "Delete All",
     deleteAllConfirm: "Are you sure you want to delete all tasks? This cannot be undone.",
     changeQuote: "Change Quote",
     quoteHint: "Enter your favorite quote...",
     version: "TaskFlow v1.0 • Made with ❤️",
     getStarted: "Get Started",
+    defaultUser: "User",
     setupTitle: "Welcome to TaskFlow!",
     setupSubtitle: "Let's set up your profile",
     yourName: "Full Name",
@@ -309,6 +449,16 @@ nonisolated(unsafe) let enStrings = AppStrings(
     custom: "Custom",
     customGoalTitle: "Custom Goal",
     customGoalHint: "Enter number (1-99)",
+    setupGoalHint: "Choose how many tasks you want to complete each day.",
+    sloganText: "Smart management, live every moment",
+    taskDetailTitle: "Task Details",
+    statusCompleted: "Completed",
+    statusInProgress: "In Progress",
+    labelCategory: "Category",
+    labelPriority: "Priority",
+    labelTime: "Time",
+    labelNotes: "Detailed Notes",
+    completedAt: { "Completed at \($0)" },
     notificationsTitle: "Notifications",
     notificationsEmpty: "No notifications yet",
     notificationsEmptySub: "Create tasks to receive reminders",
@@ -316,10 +466,35 @@ nonisolated(unsafe) let enStrings = AppStrings(
     notificationsCompleted: "Completion History",
     notificationTaskDesc: { "Task: \($0) • Category: \($1) • Priority: \($2)" },
     notificationCompletedDesc: { "Completed at \($0)" },
+    notiBefore: "Earlier",
+    notiTaskCompleted: "Task Completed",
+    notiOverdue: "Overdue",
+    notiReminder: "Task Reminder",
+    notiCompletedTaskDesc: { "You've completed \"\($0)\". Great job!" },
+    notiOverdueTaskDesc: { "Task \"\($0)\" is \($1) days overdue." },
+    notiUpcomingTaskDesc: { "\"\($0)\" starts at \($1). Please prepare." },
+    notiOverdueDays: { "\($0) days" },
+    notiNoTimeSet: "no time set",
+    upcomingStateEmpty: "No notifications",
+    upcomingStateEmptySub: "Task reminders will appear here",
     catWork: "Work",
     catPersonal: "Personal",
     catStudy: "Study",
     catOther: "Other",
+    catHealth: "Health",
+    catShopping: "Shopping",
+    catFinance: "Finance",
+    categoriesNavTitle: "Categories",
+    searchCategory: "Search categories...",
+    tasksCountShort: { "\($0) tasks" },
+    totalCountLabel: { "\($0) total" },
+    doneCountLabel: { "\($0) done" },
+    noTasksInCategory: "No tasks yet",
+    addCategoryTitle: "Add Category",
+    addCategorySubtitle: "Create new",
+    addCategoryPlaceholder: "Category name...",
+    deleteCategory: "Delete Category",
+    deleteCategoryConfirm: { "Delete category \"\($0)\"? Tasks in this category will not be deleted." },
     priLow: "Low",
     priMedium: "Medium",
     priHigh: "High",
@@ -330,8 +505,11 @@ nonisolated(unsafe) let enStrings = AppStrings(
     tomorrow: "Tomorrow",
     noTime: "No time set",
     delete: "Delete",
-    confirm: "Confirm"
+    confirm: "Confirm",
+    greeting: { "Hello, \($0)!" }
 )
+
+// MARK: - Localization Manager
 
 @MainActor
 class LocalizationManager: ObservableObject {

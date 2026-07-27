@@ -10,9 +10,15 @@ struct AddTaskView: View {
     @State private var showTimePicker = false
     @State private var selectedTime: Date = Date()
 
+    @EnvironmentObject var categoryManager: CategoryManager
+
     private var strings: AppStrings { localization.strings }
-    private let categories = ["Công việc", "Cá nhân", "Học tập", "Khác"]
-    private let priorities = [("Thấp", Color.tfSuccess), ("Trung bình", Color.tfWarning), ("Cao", Color.tfError)]
+
+    private let priorityEntries: [(key: String, color: Color)] = [
+        ("Thấp", Color.tfSuccess),
+        ("Trung bình", Color.tfWarning),
+        ("Cao", Color.tfError)
+    ]
 
     var body: some View {
         NavigationStack {
@@ -25,9 +31,11 @@ struct AddTaskView: View {
                             Text(strings.taskTitle)
                                 .font(.caption)
                                 .fontWeight(.semibold)
-                                .foregroundStyle(Color.tfOutline)
+                                .foregroundStyle(colorScheme == .dark ? Color.white.opacity(0.6) : Color.tfOutline)
                             TextField(strings.taskTitlePlaceholder, text: $viewModel.formTitle)
                                 .font(.system(size: 16))
+                                .foregroundStyle(colorScheme == .dark ? .white : Color.tfOnSurface)
+                                .tint(Color.tfPrimaryContainer)
                                 .padding(12)
                                 .background(colorScheme == .dark ? Color.tfSurfaceVariantDark : Color.tfSurfaceVariant.opacity(0.5))
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
@@ -41,29 +49,29 @@ struct AddTaskView: View {
                             Text(strings.taskCategory)
                                 .font(.caption)
                                 .fontWeight(.semibold)
-                                .foregroundStyle(Color.tfOutline)
+                                .foregroundStyle(colorScheme == .dark ? Color.white.opacity(0.6) : Color.tfOutline)
 
                             ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 8) {
-                                    ForEach(categories, id: \.self) { cat in
+                                    ForEach(categoryManager.all) { cat in
                                         Button {
-                                            viewModel.formCategory = cat
+                                            viewModel.formCategory = cat.key
                                         } label: {
                                             HStack(spacing: 6) {
-                                                Image(systemName: AppTheme.categoryIcon(cat))
+                                                Image(systemName: cat.icon)
                                                     .font(.caption)
-                                                Text(cat)
+                                                Text(strings.localizedCategory(cat.key))
                                                     .font(.system(size: 14))
                                                     .lineLimit(1)
                                             }
                                             .padding(.horizontal, 14)
                                             .padding(.vertical, 8)
-                                            .background(viewModel.formCategory == cat ? AppTheme.categoryColor(cat) : (colorScheme == .dark ? Color.tfSurfaceVariantDark : Color.tfSurfaceVariant.opacity(0.5)))
-                                            .foregroundStyle(viewModel.formCategory == cat ? .white : Color.tfOnSurface)
+                                            .background(viewModel.formCategory == cat.key ? cat.color : (colorScheme == .dark ? Color.tfSurfaceVariantDark : Color.tfSurfaceVariant.opacity(0.5)))
+                                            .foregroundStyle(viewModel.formCategory == cat.key ? .white : (colorScheme == .dark ? Color.white.opacity(0.8) : Color.tfOnSurface))
                                             .clipShape(Capsule())
                                             .overlay(
                                                 Capsule()
-                                                    .stroke(viewModel.formCategory == cat ? Color.clear : Color.tfOutline.opacity(0.2), lineWidth: 1)
+                                                    .stroke(viewModel.formCategory == cat.key ? Color.clear : Color.tfOutline.opacity(0.2), lineWidth: 1)
                                             )
                                         }
                                     }
@@ -79,26 +87,26 @@ struct AddTaskView: View {
                             Text(strings.taskPriority)
                                 .font(.caption)
                                 .fontWeight(.semibold)
-                                .foregroundStyle(Color.tfOutline)
+                                .foregroundStyle(colorScheme == .dark ? Color.white.opacity(0.6) : Color.tfOutline)
 
                             ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 8) {
-                                    ForEach(priorities, id: \.0) { pri, color in
+                                    ForEach(priorityEntries, id: \.key) { entry in
                                         Button {
-                                            viewModel.formPriority = pri
+                                            viewModel.formPriority = entry.key
                                         } label: {
-                                            Text(pri)
+                                            Text(strings.localizedPriority(entry.key))
                                                 .font(.system(size: 14))
                                                 .lineLimit(1)
                                                 .fixedSize()
                                                 .padding(.horizontal, 16)
                                                 .padding(.vertical, 8)
-                                                .background(viewModel.formPriority == pri ? color.opacity(0.15) : (colorScheme == .dark ? Color.tfSurfaceVariantDark : Color.tfSurfaceVariant.opacity(0.5)))
-                                                .foregroundStyle(viewModel.formPriority == pri ? color : Color.tfOnSurface)
+                                                .background(viewModel.formPriority == entry.key ? entry.color.opacity(0.15) : (colorScheme == .dark ? Color.tfSurfaceVariantDark : Color.tfSurfaceVariant.opacity(0.5)))
+                                                .foregroundStyle(viewModel.formPriority == entry.key ? entry.color : (colorScheme == .dark ? Color.white.opacity(0.8) : Color.tfOnSurface))
                                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                                                 .overlay(
                                                     RoundedRectangle(cornerRadius: 10)
-                                                        .stroke(viewModel.formPriority == pri ? color : Color.tfOutline.opacity(0.2), lineWidth: viewModel.formPriority == pri ? 1.5 : 1)
+                                                        .stroke(viewModel.formPriority == entry.key ? entry.color : Color.tfOutline.opacity(0.2), lineWidth: viewModel.formPriority == entry.key ? 1.5 : 1)
                                                 )
                                         }
                                     }
@@ -161,9 +169,11 @@ struct AddTaskView: View {
                             Text(strings.taskNotes)
                                 .font(.caption)
                                 .fontWeight(.semibold)
-                                .foregroundStyle(Color.tfOutline)
+                                .foregroundStyle(colorScheme == .dark ? Color.white.opacity(0.6) : Color.tfOutline)
                             TextField(strings.taskNotesPlaceholder, text: $viewModel.formNotes, axis: .vertical)
                                 .font(.system(size: 15))
+                                .foregroundStyle(colorScheme == .dark ? .white : Color.tfOnSurface)
+                                .tint(Color.tfPrimaryContainer)
                                 .lineLimit(4...8)
                                 .padding(12)
                                 .background(colorScheme == .dark ? Color.tfSurfaceVariantDark : Color.tfSurfaceVariant.opacity(0.5))
@@ -224,7 +234,7 @@ struct AddTaskView: View {
                 }
             }
             .sheet(isPresented: $showDatePicker) {
-                DatePickerSheet(selectedDate: $viewModel.formDate)
+                DatePickerSheet(selectedDate: $viewModel.formDate, strings: strings)
                     .presentationDetents([.medium])
             }
             .sheet(isPresented: $showTimePicker) {
@@ -242,6 +252,7 @@ struct AddTaskView: View {
 
 struct DatePickerSheet: View {
     @Binding var selectedDate: Date
+    let strings: AppStrings
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
@@ -257,7 +268,7 @@ struct DatePickerSheet: View {
                 .tint(Color.tfPrimaryContainer)
                 .padding(.horizontal)
 
-            Button("Xác nhận") {
+            Button(strings.confirm) {
                 dismiss()
             }
             .primaryButton()
@@ -282,7 +293,7 @@ struct NativeTimePickerSheet: View {
                 .frame(width: 36, height: 4)
                 .padding(.top, 8)
 
-            Text("Chọn giờ")
+            Text(strings.selectTime)
                 .font(.system(size: 18, weight: .bold))
 
             DatePicker("", selection: $selectedTime, displayedComponents: .hourAndMinute)

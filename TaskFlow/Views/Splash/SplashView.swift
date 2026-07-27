@@ -4,6 +4,7 @@ struct SplashView: View {
     let isSetupComplete: Bool
     let onFinish: () -> Void
 
+    @EnvironmentObject var localization: LocalizationManager
     @State private var logoOpacity: Double = 0
     @State private var logoScale: CGFloat = 0.95
     @State private var sloganOpacity: Double = 0
@@ -58,7 +59,7 @@ struct SplashView: View {
 
                 // Slogan + progress bar
                 VStack(spacing: 20) {
-                    Text("Quản lý thông minh, sống trọn từng giây")
+                    Text(localization.strings.sloganText)
                         .font(.system(size: 16))
                         .foregroundStyle(.white.opacity(0.8))
                         .tracking(0.2)

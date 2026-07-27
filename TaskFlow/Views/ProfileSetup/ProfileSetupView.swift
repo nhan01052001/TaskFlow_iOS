@@ -121,7 +121,7 @@ struct ProfileSetupView: View {
                             .foregroundStyle(Color.tfOutline)
                             .padding(.leading, 4)
                         Spacer()
-                        Text("\(selectedGoal) công việc")
+                        Text(strings.tasksCountLabel(selectedGoal))
                             .font(.system(size: 12, weight: .bold))
                             .foregroundStyle(Color.tfPrimaryContainer)
                     }
@@ -140,7 +140,7 @@ struct ProfileSetupView: View {
                         }
                     }
 
-                    Text("Lựa chọn số lượng nhiệm vụ bạn muốn hoàn thành mỗi ngày.")
+                    Text(strings.setupGoalHint)
                         .font(.system(size: 12))
                         .italic()
                         .foregroundStyle(Color.tfOutline)
@@ -157,9 +157,7 @@ struct ProfileSetupView: View {
                                 .stroke(Color.tfOutline.opacity(0.2), lineWidth: 1)
                         )
 
-                    Text(viewModel.userQuote.isEmpty
-                         ? "\"Hành trình ngàn dặm bắt đầu từ một bước chân.\""
-                         : viewModel.userQuote)
+                    Text(viewModel.userQuote.isEmpty ? strings.quote : viewModel.userQuote)
                         .font(.system(size: 13))
                         .italic()
                         .foregroundStyle(Color.tfOnSurfaceVariant)

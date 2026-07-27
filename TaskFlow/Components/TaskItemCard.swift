@@ -5,7 +5,11 @@ struct TaskItemCard: View {
     let onToggle: () -> Void
     let onDelete: () -> Void
     @ObservedObject var viewModel: TaskViewModel
+    @EnvironmentObject var localization: LocalizationManager
+    @EnvironmentObject var categoryManager: CategoryManager
     @Environment(\.colorScheme) var colorScheme
+
+    private var strings: AppStrings { localization.strings }
 
     var body: some View {
         SwipeableTaskRow(onDelete: onDelete) {
@@ -46,15 +50,15 @@ struct TaskItemCard: View {
                             // Category badge
                             HStack(spacing: 4) {
                                 Circle()
-                                    .fill(AppTheme.categoryColor(task.category))
+                                    .fill(categoryManager.color(for: task.category))
                                     .frame(width: 6, height: 6)
-                                Text(task.category)
+                                Text(strings.localizedCategory(task.category))
                                     .font(.caption)
-                                    .foregroundStyle(AppTheme.categoryColor(task.category))
+                                    .foregroundStyle(categoryManager.color(for: task.category))
                             }
                             .padding(.horizontal, 8)
                             .padding(.vertical, 3)
-                            .background(AppTheme.categoryLightColor(task.category))
+                            .background(categoryManager.lightColor(for: task.category))
                             .clipShape(Capsule())
 
                             if !task.timeStr.isEmpty {

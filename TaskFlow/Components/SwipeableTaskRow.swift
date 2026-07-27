@@ -5,7 +5,6 @@ struct SwipeableTaskRow<Content: View>: View {
     let content: () -> Content
 
     @State private var offset: CGFloat = 0
-    @State private var isDragging = false
     private let deleteWidth: CGFloat = 80
 
     var body: some View {
@@ -36,14 +35,19 @@ struct SwipeableTaskRow<Content: View>: View {
 
             content()
                 .offset(x: offset)
-                .gesture(
-                    DragGesture(minimumDistance: 10)
+                .simultaneousGesture(
+                    DragGesture(minimumDistance: 15, coordinateSpace: .local)
                         .onChanged { value in
+                            // Chỉ xử lý swipe ngang (góc < 45 độ)
+                            let horizontal = abs(value.translation.width)
+                            let vertical = abs(value.translation.height)
+                            guard horizontal > vertical else { return }
+
                             let translation = value.translation.width
                             if translation < 0 {
-                                offset = max(-deleteWidth - 20, translation)
+                                offset = max(-deleteWidth, translation)
                             } else if offset < 0 {
-                                offset = min(0, offset + translation * 0.3)
+                                offset = min(0, offset + translation)
                             }
                         }
                         .onEnded { value in
@@ -58,6 +62,5 @@ struct SwipeableTaskRow<Content: View>: View {
                 )
         }
         .clipped()
-        .animation(.spring(response: 0.3), value: offset)
     }
 }

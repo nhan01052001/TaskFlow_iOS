@@ -24,7 +24,7 @@ class TaskViewModel: ObservableObject {
 
     // UI state
     @Published var searchQuery: String = ""
-    @Published var selectedFilterStatus: String = "Tất cả"
+    @Published var selectedFilterStatus: String = "all"
     @Published var selectedCalendarDate: Date = Date().startOfDay
 
     // Form state
@@ -70,8 +70,8 @@ class TaskViewModel: ObservableObject {
         }
 
         switch selectedFilterStatus {
-        case "Đang làm", "In Progress": tasks = tasks.filter { !$0.isCompleted }
-        case "Đã xong", "Done": tasks = tasks.filter { $0.isCompleted }
+        case "inprogress": tasks = tasks.filter { !$0.isCompleted }
+        case "done": tasks = tasks.filter { $0.isCompleted }
         default: break
         }
 
@@ -113,7 +113,7 @@ class TaskViewModel: ObservableObject {
             task.isCompleted = true
             let formatter = DateFormatter()
             formatter.timeStyle = .short
-            task.completedTimeStr = "Hoàn thành lúc \(formatter.string(from: Date()))"
+            task.completedTimeStr = formatter.string(from: Date())
             NotificationHelper.shared.cancelNotification(for: task.id)
         }
         saveContext()
@@ -188,30 +188,62 @@ class TaskViewModel: ObservableObject {
     // MARK: - Import / Export
 
     func exportToJSON() -> String? {
-        let codable = allTasks.map { $0.toCodable() }
-        guard let data = try? JSONEncoder().encode(codable) else { return nil }
+        let taskDTOs = allTasks.map { t in
+            TaskBackupDTO(
+                id: t.id.uuidString, title: t.title, category: t.category,
+                priority: t.priority, dueDate: t.dueDate.timeIntervalSince1970,
+                timeStr: t.timeStr, notes: t.notes, isCompleted: t.isCompleted,
+                completedTimeStr: t.completedTimeStr,
+                createdAt: t.createdAt.timeIntervalSince1970
+            )
+        }
+        let settings = SettingsBackupDTO(
+            userName: userName, userEmail: userEmail, userQuote: userQuote,
+            dailyGoal: dailyGoal, language: language, notificationOffset: notificationOffset
+        )
+        let backup = AppBackup(tasks: taskDTOs, settings: settings)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted]
+        guard let data = try? encoder.encode(backup) else { return nil }
         return String(data: data, encoding: .utf8)
     }
 
-    func importFromJSON(_ json: String) {
-        guard let data = json.data(using: .utf8),
-              let items = try? JSONDecoder().decode([TaskCodable].self, from: data) else { return }
-        items.forEach { item in
-            let task = Task(
-                id: UUID(uuidString: item.id) ?? UUID(),
-                title: item.title,
-                category: item.category,
-                priority: item.priority,
-                dueDate: Date(timeIntervalSince1970: item.dueDate / 1000),
-                timeStr: item.timeStr,
-                notes: item.notes,
-                isCompleted: item.isCompleted,
-                completedTimeStr: item.completedTimeStr
-            )
-            modelContext.insert(task)
+    @discardableResult
+    func importFromJSON(_ json: String) -> Bool {
+        guard let data = json.data(using: .utf8) else { return false }
+
+        if let backup = try? JSONDecoder().decode(AppBackup.self, from: data) {
+            for dto in backup.tasks {
+                let task = Task(
+                    id: UUID(uuidString: dto.id) ?? UUID(), title: dto.title,
+                    category: dto.category, priority: dto.priority,
+                    dueDate: Date(timeIntervalSince1970: dto.dueDate),
+                    timeStr: dto.timeStr, notes: dto.notes,
+                    isCompleted: dto.isCompleted, completedTimeStr: dto.completedTimeStr,
+                    createdAt: Date(timeIntervalSince1970: dto.createdAt)
+                )
+                modelContext.insert(task)
+            }
+            saveContext(); fetchTasks(); return true
         }
-        saveContext()
-        fetchTasks()
+
+        // Legacy [TaskCodable] fallback
+        if let items = try? JSONDecoder().decode([TaskCodable].self, from: data) {
+            items.forEach { item in
+                let task = Task(
+                    id: UUID(uuidString: item.id) ?? UUID(), title: item.title,
+                    category: item.category, priority: item.priority,
+                    dueDate: Date(timeIntervalSince1970: item.dueDate / 1000),
+                    timeStr: item.timeStr, notes: item.notes,
+                    isCompleted: item.isCompleted, completedTimeStr: item.completedTimeStr
+                )
+                modelContext.insert(task)
+            }
+            saveContext(); fetchTasks()
+            return true
+        }
+
+        return false
     }
 
     // MARK: - Profile

@@ -19,10 +19,13 @@ struct HomeView: View {
 
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: Date())
-        if hour < 12 { return "Chào buổi sáng" }
-        if hour < 18 { return "Chào buổi chiều" }
-        return "Chào buổi tối"
+        if hour < 12 { return strings.goodMorning }
+        if hour < 18 { return strings.goodAfternoon }
+        return strings.goodEvening
     }
+
+    @State private var showCategories = false
+    @State private var selectedTask: Task? = nil
 
     var body: some View {
         NavigationStack {
@@ -62,18 +65,20 @@ struct HomeView: View {
                     .padding(.horizontal)
 
                     // Categories
-                    CategoriesSectionView(viewModel: viewModel, strings: strings)
+                    CategoriesSectionView(viewModel: viewModel, strings: strings, onSeeAll: {
+                        showCategories = true
+                    })
                         .padding(.horizontal)
 
                     // Today's tasks
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
-                            Text("Hôm nay")
+                            Text(strings.today)
                                 .font(.system(size: 16, weight: .semibold))
                                 .padding(.horizontal)
                             Spacer()
                             if !viewModel.todayTasks.isEmpty {
-                                Text("\(viewModel.todayTasks.count) công việc")
+                                Text(strings.tasksCountLabel(viewModel.todayTasks.count))
                                     .font(.caption)
                                     .foregroundStyle(Color.tfOutline)
                                     .padding(.horizontal)
@@ -98,6 +103,9 @@ struct HomeView: View {
                                     viewModel.deleteTask(task)
                                 }, viewModel: viewModel)
                                 .padding(.horizontal)
+                                .onTapGesture {
+                                    selectedTask = task
+                                }
                             }
                         }
                     }
@@ -110,7 +118,7 @@ struct HomeView: View {
                                 .padding(.horizontal)
 
                             ForEach(viewModel.upcomingTasks) { task in
-                                UpcomingTaskCard(task: task)
+                                UpcomingTaskCard(task: task, strings: strings)
                                     .padding(.horizontal)
                             }
                         }
@@ -121,21 +129,11 @@ struct HomeView: View {
             }
             .background(colorScheme == .dark ? Color.tfBackgroundDark : Color.tfBackground)
             .navigationBarHidden(true)
-            .overlay(alignment: .bottomTrailing) {
-                Button {
-                    viewModel.resetForm()
-                    showAddTask = true
-                } label: {
-                    Image(systemName: "plus")
-                        .font(.system(size: 22, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .frame(width: 56, height: 56)
-                        .background(Color.tfPrimaryContainer)
-                        .clipShape(Circle())
-                        .shadow(color: Color.tfPrimaryContainer.opacity(0.4), radius: 8, x: 0, y: 4)
-                }
-                .padding(.trailing, 20)
-                .padding(.bottom, 90)
+            .sheet(isPresented: $showCategories) {
+                CategoryListView(viewModel: viewModel)
+            }
+            .sheet(item: $selectedTask) { task in
+                TaskDetailView(task: task, viewModel: viewModel)
             }
         }
     }
@@ -205,9 +203,9 @@ struct HomeHeader: View {
 struct CategoriesSectionView: View {
     @ObservedObject var viewModel: TaskViewModel
     let strings: AppStrings
+    let onSeeAll: () -> Void
+    @EnvironmentObject var categoryManager: CategoryManager
     @Environment(\.colorScheme) var colorScheme
-
-    private let categories = ["Công việc", "Cá nhân", "Học tập"]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -215,16 +213,24 @@ struct CategoriesSectionView: View {
                 Text(strings.categoriesTitle)
                     .font(.system(size: 16, weight: .semibold))
                 Spacer()
-                Text(strings.seeAll)
-                    .font(.subheadline)
-                    .foregroundStyle(Color.tfPrimaryContainer)
+                Button(action: onSeeAll) {
+                    Text(strings.seeAll)
+                        .font(.subheadline)
+                        .foregroundStyle(Color.tfPrimaryContainer)
+                }
             }
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
-                    ForEach(categories, id: \.self) { cat in
-                        let count = viewModel.allTasks.filter { $0.category == cat }.count
-                        CategoryCard(category: cat, count: count, colorScheme: colorScheme)
+                    ForEach(categoryManager.all) { cat in
+                        let count = viewModel.allTasks.filter { $0.category == cat.key }.count
+                        CategoryCard(
+                            info: cat,
+                            displayName: strings.localizedCategory(cat.key),
+                            count: count,
+                            strings: strings,
+                            colorScheme: colorScheme
+                        )
                     }
                 }
             }
@@ -233,24 +239,27 @@ struct CategoriesSectionView: View {
 }
 
 struct CategoryCard: View {
-    let category: String
+    let info: CategoryInfo
+    let displayName: String
     let count: Int
+    let strings: AppStrings
     let colorScheme: ColorScheme
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             ZStack {
                 Circle()
-                    .fill(AppTheme.categoryLightColor(category))
+                    .fill(info.lightColor)
                     .frame(width: 40, height: 40)
-                Image(systemName: AppTheme.categoryIcon(category))
+                Image(systemName: info.icon)
                     .font(.system(size: 16))
-                    .foregroundStyle(AppTheme.categoryColor(category))
+                    .foregroundStyle(info.color)
             }
-            Text(category)
+            Text(displayName)
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(colorScheme == .dark ? .white : Color.tfOnSurface)
-            Text("\(count) công việc")
+                .lineLimit(1)
+            Text(strings.tasksCountShort(count))
                 .font(.caption)
                 .foregroundStyle(Color.tfOutline)
         }
@@ -264,12 +273,14 @@ struct CategoryCard: View {
 
 struct UpcomingTaskCard: View {
     let task: Task
+    let strings: AppStrings
+    @EnvironmentObject var categoryManager: CategoryManager
     @Environment(\.colorScheme) var colorScheme
 
     var body: some View {
         HStack(spacing: 0) {
             Rectangle()
-                .fill(AppTheme.categoryColor(task.category))
+                .fill(categoryManager.color(for: task.category))
                 .frame(width: 4)
 
             HStack(spacing: 12) {
@@ -281,18 +292,18 @@ struct UpcomingTaskCard: View {
                     HStack(spacing: 4) {
                         Image(systemName: "clock")
                             .font(.caption2)
-                        Text(task.timeStr.isEmpty ? "Chưa đặt giờ" : task.timeStr)
+                        Text(task.timeStr.isEmpty ? strings.noTime : task.timeStr)
                             .font(.caption)
                     }
                     .foregroundStyle(Color.tfOutline)
                 }
                 Spacer()
-                Text(task.category)
+                Text(strings.localizedCategory(task.category))
                     .font(.caption)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
-                    .background(AppTheme.categoryLightColor(task.category))
-                    .foregroundStyle(AppTheme.categoryColor(task.category))
+                    .background(categoryManager.lightColor(for: task.category))
+                    .foregroundStyle(categoryManager.color(for: task.category))
                     .clipShape(Capsule())
             }
             .padding(12)

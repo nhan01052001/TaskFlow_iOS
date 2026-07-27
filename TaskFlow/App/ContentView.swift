@@ -8,6 +8,8 @@ struct ContentView: View {
     @State private var selectedTab = 0
     @State private var showAddTask = false
     @State private var showNotifications = false
+    @State private var showAddSpending = false
+    @EnvironmentObject var spendingViewModel: SpendingViewModel
 
     var body: some View {
         Group {
@@ -30,6 +32,7 @@ struct ContentView: View {
     private var mainTabView: some View {
         ZStack(alignment: .bottom) {
             TabView(selection: $selectedTab) {
+                // Tab 0: Trang chủ
                 HomeView(
                     viewModel: viewModel,
                     showAddTask: $showAddTask,
@@ -37,33 +40,50 @@ struct ContentView: View {
                 )
                 .tag(0)
 
-                TasksView(
-                    viewModel: viewModel,
-                    showAddTask: $showAddTask,
-                    showNotifications: $showNotifications
-                )
-                .tag(1)
+                // Tab 1: Chi tiêu
+                SpendingView(viewModel: spendingViewModel)
+                    .tag(1)
 
-                CalendarView(
+                // Tab 2: Công việc
+                TasksView(
                     viewModel: viewModel,
                     showAddTask: $showAddTask,
                     showNotifications: $showNotifications
                 )
                 .tag(2)
 
+                // Tab 3: Lịch
+                CalendarView(
+                    viewModel: viewModel,
+                    showAddTask: $showAddTask,
+                    showNotifications: $showNotifications
+                )
+                .tag(3)
+
+                // Tab 4: Hồ sơ
                 ProfileView(
                     viewModel: viewModel,
                     showNotifications: $showNotifications
                 )
-                .tag(3)
+                .tag(4)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
 
             CustomBottomNav(selectedTab: $selectedTab, viewModel: viewModel)
+
+            // ── Global FAB (expandable, dùng chung toàn app) ──
+            GlobalFAB(
+                showAddTask: $showAddTask,
+                showAddSpending: $showAddSpending,
+                taskViewModel: viewModel
+            )
         }
         .ignoresSafeArea(.keyboard)
         .sheet(isPresented: $showAddTask, onDismiss: { viewModel.resetForm() }) {
             AddTaskView(viewModel: viewModel, isPresented: $showAddTask)
+        }
+        .sheet(isPresented: $showAddSpending) {
+            AddSpendingView(viewModel: spendingViewModel, isPresented: $showAddSpending)
         }
         .sheet(isPresented: $showNotifications) {
             NotificationView(viewModel: viewModel)

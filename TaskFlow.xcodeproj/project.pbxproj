@@ -15,11 +15,13 @@
 		17E2073D67682AA4227F4C50 /* SpendingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25B9338BAE6B7667046FA4D7 /* SpendingModel.swift */; };
 		2213EE3A028560A9B13E36E3 /* MigrationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D93BF8A5D3B49855891F9D /* MigrationManager.swift */; };
 		277FA2B95A96C62A065B1517 /* AddTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98BD4AE8F5F141BD59AD7D4E /* AddTaskView.swift */; };
+		2A42C0FE50DD15DA98A236F6 /* AmountExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EB9F9A0D527062E8BF35D37 /* AmountExtractor.swift */; };
 		349DBE6F96C3B9CDBFC16449 /* Task.swift in Sources */ = {isa = PBXBuildFile; fileRef = D522D2ABDB8A186B2DDAF4F3 /* Task.swift */; };
 		3CC307D9700E91DF2D56A1D4 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BC759420D158D992ED4EE3 /* SplashView.swift */; };
 		400A91E9C4F588C32350398B /* GlobalFAB.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCA4C2A762D3288804078682 /* GlobalFAB.swift */; };
 		427B3094CE2E10BE8D337165 /* SpendingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1519090096418149D6ADB946 /* SpendingViewModel.swift */; };
 		4BB03E2D43FAE1F422881B47 /* TaskDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 864A2A299E0276942454B5C3 /* TaskDetailView.swift */; };
+		54B0957B8C42B16882B01635 /* AmountExtractorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 305555EBC9BA3DD97604DAAE /* AmountExtractorTests.swift */; };
 		5536F567E324939095BAEFDC /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE8003E592DB562F21D27DD2 /* ProfileView.swift */; };
 		584B01E90216A6851D3264D5 /* NotificationHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26C7A6F8C720283F98D6016C /* NotificationHelper.swift */; };
 		5B147F86DEFBF92E472CDE19 /* Repositories.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71139D95D2D281A5F3D8000F /* Repositories.swift */; };
@@ -99,7 +101,9 @@
 		26C7A6F8C720283F98D6016C /* NotificationHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationHelper.swift; sourceTree = "<group>"; };
 		2AAC5312B4852956C18ACD3F /* NotificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationView.swift; sourceTree = "<group>"; };
 		2EFAB26100F323CC9EEC650C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		305555EBC9BA3DD97604DAAE /* AmountExtractorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmountExtractorTests.swift; sourceTree = "<group>"; };
 		3A09B08CE838DDE26CFB0B56 /* TaskFlowWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TaskFlowWidget.entitlements; sourceTree = "<group>"; };
+		3EB9F9A0D527062E8BF35D37 /* AmountExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmountExtractor.swift; sourceTree = "<group>"; };
 		42EB3C767F279BE3B892BABE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		45F06491A78203D78997641F /* TaskItemCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskItemCard.swift; sourceTree = "<group>"; };
 		63DBC8B69EBF3ACB0D30F5D8 /* SwipeableTaskRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeableTaskRow.swift; sourceTree = "<group>"; };
@@ -344,6 +348,7 @@
 		B0F98E9921627BD7DB762762 /* Chat */ = {
 			isa = PBXGroup;
 			children = (
+				3EB9F9A0D527062E8BF35D37 /* AmountExtractor.swift */,
 				C268B7F00CD127B67277D1E6 /* TextNormalizer.swift */,
 			);
 			path = Chat;
@@ -403,6 +408,7 @@
 		ED4580D9F84F692FE235A53E /* TaskFlowTests */ = {
 			isa = PBXGroup;
 			children = (
+				305555EBC9BA3DD97604DAAE /* AmountExtractorTests.swift */,
 				E92DA0D08316CFF75AAF1FB0 /* TaskFlowTestsPlaceholder.swift */,
 				F93CD75C9B48839AF86173EB /* TextNormalizerTests.swift */,
 			);
@@ -533,6 +539,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				54B0957B8C42B16882B01635 /* AmountExtractorTests.swift in Sources */,
 				7F682BE5D600DA71E31EE0C2 /* TaskFlowTestsPlaceholder.swift in Sources */,
 				10201BB4254F8592B6B4120F /* TextNormalizerTests.swift in Sources */,
 			);
@@ -553,6 +560,7 @@
 				1300C449785C52D5DF54FB2E /* AddSpendingView.swift in Sources */,
 				277FA2B95A96C62A065B1517 /* AddTaskView.swift in Sources */,
 				B5659A2A8B8C53E9C3FD003B /* AllSpendingView.swift in Sources */,
+				2A42C0FE50DD15DA98A236F6 /* AmountExtractor.swift in Sources */,
 				841CCAE5761C511E32CC246E /* AppBackup.swift in Sources */,
 				A66B3A43AADEEB15354B66D5 /* AppColors.swift in Sources */,
 				9FD068B062AD567534AE90A3 /* AppStrings.swift in Sources */,

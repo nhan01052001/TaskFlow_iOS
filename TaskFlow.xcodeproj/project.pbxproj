@@ -16,6 +16,8 @@
 		2213EE3A028560A9B13E36E3 /* MigrationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D93BF8A5D3B49855891F9D /* MigrationManager.swift */; };
 		277FA2B95A96C62A065B1517 /* AddTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98BD4AE8F5F141BD59AD7D4E /* AddTaskView.swift */; };
 		2A42C0FE50DD15DA98A236F6 /* AmountExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EB9F9A0D527062E8BF35D37 /* AmountExtractor.swift */; };
+		04FF953EA0D348189A376906 /* DateTimeExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE7284560D1475C854DCA40 /* DateTimeExtractor.swift */; };
+		9D1D58F298A04B12B810DA9A /* DateTimeExtractorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED69FFDD20EE40CEAF600F62 /* DateTimeExtractorTests.swift */; };
 		349DBE6F96C3B9CDBFC16449 /* Task.swift in Sources */ = {isa = PBXBuildFile; fileRef = D522D2ABDB8A186B2DDAF4F3 /* Task.swift */; };
 		3CC307D9700E91DF2D56A1D4 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BC759420D158D992ED4EE3 /* SplashView.swift */; };
 		400A91E9C4F588C32350398B /* GlobalFAB.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCA4C2A762D3288804078682 /* GlobalFAB.swift */; };
@@ -104,6 +106,8 @@
 		305555EBC9BA3DD97604DAAE /* AmountExtractorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmountExtractorTests.swift; sourceTree = "<group>"; };
 		3A09B08CE838DDE26CFB0B56 /* TaskFlowWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TaskFlowWidget.entitlements; sourceTree = "<group>"; };
 		3EB9F9A0D527062E8BF35D37 /* AmountExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmountExtractor.swift; sourceTree = "<group>"; };
+		8FE7284560D1475C854DCA40 /* DateTimeExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateTimeExtractor.swift; sourceTree = "<group>"; };
+		ED69FFDD20EE40CEAF600F62 /* DateTimeExtractorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateTimeExtractorTests.swift; sourceTree = "<group>"; };
 		42EB3C767F279BE3B892BABE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		45F06491A78203D78997641F /* TaskItemCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskItemCard.swift; sourceTree = "<group>"; };
 		63DBC8B69EBF3ACB0D30F5D8 /* SwipeableTaskRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeableTaskRow.swift; sourceTree = "<group>"; };
@@ -349,6 +353,7 @@
 			isa = PBXGroup;
 			children = (
 				3EB9F9A0D527062E8BF35D37 /* AmountExtractor.swift */,
+				8FE7284560D1475C854DCA40 /* DateTimeExtractor.swift */,
 				C268B7F00CD127B67277D1E6 /* TextNormalizer.swift */,
 			);
 			path = Chat;
@@ -409,6 +414,7 @@
 			isa = PBXGroup;
 			children = (
 				305555EBC9BA3DD97604DAAE /* AmountExtractorTests.swift */,
+				ED69FFDD20EE40CEAF600F62 /* DateTimeExtractorTests.swift */,
 				E92DA0D08316CFF75AAF1FB0 /* TaskFlowTestsPlaceholder.swift */,
 				F93CD75C9B48839AF86173EB /* TextNormalizerTests.swift */,
 			);
@@ -540,6 +546,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				54B0957B8C42B16882B01635 /* AmountExtractorTests.swift in Sources */,
+				9D1D58F298A04B12B810DA9A /* DateTimeExtractorTests.swift in Sources */,
 				7F682BE5D600DA71E31EE0C2 /* TaskFlowTestsPlaceholder.swift in Sources */,
 				10201BB4254F8592B6B4120F /* TextNormalizerTests.swift in Sources */,
 			);
@@ -562,6 +569,7 @@
 				B5659A2A8B8C53E9C3FD003B /* AllSpendingView.swift in Sources */,
 				2A42C0FE50DD15DA98A236F6 /* AmountExtractor.swift in Sources */,
 				841CCAE5761C511E32CC246E /* AppBackup.swift in Sources */,
+				04FF953EA0D348189A376906 /* DateTimeExtractor.swift in Sources */,
 				A66B3A43AADEEB15354B66D5 /* AppColors.swift in Sources */,
 				9FD068B062AD567534AE90A3 /* AppStrings.swift in Sources */,
 				985BCE87F26D7100DE273FB0 /* CalendarView.swift in Sources */,

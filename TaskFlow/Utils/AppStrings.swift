@@ -178,6 +178,24 @@ struct AppStrings: Sendable {
     let delete: String
     let confirm: String
     let greeting: @Sendable (String) -> String
+
+    // Chat
+    let chatTitle: String
+    let chatInputPlaceholder: String
+    let chatUndo: String
+    let chatUndone: String
+    let chatUnknownReply: String
+    let chatAskTaskTitle: String
+    let chatAskAmount: String
+    let chatTaskCreated: @Sendable (String, String) -> String
+    let chatSpendingCreated: @Sendable (String, String) -> String
+    let chatTodayTasksEmpty: String
+    let chatTodayTasksHeader: @Sendable (Int) -> String
+    let chatSpendingSummary: @Sendable (String, String) -> String
+    let chatSpendingTopCategory: @Sendable (String, String) -> String
+    let periodToday: String
+    let periodWeek: String
+    let periodMonth: String
 }
 
 // MARK: - Category / Priority helpers
@@ -354,7 +372,23 @@ nonisolated(unsafe) let viStrings = AppStrings(
     noTime: "Chưa đặt giờ",
     delete: "Xóa",
     confirm: "Xác nhận",
-    greeting: { "Xin chào, \($0)!" }
+    greeting: { "Xin chào, \($0)!" },
+    chatTitle: "Trợ lý TaskFlow",
+    chatInputPlaceholder: "Nhắn gì đó...",
+    chatUndo: "Hoàn tác",
+    chatUndone: "Đã hoàn tác.",
+    chatUnknownReply: "Xin lỗi, mình chưa hiểu câu này. Bạn có thể thử: \"thêm việc...\", \"chi ...\", \"hôm nay có việc gì\".",
+    chatAskTaskTitle: "Bạn muốn thêm công việc gì?",
+    chatAskAmount: "Bạn đã chi bao nhiêu tiền?",
+    chatTaskCreated: { title, when in "Đã thêm việc: \(title) (\(when))" },
+    chatSpendingCreated: { amount, category in "Đã ghi chi tiêu: \(amount) - \(category)" },
+    chatTodayTasksEmpty: "Hôm nay bạn chưa có công việc nào.",
+    chatTodayTasksHeader: { count in "Hôm nay bạn có \(count) công việc:" },
+    chatSpendingSummary: { period, total in "\(period): bạn đã chi \(total)" },
+    chatSpendingTopCategory: { category, amount in "Chi nhiều nhất cho: \(category) (\(amount))" },
+    periodToday: "Hôm nay",
+    periodWeek: "Tuần này",
+    periodMonth: "Tháng này"
 )
 
 // MARK: - English
@@ -506,7 +540,23 @@ nonisolated(unsafe) let enStrings = AppStrings(
     noTime: "No time set",
     delete: "Delete",
     confirm: "Confirm",
-    greeting: { "Hello, \($0)!" }
+    greeting: { "Hello, \($0)!" },
+    chatTitle: "TaskFlow Assistant",
+    chatInputPlaceholder: "Type something...",
+    chatUndo: "Undo",
+    chatUndone: "Undone.",
+    chatUnknownReply: "Sorry, I didn't understand that. Try: \"add task...\", \"spent...\", \"what's on today\".",
+    chatAskTaskTitle: "What task would you like to add?",
+    chatAskAmount: "How much did you spend?",
+    chatTaskCreated: { title, when in "Added task: \(title) (\(when))" },
+    chatSpendingCreated: { amount, category in "Logged spending: \(amount) - \(category)" },
+    chatTodayTasksEmpty: "You have no tasks today.",
+    chatTodayTasksHeader: { count in "You have \(count) task(s) today:" },
+    chatSpendingSummary: { period, total in "\(period): you've spent \(total)" },
+    chatSpendingTopCategory: { category, amount in "Most spent on: \(category) (\(amount))" },
+    periodToday: "Today",
+    periodWeek: "This week",
+    periodMonth: "This month"
 )
 
 // MARK: - Localization Manager

@@ -27,6 +27,8 @@
 		D6906F2513C84ABE8827B54F /* IntentMatcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7AD1FB3AE549E594C18CA0 /* IntentMatcherTests.swift */; };
 		656E9F3BA3F4405EA17D704D /* ChatTitleCleanerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA3967C221644DDAAF6B20E /* ChatTitleCleanerTests.swift */; };
 		F6996F6C154D457587E219C7 /* ChatIntentHandlerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0532D34E25437B91BBBA3B /* ChatIntentHandlerTests.swift */; };
+		B2DA68AE97654D09AC87AED1 /* ChatViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1E503FA9B3A4AB4A1FB7432 /* ChatViewModelTests.swift */; };
+		7BEF2203F8344EFFB8782D95 /* ChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 588389CD9A134844A2BECB06 /* ChatViewModel.swift */; };
 		04FF953EA0D348189A376906 /* DateTimeExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE7284560D1475C854DCA40 /* DateTimeExtractor.swift */; };
 		9D1D58F298A04B12B810DA9A /* DateTimeExtractorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED69FFDD20EE40CEAF600F62 /* DateTimeExtractorTests.swift */; };
 		349DBE6F96C3B9CDBFC16449 /* Task.swift in Sources */ = {isa = PBXBuildFile; fileRef = D522D2ABDB8A186B2DDAF4F3 /* Task.swift */; };
@@ -132,6 +134,8 @@
 		11864B2AF9B24022B8DADB61 /* ChatIntentHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatIntentHandler.swift; sourceTree = "<group>"; };
 		BAA3967C221644DDAAF6B20E /* ChatTitleCleanerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTitleCleanerTests.swift; sourceTree = "<group>"; };
 		5E0532D34E25437B91BBBA3B /* ChatIntentHandlerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatIntentHandlerTests.swift; sourceTree = "<group>"; };
+		A1E503FA9B3A4AB4A1FB7432 /* ChatViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewModelTests.swift; sourceTree = "<group>"; };
+		588389CD9A134844A2BECB06 /* ChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewModel.swift; sourceTree = "<group>"; };
 		8FE7284560D1475C854DCA40 /* DateTimeExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateTimeExtractor.swift; sourceTree = "<group>"; };
 		ED69FFDD20EE40CEAF600F62 /* DateTimeExtractorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateTimeExtractorTests.swift; sourceTree = "<group>"; };
 		42EB3C767F279BE3B892BABE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -334,6 +338,7 @@
 			children = (
 				1519090096418149D6ADB946 /* SpendingViewModel.swift */,
 				B960712EB4A3F9ED1ED3AF9B /* TaskViewModel.swift */,
+				588389CD9A134844A2BECB06 /* ChatViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -464,6 +469,7 @@
 				F93CD75C9B48839AF86173EB /* TextNormalizerTests.swift */,
 				BAA3967C221644DDAAF6B20E /* ChatTitleCleanerTests.swift */,
 				5E0532D34E25437B91BBBA3B /* ChatIntentHandlerTests.swift */,
+				A1E503FA9B3A4AB4A1FB7432 /* ChatViewModelTests.swift */,
 			);
 			path = TaskFlowTests;
 			sourceTree = "<group>";
@@ -601,6 +607,7 @@
 				10201BB4254F8592B6B4120F /* TextNormalizerTests.swift in Sources */,
 				656E9F3BA3F4405EA17D704D /* ChatTitleCleanerTests.swift in Sources */,
 				F6996F6C154D457587E219C7 /* ChatIntentHandlerTests.swift in Sources */,
+				B2DA68AE97654D09AC87AED1 /* ChatViewModelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -653,6 +660,7 @@
 				75CDA13DE4F20A4619ABC598 /* SpendingPDFExporter.swift in Sources */,
 				0C85F4906D7A9145B249781F /* SpendingView.swift in Sources */,
 				427B3094CE2E10BE8D337165 /* SpendingViewModel.swift in Sources */,
+				7BEF2203F8344EFFB8782D95 /* ChatViewModel.swift in Sources */,
 				3CC307D9700E91DF2D56A1D4 /* SplashView.swift in Sources */,
 				856A8440B8A45BD9ACEBCE49 /* SwiftDataRepositories.swift in Sources */,
 				A26D8715B2A9BA04F127C336 /* SwipeableTaskRow.swift in Sources */,

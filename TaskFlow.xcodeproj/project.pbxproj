@@ -203,7 +203,6 @@
 				09AE62E98FA111629360AB0D /* TaskFlow.entitlements */,
 				4B6E0D3A117608983F6AB524 /* App */,
 				004B4C54997B996C4DF822A9 /* Components */,
-				589CD664CB1E95ED83817FC7 /* Data */,
 				5A70153EA0B07D525EC993FE /* Models */,
 				2E6346CB4B9F36E02D408748 /* Repositories */,
 				4D2616B4285563B7490E9D7B /* Resources */,
@@ -251,13 +250,6 @@
 				864A2A299E0276942454B5C3 /* TaskDetailView.swift */,
 			);
 			path = TaskDetail;
-			sourceTree = "<group>";
-		};
-		589CD664CB1E95ED83817FC7 /* Data */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Data;
 			sourceTree = "<group>";
 		};
 		5A2D11AFA4CD7686AEC41199 /* Calendar */ = {
@@ -479,6 +471,15 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					82DD59315FFDFD4DD3B225F2 = {
+						DevelopmentTeam = KC4AHW89F6;
+					};
+					8EB882D1DD71FB7B601277B7 = {
+						DevelopmentTeam = KC4AHW89F6;
+					};
+					F46038CBB76F1C06E3AED6D7 = {
+						DevelopmentTeam = KC4AHW89F6;
+					};
 				};
 			};
 			buildConfigurationList = 364E626E1155324FDBAD76FB /* Build configuration list for PBXProject "TaskFlow" */;
@@ -738,6 +739,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = KC4AHW89F6;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -802,6 +804,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = KC4AHW89F6;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;

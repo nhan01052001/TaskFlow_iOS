@@ -35,7 +35,20 @@ targets:
     dependencies:
       - target: TaskFlowWidget
     scheme:
-      testTargets: []
+      testTargets: [TaskFlowTests]
+
+  TaskFlowTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - TaskFlowTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vnresource.taskflow.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: TaskFlow
 
   TaskFlowWidget:
     type: app-extension

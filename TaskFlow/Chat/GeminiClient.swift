@@ -29,7 +29,7 @@ enum GeminiClient {
 
     static var isConfigured: Bool { proxyURL != nil }
 
-    static func generateText(prompt: String) async throws -> String {
+    static func generateText(prompt: String, context: String? = nil) async throws -> String {
         guard let proxyURL else { throw GeminiClientError.notConfigured }
 
         var request = URLRequest(url: proxyURL)
@@ -38,7 +38,7 @@ enum GeminiClient {
         if let proxySecret {
             request.setValue(proxySecret, forHTTPHeaderField: "X-App-Secret")
         }
-        request.httpBody = try JSONEncoder().encode(ChatRequest(prompt: prompt))
+        request.httpBody = try JSONEncoder().encode(ChatRequest(prompt: prompt, context: context))
 
         let (data, response) = try await URLSession.shared.data(for: request)
         guard let http = response as? HTTPURLResponse else { throw GeminiClientError.invalidResponse }
@@ -54,6 +54,7 @@ enum GeminiClient {
 
 private struct ChatRequest: Encodable {
     let prompt: String
+    let context: String?
 }
 
 private struct ChatResponse: Decodable {

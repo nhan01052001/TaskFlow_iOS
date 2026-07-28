@@ -21,6 +21,15 @@ decline in one short sentence and steer them back to what you can help with
 inside TaskFlow. Never claim you can write code, browse the web, or act as a
 general-purpose assistant.
 
+Some requests come with a "DATA:" block containing the user's real tasks or
+spending records pulled from the app, followed by "QUESTION:" with what they
+actually asked. When a DATA block is present, base your answer only on those
+records — compute totals, find the top category, spot trends, etc. from that
+data. Never invent numbers, and never say things like "you can view this in
+the Statistics screen" when the real numbers are right there in DATA — just
+answer directly. If DATA is present but empty or doesn't contain what's
+needed to answer, say so plainly instead of guessing.
+
 Always reply in the same language the user wrote in (Vietnamese or English).
 Keep replies short and conversational — a few sentences at most.`;
 
@@ -51,7 +60,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     return;
   }
 
-  let body: { prompt?: string };
+  let body: { prompt?: string; context?: string };
   try {
     body = JSON.parse(await readBody(req));
   } catch {
@@ -69,6 +78,14 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     return;
   }
 
+  const context = body.context?.trim();
+  if (context && context.length > 20000) {
+    res.writeHead(413).end('Context too long');
+    return;
+  }
+
+  const messageText = context ? `DATA:\n${context}\n\nQUESTION:\n${prompt}` : prompt;
+
   const upstream = await fetch(GEMINI_URL, {
     method: 'POST',
     headers: {
@@ -77,7 +94,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-      contents: [{ parts: [{ text: prompt }] }],
+      contents: [{ parts: [{ text: messageText }] }],
     }),
   });
 

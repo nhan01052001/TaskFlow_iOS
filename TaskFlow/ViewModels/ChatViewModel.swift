@@ -73,7 +73,21 @@ class ChatViewModel: ObservableObject {
         // back to the local rule-based reply otherwise.
         let isActionable = matched.kind == .createTask || matched.kind == .createSpending
         if canUseAI, !isActionable {
-            _Concurrency.Task { await respondWithGemini(to: text) }
+            // Ground the AI's answer in the user's real local data instead of
+            // sending the bare question — e.g. "querySpending" without this
+            // context makes Gemini answer with generic app-navigation advice
+            // instead of actual numbers, since it has no other way to know
+            // what the user spent.
+            let context: String?
+            switch matched.kind {
+            case .querySpending:
+                context = ChatDataContext.spendingContext(spendingViewModel: spendingViewModel)
+            case .queryTasksToday:
+                context = ChatDataContext.tasksContext(taskViewModel: taskViewModel)
+            default:
+                context = nil
+            }
+            _Concurrency.Task { await respondWithGemini(to: text, context: context) }
             return
         }
 
@@ -87,9 +101,9 @@ class ChatViewModel: ObservableObject {
         insertBotReply(reply)
     }
 
-    private func respondWithGemini(to text: String) async {
+    private func respondWithGemini(to text: String, context: String?) async {
         do {
-            let answer = try await GeminiClient.generateText(prompt: text)
+            let answer = try await GeminiClient.generateText(prompt: text, context: context)
             insertBotReply(ChatBotReply(text: answer))
         } catch {
             insertBotReply(ChatBotReply(text: localization.strings.chatUnknownReply))

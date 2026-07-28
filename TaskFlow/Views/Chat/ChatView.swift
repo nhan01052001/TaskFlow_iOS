@@ -108,18 +108,23 @@ struct ChatView: View {
             )
             .scaleEffect(speechRecognizer.isRecording ? 1.15 : 1)
             .animation(.easeInOut(duration: 0.2), value: speechRecognizer.isRecording)
-            .gesture(
-                DragGesture(minimumDistance: 0)
-                    .onChanged { _ in
-                        guard !isMicPressed else { return }
-                        isMicPressed = true
-                        beginVoiceInput()
-                    }
-                    .onEnded { _ in
-                        isMicPressed = false
-                        endVoiceInput()
-                    }
-            )
+            .contentShape(Circle())
+            // A zero-distance DragGesture claims every touch in its frame
+            // immediately, which put it in contention with the system's own
+            // gesture arbitration (surfaced as "System gesture gate timed
+            // out") for touches near the adjacent TextField/keyboard.
+            // onLongPressGesture's press/release tracking is the idiomatic
+            // SwiftUI mechanism for a push-to-talk button and doesn't fight
+            // the system for touch priority the same way.
+            .onLongPressGesture(minimumDuration: .infinity, maximumDistance: 50, perform: {}, onPressingChanged: { pressing in
+                guard pressing != isMicPressed else { return }
+                isMicPressed = pressing
+                if pressing {
+                    beginVoiceInput()
+                } else {
+                    endVoiceInput()
+                }
+            })
     }
 
     private func beginVoiceInput() {

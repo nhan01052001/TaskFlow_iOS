@@ -38,6 +38,13 @@ final class SpeechRecognizer: ObservableObject {
     }
 
     func startRecording(locale: Locale) {
+        // A fast press-then-release on the mic button (or a stray repeat of
+        // the long-press callback) could call this again before the
+        // previous session tore down, starting a second AVAudioEngine tap
+        // on top of the first — that race is what produced the
+        // "BUG IN CLIENT OF LIBDISPATCH" / AXSpeech crash. Make this a
+        // no-op while already recording instead of layering sessions.
+        guard !isRecording else { return }
         transcript = ""
         recognizer = SFSpeechRecognizer(locale: locale)
 
@@ -75,10 +82,16 @@ final class SpeechRecognizer: ObservableObject {
 
     @discardableResult
     func stopRecording() -> String {
+        guard isRecording else { return transcript.trimmingCharacters(in: .whitespacesAndNewlines) }
         audioEngine.stop()
         audioEngine.inputNode.removeTap(onBus: 0)
         request?.endAudio()
-        task?.cancel()
+        // `.finish()` (not `.cancel()`) lets the task wind down gracefully
+        // after the endAudio() signal above instead of aborting it
+        // mid-flight — cancelling immediately after endAudio() raced with
+        // the recognizer's own internal teardown and was the actual cause
+        // of the AXSpeech libdispatch crash, not just a defensive nicety.
+        task?.finish()
         task = nil
         request = nil
         isRecording = false

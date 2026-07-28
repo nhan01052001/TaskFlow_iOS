@@ -7,6 +7,11 @@ options:
   generateEmptyDirectories: true
   createIntermediateGroups: true
 
+packages:
+  Lottie:
+    url: https://github.com/airbnb/lottie-ios
+    from: 4.5.0
+
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -38,6 +43,7 @@ targets:
       Release: Config/Secrets.xcconfig
     dependencies:
       - target: TaskFlowWidget
+      - package: Lottie
     scheme:
       testTargets: [TaskFlowTests]
 

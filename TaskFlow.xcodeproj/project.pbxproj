@@ -18,6 +18,7 @@
 		2213EE3A028560A9B13E36E3 /* MigrationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D93BF8A5D3B49855891F9D /* MigrationManager.swift */; };
 		277FA2B95A96C62A065B1517 /* AddTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98BD4AE8F5F141BD59AD7D4E /* AddTaskView.swift */; };
 		2A42C0FE50DD15DA98A236F6 /* AmountExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EB9F9A0D527062E8BF35D37 /* AmountExtractor.swift */; };
+		2FF789E6C2F581442FCE2DB1 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = D456F894FCC778F6F630FAAA /* Lottie */; };
 		349DBE6F96C3B9CDBFC16449 /* Task.swift in Sources */ = {isa = PBXBuildFile; fileRef = D522D2ABDB8A186B2DDAF4F3 /* Task.swift */; };
 		36A388D45A4B602FF5505CE1 /* ChatMessageRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8096A3F68A5BC80FA8DC8D71 /* ChatMessageRow.swift */; };
 		397F44ECD0B77F5436368278 /* DateTimeExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 122BCC8BF847E1259817854D /* DateTimeExtractor.swift */; };
@@ -73,6 +74,7 @@
 		E9EC374D6DEA3774F318FA44 /* CategoryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3D3222F5FDE4C6C7A0DB1D8 /* CategoryManager.swift */; };
 		EBC90BCF6741450B9327816D /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57DA1B634E48D461CB3349DC /* ChatMessage.swift */; };
 		F79995A59037B1EF4F45C52B /* WheelTimePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E4146DF7407A5AE1CB3266D /* WheelTimePicker.swift */; };
+		FA49585B0433B620671E79A7 /* chatbot.json in Resources */ = {isa = PBXBuildFile; fileRef = 50F6AA8C2A4A7EDFD6476A7C /* chatbot.json */; };
 		FA5F3CD801F6F83197F6D721 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01DEC5E26983D53F9D2E53F9 /* WidgetKit.framework */; };
 		FDAD88820D27F3C2F8665352 /* ChatIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88EEDD9D4B9EC56737C2547D /* ChatIntent.swift */; };
 		FE7240DC903A9686A4864703 /* ChatBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A794E59D84F760107622F275 /* ChatBubbleView.swift */; };
@@ -136,6 +138,7 @@
 		44559F7526B8CC4325BE37DF /* ChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewModel.swift; sourceTree = "<group>"; };
 		45F06491A78203D78997641F /* TaskItemCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskItemCard.swift; sourceTree = "<group>"; };
 		48B071945F62C1134A32B3C8 /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitor.swift; sourceTree = "<group>"; };
+		50F6AA8C2A4A7EDFD6476A7C /* chatbot.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = chatbot.json; sourceTree = "<group>"; };
 		51DEE8EAB0F9996B519CDCB5 /* IntentMatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentMatcherTests.swift; sourceTree = "<group>"; };
 		57DA1B634E48D461CB3349DC /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
 		5A2688B1773A2F5F45F34979 /* TypingIndicatorRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingIndicatorRow.swift; sourceTree = "<group>"; };
@@ -197,6 +200,14 @@
 			files = (
 				FA5F3CD801F6F83197F6D721 /* WidgetKit.framework in Frameworks */,
 				ABD1C94478884D03BDEF005A /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		714429EBB5B2106F63E35641 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2FF789E6C2F581442FCE2DB1 /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -314,6 +325,7 @@
 			children = (
 				D1811F189551CF202B03C56C /* Assets.xcassets */,
 				9DE882F15158CDB02827105A /* Info.plist */,
+				D0F53DCC297B5F474B2F0295 /* Animations */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -474,6 +486,14 @@
 			path = Spending;
 			sourceTree = "<group>";
 		};
+		D0F53DCC297B5F474B2F0295 /* Animations */ = {
+			isa = PBXGroup;
+			children = (
+				50F6AA8C2A4A7EDFD6476A7C /* chatbot.json */,
+			);
+			path = Animations;
+			sourceTree = "<group>";
+		};
 		E4241FCC9E55C3E43D561EE0 /* Tasks */ = {
 			isa = PBXGroup;
 			children = (
@@ -553,6 +573,7 @@
 			buildPhases = (
 				B5D61055E5668D749507AAB3 /* Sources */,
 				43FF09B7902C461C03BC307F /* Resources */,
+				714429EBB5B2106F63E35641 /* Frameworks */,
 				26307A536872AB83462636F8 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -562,6 +583,7 @@
 			);
 			name = TaskFlow;
 			packageProductDependencies = (
+				D456F894FCC778F6F630FAAA /* Lottie */,
 			);
 			productName = TaskFlow;
 			productReference = E6FF2BD4A15C028AD24D7738 /* TaskFlow.app */;
@@ -614,6 +636,9 @@
 			);
 			mainGroup = EA5549F0888D0EB8D063E2AB;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7B065A709DB113C9C07C00A6 /* XCRemoteSwiftPackageReference "lottie-ios" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 207E24C944C19F44134D97F7 /* Products */;
 			projectDirPath = "";
@@ -632,6 +657,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D4ED9C99E000D227B2C78BD3 /* Assets.xcassets in Resources */,
+				FA49585B0433B620671E79A7 /* chatbot.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1032,6 +1058,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7B065A709DB113C9C07C00A6 /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.5.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D456F894FCC778F6F630FAAA /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7B065A709DB113C9C07C00A6 /* XCRemoteSwiftPackageReference "lottie-ios" */;
+			productName = Lottie;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 459B1CC7F4080FE20BFFA295 /* Project object */;
 }

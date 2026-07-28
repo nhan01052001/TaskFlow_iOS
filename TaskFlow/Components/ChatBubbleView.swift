@@ -1,4 +1,5 @@
 import SwiftUI
+import Lottie
 
 struct ChatBubbleView: View {
     @Binding var showChat: Bool
@@ -25,9 +26,9 @@ struct ChatBubbleView: View {
                 .frame(width: 56, height: 56)
                 .shadow(color: Color.tfPrimaryContainer.opacity(0.45), radius: 10, x: 0, y: 5)
                 .overlay(
-                    Image(systemName: "message.fill")
-                        .font(.system(size: 22))
-                        .foregroundStyle(.white)
+                    LottieView(animation: .named("chatbot"))
+                        .playing(loopMode: .loop)
+                        .frame(width: 44, height: 44)
                 )
                 .position(x: position.x + dragOffset.width, y: position.y + dragOffset.height)
                 .gesture(

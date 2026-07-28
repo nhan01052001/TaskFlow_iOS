@@ -53,11 +53,13 @@ enum ChatIntentRules {
                 "bao nhiêu", "nhiều nhất", "tiêu gì",
                 "kiểm tra chi tiêu", "xem chi tiêu", "tổng chi tiêu",
                 "báo cáo chi tiêu", "chi tiêu trong tháng", "chi tiêu tháng này",
-                "chi tiêu tuần này", "chi tiêu hôm nay",
+                "chi tiêu tuần này", "chi tiêu hôm nay", "thống kê chi tiêu",
+                "thống kê chi", "thống kê tiêu",
             ],
             en: [
                 "how much", "spending this", "most on",
                 "check spending", "view spending", "total spending", "spending report",
+                "spending stats", "spending statistics",
             ]
         ),
         IntentRule(

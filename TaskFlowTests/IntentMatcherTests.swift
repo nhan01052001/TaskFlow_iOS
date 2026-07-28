@@ -46,6 +46,18 @@ final class IntentMatcherTests: XCTestCase {
         XCTAssertEqual(IntentMatcher.match("tôi vừa trả 50k tiền điện").kind, .createSpending)
     }
 
+    func testQuerySpendingStatsThisMonthDoesNotFalsePositiveAsCreateSpending() {
+        XCTAssertEqual(IntentMatcher.match("Thống kê chi tiêu tháng này").kind, .querySpending)
+    }
+
+    func testCreateSpendingRequiresAnAmountToClassify() {
+        // "tiêu " alone is far too generic to safely trust — without an
+        // amount in the message this must NOT be treated as a spending
+        // creation command (it would otherwise ask "how much did you
+        // spend?" for a message that was never trying to log spending).
+        XCTAssertNotEqual(IntentMatcher.match("tiêu chí đánh giá công việc là gì").kind, .createSpending)
+    }
+
     func testAdviceDoesNotFalsePositiveAsCreateSpending() {
         XCTAssertEqual(IntentMatcher.match("Phân tích chi tiêu tháng này giúp tôi tiết kiệm hơn").kind, .advice)
     }

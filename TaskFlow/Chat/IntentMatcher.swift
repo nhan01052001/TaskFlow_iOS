@@ -14,9 +14,19 @@ enum IntentMatcher {
         for rule in ChatIntentRules.orderedRules {
             let haystack = rule.kind == .createSpending ? foldedForCreateSpending : folded
             for phrase in rule.vi + rule.en {
-                if haystack.contains(TextNormalizer.foldingDiacritics(phrase)) {
-                    return MatchedIntent(kind: rule.kind, faqEntry: nil)
+                guard haystack.contains(TextNormalizer.foldingDiacritics(phrase)) else { continue }
+
+                // createSpending's keywords ("chi ", "tiêu ", "mua ", "trả ")
+                // are short, common words that keep colliding with unrelated
+                // phrasing (e.g. "thống kê cho tiêu tháng này" contains
+                // "tiêu "). Patching each new collision individually doesn't
+                // scale — instead require an actual amount to be present, the
+                // one thing every real "log a spending" message has and
+                // these false positives never do.
+                if rule.kind == .createSpending, AmountExtractor.extract(from: text) == nil {
+                    continue
                 }
+                return MatchedIntent(kind: rule.kind, faqEntry: nil)
             }
         }
 

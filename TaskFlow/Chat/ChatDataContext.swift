@@ -37,6 +37,17 @@ enum ChatDataContext {
         if let topCategory {
             lines.append("Danh mục chi nhiều nhất tháng này: \(topCategory.key) (\(Int(topCategory.value))đ)")
         }
+
+        // Without this, AI-routed questions like "ngày nào chi nhiều nhất"
+        // (via the "AI:" prefix or an AI-classified advice fallback) had no
+        // day-level fact to work with, even though the local handler
+        // already computes the exact same thing for its own reply path.
+        let byDay = Dictionary(grouping: expensesThisMonth) { cal.startOfDay(for: $0.date) }
+            .mapValues { $0.reduce(0) { $0 + abs($1.amount) } }
+        if let topDay = byDay.max(by: { $0.value < $1.value }) {
+            lines.append("Ngày chi tiêu nhiều nhất tháng này: \(topDay.key.formatted(as: "dd/MM/yyyy")) (\(Int(topDay.value))đ)")
+        }
+
         if expensesThisMonth.isEmpty {
             lines.append("Chưa có giao dịch chi tiêu nào trong tháng này.")
         }
@@ -64,6 +75,19 @@ enum ChatDataContext {
         if let topCategory {
             lines.append("Danh mục có nhiều việc nhất: \(topCategory.key) (\(topCategory.value) việc)")
         }
+
+        // Counts alone can't answer "what's due tomorrow" — this is still
+        // Swift listing exact titles/times it already has, not AI guessing,
+        // so it doesn't violate the "AI never computes" rule.
+        guard let tomorrow = cal.date(byAdding: .day, value: 1, to: today) else {
+            return lines.joined(separator: "\n")
+        }
+        let tomorrowTasks = all.filter { cal.isDate($0.dueDate, inSameDayAs: tomorrow) }
+        if !tomorrowTasks.isEmpty {
+            lines.append("Công việc ngày mai:")
+            lines.append(contentsOf: tomorrowTasks.map { "- \($0.title) (\($0.timeStr))" })
+        }
+
         return lines.joined(separator: "\n")
     }
 }

@@ -14,6 +14,19 @@ npx vercel env add APP_SHARED_SECRET production   # paste a random string you in
 npx vercel deploy --prod
 ```
 
+### Backup keys (optional)
+
+`GEMINI_API_KEY_2` and `GEMINI_API_KEY_3` are optional extra keys. If the
+primary key hits a quota/auth error (429/403 — e.g. a free-tier daily
+limit), the proxy automatically retries the same request with the next
+configured key before giving up. Useful for juggling multiple free-tier
+test keys; not needed once you're on a real paid key.
+
+```bash
+npx vercel env add GEMINI_API_KEY_2 production
+npx vercel env add GEMINI_API_KEY_3 production
+```
+
 Generate a random shared secret, e.g.:
 
 ```bash

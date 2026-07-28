@@ -1,7 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-
-const GEMINI_URL =
-  'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent';
+import { callGemini, configuredKeys } from './_gemini';
 
 // Keeps the assistant scoped to TaskFlow's own feature set — task/spending
 // management and app help — instead of behaving as a general-purpose
@@ -55,8 +53,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     return;
   }
 
-  const geminiKey = process.env.GEMINI_API_KEY;
-  if (!geminiKey) {
+  if (configuredKeys().length === 0) {
     res.writeHead(500).end('Server not configured');
     return;
   }
@@ -87,16 +84,9 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
   const messageText = context ? `DATA:\n${context}\n\nQUESTION:\n${prompt}` : prompt;
 
-  const upstream = await fetch(GEMINI_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-goog-api-key': geminiKey,
-    },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-      contents: [{ parts: [{ text: messageText }] }],
-    }),
+  const upstream = await callGemini({
+    systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+    contents: [{ parts: [{ text: messageText }] }],
   });
 
   if (!upstream.ok) {

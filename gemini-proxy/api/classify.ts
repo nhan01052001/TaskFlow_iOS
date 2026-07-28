@@ -1,7 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-
-const GEMINI_URL =
-  'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent';
+import { callGemini, configuredKeys } from './_gemini';
 
 const VALID_INTENTS = [
   'create_task', 'create_spending', 'query_tasks', 'query_spending', 'advice', 'unknown',
@@ -42,8 +40,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     return;
   }
 
-  const geminiKey = process.env.GEMINI_API_KEY;
-  if (!geminiKey) {
+  if (configuredKeys().length === 0) {
     res.writeHead(500).end('Server not configured');
     return;
   }
@@ -66,21 +63,14 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     return;
   }
 
-  const upstream = await fetch(GEMINI_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-goog-api-key': geminiKey,
-    },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-      contents: [{ parts: [{ text: prompt }] }],
-      // gemini-flash-latest has "thinking" on by default, which consumes
-      // maxOutputTokens on internal reasoning before ever emitting the
-      // label — with too small a budget that silently starves the real
-      // answer to empty. Give it enough room for both.
-      generationConfig: { temperature: 0, maxOutputTokens: 200 },
-    }),
+  const upstream = await callGemini({
+    systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+    contents: [{ parts: [{ text: prompt }] }],
+    // gemini-flash-latest has "thinking" on by default, which consumes
+    // maxOutputTokens on internal reasoning before ever emitting the
+    // label — with too small a budget that silently starves the real
+    // answer to empty. Give it enough room for both.
+    generationConfig: { temperature: 0, maxOutputTokens: 200 },
   });
 
   if (!upstream.ok) {

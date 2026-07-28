@@ -21,15 +21,11 @@ struct ChatBubbleView: View {
 
     var body: some View {
         GeometryReader { geometry in
-            Circle()
-                .fill(Color.tfPrimaryContainer)
-                .frame(width: 56, height: 56)
-                .shadow(color: Color.tfPrimaryContainer.opacity(0.45), radius: 10, x: 0, y: 5)
-                .overlay(
-                    LottieView(animation: .named("chatbot"))
-                        .playing(loopMode: .loop)
-                        .frame(width: 44, height: 44)
-                )
+            LottieView(animation: .named("chatbot"))
+                .playing(loopMode: .loop)
+                .frame(width: 64, height: 64)
+                .contentShape(Circle())
+                .shadow(color: Color.black.opacity(0.25), radius: 8, x: 0, y: 4)
                 .position(x: position.x + dragOffset.width, y: position.y + dragOffset.height)
                 .gesture(
                     DragGesture()

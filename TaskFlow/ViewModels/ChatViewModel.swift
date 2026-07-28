@@ -63,11 +63,16 @@ class ChatViewModel: ObservableObject {
         fetchMessages()
         isWaitingForReply = true
 
-        // Local rule-based matching first; only fall back to the (optional,
-        // networked) Gemini client when nothing local matched, the user has
-        // AI enabled, a proxy is configured, and the device is online.
-        // Everything else stays fully on-device.
-        if IntentMatcher.match(text).kind == .unknown, canUseAI {
+        let matched = IntentMatcher.match(text)
+
+        // Task/spending creation always stays local — Gemini can only reply
+        // with text, it has no way to actually insert a record into the app,
+        // so routing these to AI would silently "create" nothing. Everything
+        // else (queries, FAQ, anything unmatched) prefers the networked AI
+        // when it's enabled, configured, and the device is online, falling
+        // back to the local rule-based reply otherwise.
+        let isActionable = matched.kind == .createTask || matched.kind == .createSpending
+        if canUseAI, !isActionable {
             _Concurrency.Task { await respondWithGemini(to: text) }
             return
         }

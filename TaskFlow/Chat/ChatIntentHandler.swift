@@ -94,6 +94,15 @@ enum ChatIntentHandler {
 
     private static func handleQuerySpending(input: String, spendingViewModel: SpendingViewModel, strings: AppStrings) -> ChatBotReply {
         let folded = TextNormalizer.foldingDiacritics(TextNormalizer.normalize(input))
+
+        // "Ngày nào chi tiêu nhiều nhất?" asks for the single highest-spending
+        // DAY, not the highest-spending category — a different, more granular
+        // calculation than the period-total reply below. Still computed
+        // deterministically in Swift, never guessed by AI.
+        if folded.contains("ngay nao") || folded.contains("which day") {
+            return handleQueryTopSpendingDay(folded: folded, spendingViewModel: spendingViewModel, strings: strings)
+        }
+
         let period: String
         let total: Double
         if folded.contains("thang") || folded.contains("month") {
@@ -112,6 +121,41 @@ enum ChatIntentHandler {
             text += "\n" + strings.chatSpendingTopCategory(top.category, top.amount.toCurrency())
         }
         return ChatBotReply(text: text)
+    }
+
+    private static func handleQueryTopSpendingDay(
+        folded: String, spendingViewModel: SpendingViewModel, strings: AppStrings
+    ) -> ChatBotReply {
+        let cal = Calendar.current
+        let now = Date()
+
+        let filtered: [SpendingTransaction]
+        if folded.contains("tuan") || folded.contains("week") {
+            guard let weekStart = cal.date(from: cal.dateComponents([.yearForWeekOfYear, .weekOfYear], from: now)) else {
+                return ChatBotReply(text: strings.chatNoSpendingData)
+            }
+            filtered = spendingViewModel.transactions.filter { $0.date >= weekStart && $0.isExpense }
+        } else {
+            // Default scope is "this month" — a single day's total is always
+            // just today's total, so "today" would make the question moot.
+            let comps = cal.dateComponents([.year, .month], from: now)
+            filtered = spendingViewModel.transactions.filter {
+                let c = cal.dateComponents([.year, .month], from: $0.date)
+                return c.year == comps.year && c.month == comps.month && $0.isExpense
+            }
+        }
+
+        guard !filtered.isEmpty else {
+            return ChatBotReply(text: strings.chatNoSpendingData)
+        }
+
+        let byDay = Dictionary(grouping: filtered) { cal.startOfDay(for: $0.date) }
+            .mapValues { $0.reduce(0) { $0 + abs($1.amount) } }
+        guard let topDay = byDay.max(by: { $0.value < $1.value }) else {
+            return ChatBotReply(text: strings.chatNoSpendingData)
+        }
+
+        return ChatBotReply(text: strings.chatSpendingTopDay(topDay.key.formatted(as: "dd/MM/yyyy"), topDay.value.toCurrency()))
     }
 
     private static func topSpendingCategory(

@@ -95,6 +95,24 @@ final class ChatIntentHandlerTests: XCTestCase {
         XCTAssertTrue(reply.text.contains(30_000.0.toCurrency()))
     }
 
+    func testQuerySpendingTopDayReportsHighestSpendingDate() throws {
+        let (taskVM, spendingVM) = try makeViewModels()
+        let cal = Calendar.current
+        let today = Date()
+        let yesterday = cal.date(byAdding: .day, value: -1, to: today)!
+        spendingVM.addTransaction(SpendingTransaction(title: "Ăn uống", amount: -30_000, category: .food, date: today))
+        spendingVM.addTransaction(SpendingTransaction(title: "Mua sắm", amount: -200_000, category: .shopping, date: yesterday))
+
+        let reply = ChatIntentHandler.respond(
+            to: "Có thể cho tôi biết ngày nào chi tiêu nhiều nhất không?",
+            taskViewModel: taskVM, spendingViewModel: spendingVM,
+            strings: LocalizationManager.shared.strings, language: "vi"
+        )
+
+        XCTAssertTrue(reply.text.contains(200_000.0.toCurrency()))
+        XCTAssertTrue(reply.text.contains(yesterday.formatted(as: "dd/MM/yyyy")))
+    }
+
     func testQueryTasksTodayListsExistingTask() throws {
         let (taskVM, spendingVM) = try makeViewModels()
         _ = taskVM.quickAddTask(

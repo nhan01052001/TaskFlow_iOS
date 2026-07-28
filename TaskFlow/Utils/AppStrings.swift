@@ -199,6 +199,8 @@ struct AppStrings: Sendable {
     let chatAIToggleLabel: String
     let chatAIOfflineHint: String
     let chatListeningPlaceholder: String
+    let chatSpendingTopDay: @Sendable (String, String) -> String
+    let chatNoSpendingData: String
 }
 
 // MARK: - Category / Priority helpers
@@ -394,7 +396,9 @@ nonisolated(unsafe) let viStrings = AppStrings(
     periodMonth: "Tháng này",
     chatAIToggleLabel: "Trợ lý AI",
     chatAIOfflineHint: "Cần kết nối mạng",
-    chatListeningPlaceholder: "Đang nghe..."
+    chatListeningPlaceholder: "Đang nghe...",
+    chatSpendingTopDay: { date, amount in "Ngày chi tiêu nhiều nhất: \(date) (\(amount))" },
+    chatNoSpendingData: "Chưa có dữ liệu chi tiêu để phân tích."
 )
 
 // MARK: - English
@@ -565,7 +569,9 @@ nonisolated(unsafe) let enStrings = AppStrings(
     periodMonth: "This month",
     chatAIToggleLabel: "AI Assistant",
     chatAIOfflineHint: "Requires internet connection",
-    chatListeningPlaceholder: "Listening..."
+    chatListeningPlaceholder: "Listening...",
+    chatSpendingTopDay: { date, amount in "Highest spending day: \(date) (\(amount))" },
+    chatNoSpendingData: "No spending data to analyze yet."
 )
 
 // MARK: - Localization Manager

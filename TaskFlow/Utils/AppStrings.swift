@@ -196,6 +196,8 @@ struct AppStrings: Sendable {
     let periodToday: String
     let periodWeek: String
     let periodMonth: String
+    let chatAIToggleLabel: String
+    let chatAIOfflineHint: String
 }
 
 // MARK: - Category / Priority helpers
@@ -388,7 +390,9 @@ nonisolated(unsafe) let viStrings = AppStrings(
     chatSpendingTopCategory: { category, amount in "Chi nhiều nhất cho: \(category) (\(amount))" },
     periodToday: "Hôm nay",
     periodWeek: "Tuần này",
-    periodMonth: "Tháng này"
+    periodMonth: "Tháng này",
+    chatAIToggleLabel: "Trợ lý AI",
+    chatAIOfflineHint: "Cần kết nối mạng"
 )
 
 // MARK: - English
@@ -556,7 +560,9 @@ nonisolated(unsafe) let enStrings = AppStrings(
     chatSpendingTopCategory: { category, amount in "Most spent on: \(category) (\(amount))" },
     periodToday: "Today",
     periodWeek: "This week",
-    periodMonth: "This month"
+    periodMonth: "This month",
+    chatAIToggleLabel: "AI Assistant",
+    chatAIOfflineHint: "Requires internet connection"
 )
 
 // MARK: - Localization Manager

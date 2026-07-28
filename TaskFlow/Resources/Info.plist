@@ -29,6 +29,10 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>GeminiProxyURL</key>
+	<string>$(GEMINI_PROXY_URL)</string>
+	<key>GeminiProxySecret</key>
+	<string>$(GEMINI_PROXY_SECRET)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>

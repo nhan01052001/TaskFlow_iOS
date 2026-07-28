@@ -5,11 +5,27 @@ import SwiftUI
 class ChatViewModel: ObservableObject {
     @Published var messages: [ChatMessage] = []
     @Published var draftText: String = ""
+    @Published var isWaitingForReply: Bool = false
+
+    /// User-facing on/off switch for the networked AI fallback. Persisted
+    /// across launches. Has no effect if no proxy is configured.
+    @Published var isAIEnabled: Bool {
+        didSet { UserDefaults.standard.set(isAIEnabled, forKey: Self.aiEnabledDefaultsKey) }
+    }
 
     /// Stub for a future LLM-backed premium tier — see
     /// docs/superpowers/specs/2026-07-27-chatbox-assistant-design.md.
     /// Always false until a real subscription system exists.
     let isPremiumUser = false
+
+    /// True only when the user has AI turned on, a proxy is configured, and
+    /// the device currently has network connectivity — otherwise the chat
+    /// stays fully on-device and unmatched questions get the local fallback.
+    var canUseAI: Bool {
+        isAIEnabled && GeminiClient.isConfigured && NetworkMonitor.shared.isConnected
+    }
+
+    private static let aiEnabledDefaultsKey = "chat.isAIEnabled"
 
     private let repository: ChatRepository
     private let taskViewModel: TaskViewModel
@@ -26,6 +42,7 @@ class ChatViewModel: ObservableObject {
         self.taskViewModel = taskViewModel
         self.spendingViewModel = spendingViewModel
         self.localization = localization
+        self.isAIEnabled = UserDefaults.standard.object(forKey: Self.aiEnabledDefaultsKey) as? Bool ?? true
         fetchMessages()
     }
 
@@ -42,6 +59,18 @@ class ChatViewModel: ObservableObject {
 
     func send(_ text: String) {
         repository.insert(ChatMessage(text: text, isFromUser: true))
+        repository.save()
+        fetchMessages()
+        isWaitingForReply = true
+
+        // Local rule-based matching first; only fall back to the (optional,
+        // networked) Gemini client when nothing local matched, the user has
+        // AI enabled, a proxy is configured, and the device is online.
+        // Everything else stays fully on-device.
+        if IntentMatcher.match(text).kind == .unknown, canUseAI {
+            _Concurrency.Task { await respondWithGemini(to: text) }
+            return
+        }
 
         let reply = ChatIntentHandler.respond(
             to: text,
@@ -50,6 +79,19 @@ class ChatViewModel: ObservableObject {
             strings: localization.strings,
             language: localization.language
         )
+        insertBotReply(reply)
+    }
+
+    private func respondWithGemini(to text: String) async {
+        do {
+            let answer = try await GeminiClient.generateText(prompt: text)
+            insertBotReply(ChatBotReply(text: answer))
+        } catch {
+            insertBotReply(ChatBotReply(text: localization.strings.chatUnknownReply))
+        }
+    }
+
+    private func insertBotReply(_ reply: ChatBotReply) {
         repository.insert(ChatMessage(
             text: reply.text,
             isFromUser: false,
@@ -57,6 +99,7 @@ class ChatViewModel: ObservableObject {
             relatedEntityId: reply.relatedEntityId
         ))
         repository.save()
+        isWaitingForReply = false
         fetchMessages()
     }
 

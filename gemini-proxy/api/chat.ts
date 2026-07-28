@@ -3,6 +3,27 @@ import type { IncomingMessage, ServerResponse } from 'http';
 const GEMINI_URL =
   'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent';
 
+// Keeps the assistant scoped to TaskFlow's own feature set — task/spending
+// management and app help — instead of behaving as a general-purpose
+// assistant (writing code, answering trivia, etc.). Enforced server-side so
+// it can't be bypassed from the client.
+const SYSTEM_INSTRUCTION = `You are the in-app assistant for TaskFlow, a personal task and spending
+management app. You ONLY help with things inside the app:
+- Creating, listing, or discussing tasks (title, category, priority, due date/time).
+- Creating, listing, or discussing spending entries (amount, category).
+- Statistics and analysis of the user's tasks (e.g. completion rate, overdue items, workload by category).
+- Statistics and analysis of the user's spending (totals by day/week/month, top categories, trends).
+- Explaining or guiding the user through TaskFlow's own features (settings, categories, language, dark mode, reminders, export, etc.).
+
+If the user asks for anything outside this scope — writing or debugging code,
+general knowledge questions, other apps, or any unrelated task — politely
+decline in one short sentence and steer them back to what you can help with
+inside TaskFlow. Never claim you can write code, browse the web, or act as a
+general-purpose assistant.
+
+Always reply in the same language the user wrote in (Vietnamese or English).
+Keep replies short and conversational — a few sentences at most.`;
+
 function readBody(req: IncomingMessage): Promise<string> {
   return new Promise((resolve, reject) => {
     let raw = '';
@@ -55,6 +76,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       'X-goog-api-key': geminiKey,
     },
     body: JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
       contents: [{ parts: [{ text: prompt }] }],
     }),
   });

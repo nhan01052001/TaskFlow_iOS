@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ChatView: View {
     @ObservedObject var viewModel: ChatViewModel
+    @ObservedObject private var networkMonitor = NetworkMonitor.shared
     @EnvironmentObject var localization: LocalizationManager
     @Environment(\.dismiss) private var dismiss
     @FocusState private var inputFocused: Bool
@@ -20,13 +21,32 @@ struct ChatView: View {
                                 )
                                 .id(message.id)
                             }
+
+                            if viewModel.isWaitingForReply {
+                                TypingIndicatorRow()
+                                    .id(Self.typingIndicatorID)
+                            }
                         }
                         .padding(16)
                     }
                     .onChange(of: viewModel.messages.count) { _, _ in
-                        if let last = viewModel.messages.last {
-                            withAnimation { proxy.scrollTo(last.id, anchor: .bottom) }
+                        scrollToBottom(proxy)
+                    }
+                    .onChange(of: viewModel.isWaitingForReply) { _, _ in
+                        scrollToBottom(proxy)
+                    }
+                    .onChange(of: inputFocused) { _, focused in
+                        guard focused else { return }
+                        // Wait for the keyboard's own slide-up animation
+                        // (~0.25s) to finish resizing the ScrollView before
+                        // re-anchoring to the bottom, otherwise we scroll
+                        // against the pre-keyboard layout and undershoot.
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                            scrollToBottom(proxy)
                         }
+                    }
+                    .onAppear {
+                        DispatchQueue.main.async { scrollToBottom(proxy, animated: false) }
                     }
                 }
 
@@ -49,10 +69,44 @@ struct ChatView: View {
             .navigationTitle(localization.strings.chatTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    if GeminiClient.isConfigured {
+                        aiToggle
+                    }
+                }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(localization.strings.cancel) { dismiss() }
                 }
             }
+        }
+    }
+
+    private var aiToggle: some View {
+        Toggle(isOn: $viewModel.isAIEnabled) {
+            HStack(spacing: 4) {
+                Image(systemName: "sparkles")
+                Text(localization.strings.chatAIToggleLabel)
+                    .font(.system(size: 13, weight: .medium))
+            }
+        }
+        .toggleStyle(.button)
+        .tint(Color.tfPrimaryContainer)
+        .disabled(!networkMonitor.isConnected)
+        .opacity(networkMonitor.isConnected ? 1 : 0.5)
+        .help(networkMonitor.isConnected ? "" : localization.strings.chatAIOfflineHint)
+    }
+
+    private static let typingIndicatorID = "typing-indicator"
+
+    private func scrollToBottom(_ proxy: ScrollViewProxy, animated: Bool = true) {
+        let targetID: AnyHashable? = viewModel.isWaitingForReply
+            ? Self.typingIndicatorID
+            : viewModel.messages.last?.id
+        guard let targetID else { return }
+        if animated {
+            withAnimation { proxy.scrollTo(targetID, anchor: .bottom) }
+        } else {
+            proxy.scrollTo(targetID, anchor: .bottom)
         }
     }
 }

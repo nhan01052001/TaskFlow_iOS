@@ -27,8 +27,16 @@ enum ChatIntentRules {
         ),
         IntentRule(
             kind: .querySpending,
-            vi: ["bao nhiêu", "nhiều nhất", "tiêu gì"],
-            en: ["how much", "spending this", "most on"]
+            vi: [
+                "bao nhiêu", "nhiều nhất", "tiêu gì",
+                "kiểm tra chi tiêu", "xem chi tiêu", "tổng chi tiêu",
+                "báo cáo chi tiêu", "chi tiêu trong tháng", "chi tiêu tháng này",
+                "chi tiêu tuần này", "chi tiêu hôm nay",
+            ],
+            en: [
+                "how much", "spending this", "most on",
+                "check spending", "view spending", "total spending", "spending report",
+            ]
         ),
         IntentRule(
             kind: .createTask,

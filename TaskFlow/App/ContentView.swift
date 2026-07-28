@@ -69,7 +69,8 @@ struct ContentView: View {
                 )
                 .tag(4)
             }
-            .tabViewStyle(.page(indexDisplayMode: .never))
+            .tabViewStyle(.automatic)
+            .toolbar(.hidden, for: .tabBar)
 
             CustomBottomNav(selectedTab: $selectedTab, viewModel: viewModel)
 

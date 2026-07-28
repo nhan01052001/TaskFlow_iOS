@@ -40,6 +40,7 @@ fastlane/test_output
 *.pem
 *.p12
 *.mobileprovision
+Config/Secrets.xcconfig
 
 # OS
 .DS_Store

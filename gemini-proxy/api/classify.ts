@@ -2,7 +2,7 @@ import type { IncomingMessage, ServerResponse } from 'http';
 import { callGemini, configuredKeys } from './_gemini';
 
 const VALID_INTENTS = [
-  'create_task', 'create_spending', 'query_tasks', 'query_spending', 'advice', 'unknown',
+  'create_task', 'edit_task', 'create_spending', 'query_tasks', 'query_spending', 'advice', 'unknown',
 ];
 
 // Deliberately narrow: this endpoint only labels the message so the app's
@@ -11,6 +11,7 @@ const VALID_INTENTS = [
 const SYSTEM_INSTRUCTION = `Classify the user's message into exactly one of these intents for a personal task/spending app called TaskFlow. The message may be in Vietnamese or English, and may contain typos or unusual phrasing.
 
 - create_task: user wants to create/add a new task or reminder
+- edit_task: user wants to change something about an existing task (time, date, priority, title, etc.) — including a short follow-up like "thêm độ ưu tiên cao nhé" that implicitly refers back to a task mentioned earlier in the conversation
 - create_spending: user wants to log/record a new spending/expense entry (must clearly be trying to log a transaction, not just mention money or a spending-related word)
 - query_tasks: user is asking about their existing tasks (list, status, what's pending/overdue, etc.)
 - query_spending: user is asking for a specific fact/number about their spending (how much, which day/category was highest, totals, etc.) — NOT asking for advice or analysis

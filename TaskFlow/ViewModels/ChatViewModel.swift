@@ -27,6 +27,12 @@ class ChatViewModel: ObservableObject {
 
     private static let aiEnabledDefaultsKey = "chat.isAIEnabled"
 
+    /// The task most recently created or edited via chat this session, so a
+    /// bare follow-up like "thêm độ ưu tiên cao nhé" (no task name) can be
+    /// resolved without the user having to repeat which task they mean.
+    /// Deliberately in-memory only — resets when the app relaunches.
+    private var lastTouchedTaskId: UUID?
+
     private let repository: ChatRepository
     private let taskViewModel: TaskViewModel
     private let spendingViewModel: SpendingViewModel
@@ -107,18 +113,24 @@ class ChatViewModel: ObservableObject {
     //   a free-form AI answer / local "I didn't understand" reply.
     private func route(_ matched: MatchedIntent, text: String) {
         switch matched.kind {
-        case .createTask, .createSpending, .queryTasksToday, .querySpending, .faq:
-            insertBotReply(ChatIntentHandler.respond(
+        case .createTask, .editTask, .createSpending, .queryTasksToday, .querySpending, .faq:
+            let reply = ChatIntentHandler.respond(
                 to: text, taskViewModel: taskViewModel, spendingViewModel: spendingViewModel,
-                strings: localization.strings, language: localization.language
-            ))
+                strings: localization.strings, language: localization.language,
+                lastTouchedTaskId: lastTouchedTaskId
+            )
+            if matched.kind == .createTask || matched.kind == .editTask, let id = reply.relatedEntityId {
+                lastTouchedTaskId = id
+            }
+            insertBotReply(reply)
         case .advice:
             if canUseAI {
                 _Concurrency.Task { await self.respondWithGemini(to: text, context: self.combinedDataSummary()) }
             } else {
                 insertBotReply(ChatIntentHandler.respond(
                     to: text, taskViewModel: taskViewModel, spendingViewModel: spendingViewModel,
-                    strings: localization.strings, language: localization.language
+                    strings: localization.strings, language: localization.language,
+                    lastTouchedTaskId: lastTouchedTaskId
                 ))
             }
         case .unknown:
@@ -152,6 +164,7 @@ class ChatViewModel: ObservableObject {
     private static func intentKind(fromAILabel label: String) -> IntentKind {
         switch label {
         case "create_task": return .createTask
+        case "edit_task": return .editTask
         case "create_spending": return .createSpending
         case "query_tasks": return .queryTasksToday
         case "query_spending": return .querySpending

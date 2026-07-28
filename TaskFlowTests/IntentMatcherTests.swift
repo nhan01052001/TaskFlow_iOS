@@ -66,6 +66,22 @@ final class IntentMatcherTests: XCTestCase {
         XCTAssertEqual(IntentMatcher.match("give me saving tips based on my spending").kind, .advice)
     }
 
+    func testEditTaskVietnamese() {
+        XCTAssertEqual(IntentMatcher.match("Chỉnh sửa việc nhận hàng tiktok thành 15h00").kind, .editTask)
+    }
+
+    func testEditTaskBareFollowUpWithNoTaskName() {
+        XCTAssertEqual(IntentMatcher.match("Thêm độ ưu tiên cao nhé").kind, .editTask)
+    }
+
+    func testEditTaskEnglish() {
+        XCTAssertEqual(IntentMatcher.match("edit task pick up package to 3pm").kind, .editTask)
+    }
+
+    func testEditTaskDoesNotFalsePositiveAsCreateTask() {
+        XCTAssertNotEqual(IntentMatcher.match("Chỉnh sửa việc nhận hàng tiktok thành 15h00").kind, .createTask)
+    }
+
     func testFAQMatch() {
         let result = IntentMatcher.match("làm sao để đổi ngôn ngữ")
         XCTAssertEqual(result.kind, .faq)

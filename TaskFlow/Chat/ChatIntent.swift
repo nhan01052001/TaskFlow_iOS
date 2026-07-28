@@ -1,7 +1,7 @@
 import Foundation
 
 enum IntentKind {
-    case createTask, createSpending, queryTasksToday, querySpending, advice, faq, unknown
+    case createTask, editTask, createSpending, queryTasksToday, querySpending, advice, faq, unknown
 }
 
 struct MatchedIntent {
@@ -34,6 +34,21 @@ enum ChatIntentRules {
                 "analyze", "analysis", "advice", "saving tips",
                 "how can i save", "insight",
             ]
+        ),
+        // Checked before createTask/queryTasksToday: "chỉnh sửa việc X thành
+        // Y" or a bare follow-up like "thêm độ ưu tiên cao nhé" (referring
+        // back to the task just touched) must never fall through to the
+        // free-form AI fallback, which has no ability to actually edit
+        // anything and would otherwise hallucinate a fake confirmation.
+        IntentRule(
+            kind: .editTask,
+            vi: [
+                "chỉnh sửa việc", "chỉnh sửa công việc", "sửa việc", "sửa công việc",
+                "cập nhật việc", "cập nhật công việc", "đổi giờ việc", "sửa giờ việc",
+                "đổi ưu tiên", "sửa ưu tiên", "thêm ưu tiên",
+                "đổi độ ưu tiên", "sửa độ ưu tiên", "thêm độ ưu tiên",
+            ],
+            en: ["edit task", "update task", "change task", "change priority", "set priority"]
         ),
         IntentRule(
             kind: .queryTasksToday,

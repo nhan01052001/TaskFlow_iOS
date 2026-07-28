@@ -19,16 +19,19 @@ enum ChatIntentHandler {
         taskViewModel: TaskViewModel,
         spendingViewModel: SpendingViewModel,
         strings: AppStrings,
-        language: String
+        language: String,
+        lastTouchedTaskId: UUID? = nil
     ) -> ChatBotReply {
         let matched = IntentMatcher.match(input)
         switch matched.kind {
         case .createTask:
             return handleCreateTask(input: input, taskViewModel: taskViewModel, strings: strings)
+        case .editTask:
+            return handleEditTask(input: input, taskViewModel: taskViewModel, lastTouchedTaskId: lastTouchedTaskId, strings: strings)
         case .createSpending:
             return handleCreateSpending(input: input, spendingViewModel: spendingViewModel, strings: strings)
         case .queryTasksToday:
-            return handleQueryTasksToday(taskViewModel: taskViewModel, strings: strings)
+            return handleQueryTasksForDay(input: input, taskViewModel: taskViewModel, strings: strings)
         case .querySpending:
             return handleQuerySpending(input: input, spendingViewModel: spendingViewModel, strings: strings)
         case .advice:
@@ -80,16 +83,97 @@ enum ChatIntentHandler {
         )
     }
 
-    private static func handleQueryTasksToday(taskViewModel: TaskViewModel, strings: AppStrings) -> ChatBotReply {
-        let tasks = taskViewModel.todayTasks
-        guard !tasks.isEmpty else {
-            return ChatBotReply(text: strings.chatTodayTasksEmpty)
+    private static func handleQueryTasksForDay(input: String, taskViewModel: TaskViewModel, strings: AppStrings) -> ChatBotReply {
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: Date())
+        // "Ngày mai có việc gì" was matching this same .queryTasksToday
+        // intent (its rules aren't day-specific) but always answering with
+        // TODAY's tasks regardless — DateTimeExtractor already knows how to
+        // find "mai"/"ngày mốt" in the text, so reuse it here instead of
+        // hardcoding "today" as the only possible target day.
+        let targetDate = DateTimeExtractor.extract(from: input).date
+
+        guard targetDate != today else {
+            let tasks = taskViewModel.todayTasks
+            guard !tasks.isEmpty else {
+                return ChatBotReply(text: strings.chatTodayTasksEmpty)
+            }
+            return ChatBotReply(text: "\(strings.chatTodayTasksHeader(tasks.count))\n\(formatTaskLines(tasks, strings: strings))")
         }
-        let lines = tasks.map { task -> String in
+
+        let tasks = taskViewModel.allTasks.filter { cal.isDate($0.dueDate, inSameDayAs: targetDate) }
+        let daysAhead = cal.dateComponents([.day], from: today, to: targetDate).day ?? 0
+        let dayLabel = daysAhead == 1 ? strings.dayLabelTomorrow : targetDate.formatted(as: "dd/MM/yyyy")
+
+        guard !tasks.isEmpty else {
+            return ChatBotReply(text: strings.chatTasksForDayEmpty(dayLabel))
+        }
+        return ChatBotReply(text: "\(strings.chatTasksForDayHeader(tasks.count, dayLabel))\n\(formatTaskLines(tasks, strings: strings))")
+    }
+
+    private static func formatTaskLines(_ tasks: [Task], strings: AppStrings) -> String {
+        tasks.map { task -> String in
             let time = task.timeStr.isEmpty ? strings.noTime : task.timeStr
             return "• \(task.title) (\(time))"
         }.joined(separator: "\n")
-        return ChatBotReply(text: "\(strings.chatTodayTasksHeader(tasks.count))\n\(lines)")
+    }
+
+    private static func handleEditTask(
+        input: String, taskViewModel: TaskViewModel, lastTouchedTaskId: UUID?, strings: AppStrings
+    ) -> ChatBotReply {
+        let target = TaskMatcher.find(in: input, among: taskViewModel.allTasks)
+            ?? lastTouchedTaskId.flatMap { id in taskViewModel.allTasks.first { $0.id == id } }
+
+        guard let task = target else {
+            return ChatBotReply(text: strings.chatTaskNotFoundForEdit)
+        }
+
+        let folded = TextNormalizer.foldingDiacritics(TextNormalizer.normalize(input))
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: Date())
+        let parsed = DateTimeExtractor.extract(from: input)
+        let newPriority = extractPriority(from: folded)
+
+        var changes: [String] = []
+        if !parsed.timeStr.isEmpty {
+            task.timeStr = parsed.timeStr
+            changes.append(strings.chatEditChangeTime(parsed.timeStr))
+        }
+        // DateTimeExtractor always returns a date (defaulting to today when
+        // no "mai"/"ngày mốt" keyword is present) — only treat it as an
+        // actual edit when it resolved to something other than today, or a
+        // bare follow-up like "thêm độ ưu tiên cao nhé" would silently reset
+        // the task's due date back to today.
+        if parsed.date != today {
+            task.dueDate = parsed.date
+            changes.append(strings.chatEditChangeDate(parsed.date.formatted(as: "dd/MM/yyyy")))
+        }
+        if let newPriority {
+            task.priority = newPriority
+            changes.append(strings.chatEditChangePriority(newPriority))
+        }
+
+        guard !changes.isEmpty else {
+            return ChatBotReply(text: strings.chatEditNothingRecognized)
+        }
+
+        taskViewModel.applyEdit(task)
+        // No actionType here: ChatMessageRow only shows the "Hoàn tác" button
+        // when actionType is set, and undoing an edit (restoring the prior
+        // time/date/priority) isn't implemented — showing Undo would imply a
+        // capability that doesn't exist. relatedEntityId is still returned
+        // so ChatViewModel can track this as the last-touched task.
+        return ChatBotReply(
+            text: strings.chatTaskUpdated(task.title, changes.joined(separator: ", ")),
+            relatedEntityId: task.id
+        )
+    }
+
+    private static func extractPriority(from foldedText: String) -> String? {
+        if foldedText.contains("uu tien cao") || foldedText.contains("high priority") { return "Cao" }
+        if foldedText.contains("uu tien trung binh") || foldedText.contains("medium priority") { return "Trung bình" }
+        if foldedText.contains("uu tien thap") || foldedText.contains("low priority") { return "Thấp" }
+        return nil
     }
 
     private static func handleQuerySpending(input: String, spendingViewModel: SpendingViewModel, strings: AppStrings) -> ChatBotReply {

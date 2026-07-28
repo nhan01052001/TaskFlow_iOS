@@ -175,6 +175,16 @@ class TaskViewModel: ObservableObject {
         fetchTasks()
     }
 
+    /// Persists in-place mutations already applied to `task` (e.g. from a
+    /// chat edit command) without touching the form-editing state used by
+    /// the manual task-edit screen (`prepareEdit`/`saveTask`).
+    func applyEdit(_ task: Task) {
+        NotificationHelper.shared.cancelNotification(for: task.id)
+        NotificationHelper.shared.scheduleNotification(for: task, offsetMinutes: notificationOffset)
+        saveContext()
+        fetchTasks()
+    }
+
     func prepareEdit(_ task: Task) {
         editingTask = task
         formTitle = task.title

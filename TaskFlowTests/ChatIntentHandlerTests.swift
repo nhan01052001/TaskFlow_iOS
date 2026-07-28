@@ -131,6 +131,80 @@ final class ChatIntentHandlerTests: XCTestCase {
         XCTAssertNil(reply.actionType)
     }
 
+    func testQueryTasksTomorrowListsOnlyTomorrowsTasks() throws {
+        let (taskVM, spendingVM) = try makeViewModels()
+        let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: Date())!
+        _ = taskVM.quickAddTask(title: "Việc hôm nay", category: "Công việc", priority: "Thấp", dueDate: Date(), timeStr: "10:00")
+        _ = taskVM.quickAddTask(title: "Họp đối tác", category: "Công việc", priority: "Thấp", dueDate: tomorrow, timeStr: "14:00")
+
+        let reply = ChatIntentHandler.respond(
+            to: "ngày mai có việc gì",
+            taskViewModel: taskVM, spendingViewModel: spendingVM,
+            strings: LocalizationManager.shared.strings, language: "vi"
+        )
+
+        XCTAssertTrue(reply.text.contains("Họp đối tác"))
+        XCTAssertTrue(reply.text.contains("14:00"))
+        XCTAssertFalse(reply.text.contains("Việc hôm nay"))
+    }
+
+    func testQueryTasksTomorrowEmptyReportsTomorrowSpecifically() throws {
+        let (taskVM, spendingVM) = try makeViewModels()
+        _ = taskVM.quickAddTask(title: "Việc hôm nay", category: "Công việc", priority: "Thấp", dueDate: Date(), timeStr: "10:00")
+
+        let reply = ChatIntentHandler.respond(
+            to: "ngày mai có việc gì",
+            taskViewModel: taskVM, spendingViewModel: spendingVM,
+            strings: LocalizationManager.shared.strings, language: "vi"
+        )
+
+        XCTAssertEqual(reply.text, LocalizationManager.shared.strings.chatTasksForDayEmpty(LocalizationManager.shared.strings.dayLabelTomorrow))
+    }
+
+    func testEditTaskUpdatesTimeByMatchingTitleInMessage() throws {
+        let (taskVM, spendingVM) = try makeViewModels()
+        let task = taskVM.quickAddTask(title: "nhận hàng tiktok", category: "Công việc", priority: "Thấp", dueDate: Date(), timeStr: "16:30")
+
+        let reply = ChatIntentHandler.respond(
+            to: "Chỉnh sửa việc nhận hàng tiktok thành 15h00",
+            taskViewModel: taskVM, spendingViewModel: spendingVM,
+            strings: LocalizationManager.shared.strings, language: "vi"
+        )
+
+        XCTAssertEqual(reply.relatedEntityId, task.id)
+        XCTAssertNil(reply.actionType, "edits aren't undoable yet, so no Undo affordance should be shown")
+        XCTAssertEqual(taskVM.allTasks.first(where: { $0.id == task.id })?.timeStr, "15:00")
+    }
+
+    func testEditTaskFallsBackToLastTouchedTaskWhenNoTitleMentioned() throws {
+        let (taskVM, spendingVM) = try makeViewModels()
+        let task = taskVM.quickAddTask(title: "nhận hàng tiktok", category: "Công việc", priority: "Thấp", dueDate: Date(), timeStr: "16:30")
+
+        let reply = ChatIntentHandler.respond(
+            to: "Thêm độ ưu tiên cao nhé",
+            taskViewModel: taskVM, spendingViewModel: spendingVM,
+            strings: LocalizationManager.shared.strings, language: "vi",
+            lastTouchedTaskId: task.id
+        )
+
+        XCTAssertEqual(reply.relatedEntityId, task.id)
+        XCTAssertEqual(taskVM.allTasks.first(where: { $0.id == task.id })?.priority, "Cao")
+    }
+
+    func testEditTaskWithNoMatchAndNoLastTouchedRepliesHonestly() throws {
+        let (taskVM, spendingVM) = try makeViewModels()
+        _ = taskVM.quickAddTask(title: "nhận hàng tiktok", category: "Công việc", priority: "Thấp", dueDate: Date(), timeStr: "16:30")
+
+        let reply = ChatIntentHandler.respond(
+            to: "Chỉnh sửa việc họp nhóm thành 9h",
+            taskViewModel: taskVM, spendingViewModel: spendingVM,
+            strings: LocalizationManager.shared.strings, language: "vi"
+        )
+
+        XCTAssertEqual(reply.text, LocalizationManager.shared.strings.chatTaskNotFoundForEdit)
+        XCTAssertNil(reply.relatedEntityId)
+    }
+
     func testUnknownFallsBackToUnknownReply() throws {
         let (taskVM, spendingVM) = try makeViewModels()
         let reply = ChatIntentHandler.respond(

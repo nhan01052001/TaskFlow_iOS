@@ -202,6 +202,15 @@ struct AppStrings: Sendable {
     let chatSpendingTopDay: @Sendable (String, String) -> String
     let chatNoSpendingData: String
     let chatAIForcedButUnavailable: String
+    let chatTasksForDayEmpty: @Sendable (String) -> String
+    let chatTasksForDayHeader: @Sendable (Int, String) -> String
+    let dayLabelTomorrow: String
+    let chatTaskNotFoundForEdit: String
+    let chatEditNothingRecognized: String
+    let chatEditChangeTime: @Sendable (String) -> String
+    let chatEditChangeDate: @Sendable (String) -> String
+    let chatEditChangePriority: @Sendable (String) -> String
+    let chatTaskUpdated: @Sendable (String, String) -> String
 }
 
 // MARK: - Category / Priority helpers
@@ -400,7 +409,16 @@ nonisolated(unsafe) let viStrings = AppStrings(
     chatListeningPlaceholder: "Đang nghe...",
     chatSpendingTopDay: { date, amount in "Ngày chi tiêu nhiều nhất: \(date) (\(amount))" },
     chatNoSpendingData: "Chưa có dữ liệu chi tiêu để phân tích.",
-    chatAIForcedButUnavailable: "Bạn cần bật \"Trợ lý AI\" và có kết nối mạng để dùng \"AI: ...\"."
+    chatAIForcedButUnavailable: "Bạn cần bật \"Trợ lý AI\" và có kết nối mạng để dùng \"AI: ...\".",
+    chatTasksForDayEmpty: { day in "\(day) bạn chưa có công việc nào." },
+    chatTasksForDayHeader: { count, day in "\(day) bạn có \(count) công việc:" },
+    dayLabelTomorrow: "Ngày mai",
+    chatTaskNotFoundForEdit: "Mình không tìm thấy công việc nào để chỉnh sửa. Bạn nói rõ tên công việc giúp mình nhé.",
+    chatEditNothingRecognized: "Bạn muốn đổi giờ, ngày hay độ ưu tiên cho công việc này?",
+    chatEditChangeTime: { time in "giờ: \(time)" },
+    chatEditChangeDate: { date in "ngày: \(date)" },
+    chatEditChangePriority: { priority in "độ ưu tiên: \(priority)" },
+    chatTaskUpdated: { title, changes in "Đã cập nhật công việc \"\(title)\" — \(changes)." }
 )
 
 // MARK: - English
@@ -574,7 +592,16 @@ nonisolated(unsafe) let enStrings = AppStrings(
     chatListeningPlaceholder: "Listening...",
     chatSpendingTopDay: { date, amount in "Highest spending day: \(date) (\(amount))" },
     chatNoSpendingData: "No spending data to analyze yet.",
-    chatAIForcedButUnavailable: "Turn on \"AI Assistant\" and connect to the internet to use \"AI: ...\"."
+    chatAIForcedButUnavailable: "Turn on \"AI Assistant\" and connect to the internet to use \"AI: ...\".",
+    chatTasksForDayEmpty: { day in "You have no tasks \(day)." },
+    chatTasksForDayHeader: { count, day in "You have \(count) task(s) \(day):" },
+    dayLabelTomorrow: "tomorrow",
+    chatTaskNotFoundForEdit: "I couldn't find a matching task to edit. Could you name it more specifically?",
+    chatEditNothingRecognized: "Would you like to change the time, date, or priority for this task?",
+    chatEditChangeTime: { time in "time: \(time)" },
+    chatEditChangeDate: { date in "date: \(date)" },
+    chatEditChangePriority: { priority in "priority: \(priority)" },
+    chatTaskUpdated: { title, changes in "Updated task \"\(title)\" — \(changes)." }
 )
 
 // MARK: - Localization Manager

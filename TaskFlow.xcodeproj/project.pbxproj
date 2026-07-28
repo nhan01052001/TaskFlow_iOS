@@ -54,6 +54,7 @@
 		A66B3A43AADEEB15354B66D5 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B6E4D3DACE63A651779A011 /* AppColors.swift */; };
 		ABD1C94478884D03BDEF005A /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7C81996B84C79538E34A1F9A /* SwiftUI.framework */; };
 		ACE2128591F2C29CA1DA82BA /* TaskViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B960712EB4A3F9ED1ED3AF9B /* TaskViewModel.swift */; };
+		B054FF144631E8A660CB89D5 /* TaskMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC7EF47FF539F3D5A80F0FDF /* TaskMatcher.swift */; };
 		B2085511FAB6ACBF00AFC820 /* ChatIntentHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26A9FBB5C31082515BEB5224 /* ChatIntentHandler.swift */; };
 		B5659A2A8B8C53E9C3FD003B /* AllSpendingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C39DFD3B2A093929D56FFE1 /* AllSpendingView.swift */; };
 		B7D6706D5D83A787514EA753 /* TaskFlowWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B080700DC7FCB0D02C4E6FD3 /* TaskFlowWidget.swift */; };
@@ -187,6 +188,7 @@
 		D522D2ABDB8A186B2DDAF4F3 /* Task.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Task.swift; sourceTree = "<group>"; };
 		D747AEE9D26AF5291B9007CF /* CategoryMatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryMatcherTests.swift; sourceTree = "<group>"; };
 		DC11A8EC5B80A6E6BDE81295 /* SwiftDataRepositories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataRepositories.swift; sourceTree = "<group>"; };
+		DC7EF47FF539F3D5A80F0FDF /* TaskMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskMatcher.swift; sourceTree = "<group>"; };
 		DCA4C2A762D3288804078682 /* GlobalFAB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalFAB.swift; sourceTree = "<group>"; };
 		E6FF2BD4A15C028AD24D7738 /* TaskFlow.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TaskFlow.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F401E2F2DD0A84E9837C8003 /* CustomBottomNav.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomBottomNav.swift; sourceTree = "<group>"; };
@@ -462,6 +464,7 @@
 				B3D07C4A19B26C908043F455 /* IntentMatcher.swift */,
 				48B071945F62C1134A32B3C8 /* NetworkMonitor.swift */,
 				716321BF13F95DF75B18C63E /* SpeechRecognizer.swift */,
+				DC7EF47FF539F3D5A80F0FDF /* TaskMatcher.swift */,
 				C268B7F00CD127B67277D1E6 /* TextNormalizer.swift */,
 			);
 			path = Chat;
@@ -751,6 +754,7 @@
 				4BB03E2D43FAE1F422881B47 /* TaskDetailView.swift in Sources */,
 				8C8F74929EC82B7397B1D0DC /* TaskFlowApp.swift in Sources */,
 				FE8BC62115C43380DC77B502 /* TaskItemCard.swift in Sources */,
+				B054FF144631E8A660CB89D5 /* TaskMatcher.swift in Sources */,
 				ACE2128591F2C29CA1DA82BA /* TaskViewModel.swift in Sources */,
 				CE8915B81A7D94B17D927390 /* TasksView.swift in Sources */,
 				E6AF2139183DCBA28DE423CA /* TextNormalizer.swift in Sources */,

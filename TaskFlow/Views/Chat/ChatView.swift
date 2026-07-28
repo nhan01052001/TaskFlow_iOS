@@ -68,6 +68,8 @@ struct ChatView: View {
                 }
 
                 HStack(spacing: 10) {
+                    autoReadToggle
+
                     HStack(spacing: 8) {
                         micButton
 
@@ -106,11 +108,8 @@ struct ChatView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    HStack(spacing: 8) {
-                        if GeminiClient.isConfigured {
-                            aiToggle
-                        }
-                        autoReadToggle
+                    if GeminiClient.isConfigured {
+                        aiToggle
                     }
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -185,15 +184,18 @@ struct ChatView: View {
     }
 
     private var autoReadToggle: some View {
-        Toggle(isOn: $viewModel.isAutoReadEnabled) {
-            HStack(spacing: 4) {
-                Image(systemName: "speaker.wave.2.fill")
-                Text(localization.strings.chatAutoReadToggleLabel)
-                    .font(.system(size: 13, weight: .medium))
-            }
+        Button {
+            viewModel.isAutoReadEnabled.toggle()
+        } label: {
+            Image(systemName: viewModel.isAutoReadEnabled ? "speaker.wave.2.fill" : "speaker.slash.fill")
+                .font(.system(size: 18))
+                .foregroundStyle(viewModel.isAutoReadEnabled ? Color.tfPrimaryContainer : .secondary)
+                .padding(8)
+                .background(
+                    Circle().fill(viewModel.isAutoReadEnabled ? Color.tfPrimaryContainer.opacity(0.15) : Color.clear)
+                )
         }
-        .toggleStyle(.button)
-        .tint(Color.tfPrimaryContainer)
+        .accessibilityLabel(localization.strings.chatAutoReadToggleLabel)
     }
 
     private static let typingIndicatorID = "typing-indicator"

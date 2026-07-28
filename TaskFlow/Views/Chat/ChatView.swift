@@ -106,8 +106,11 @@ struct ChatView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    if GeminiClient.isConfigured {
-                        aiToggle
+                    HStack(spacing: 8) {
+                        if GeminiClient.isConfigured {
+                            aiToggle
+                        }
+                        autoReadToggle
                     }
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -179,6 +182,18 @@ struct ChatView: View {
         .disabled(!networkMonitor.isConnected)
         .opacity(networkMonitor.isConnected ? 1 : 0.5)
         .help(networkMonitor.isConnected ? "" : localization.strings.chatAIOfflineHint)
+    }
+
+    private var autoReadToggle: some View {
+        Toggle(isOn: $viewModel.isAutoReadEnabled) {
+            HStack(spacing: 4) {
+                Image(systemName: "speaker.wave.2.fill")
+                Text(localization.strings.chatAutoReadToggleLabel)
+                    .font(.system(size: 13, weight: .medium))
+            }
+        }
+        .toggleStyle(.button)
+        .tint(Color.tfPrimaryContainer)
     }
 
     private static let typingIndicatorID = "typing-indicator"

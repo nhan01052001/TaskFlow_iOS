@@ -13,6 +13,17 @@ class ChatViewModel: ObservableObject {
         didSet { UserDefaults.standard.set(isAIEnabled, forKey: Self.aiEnabledDefaultsKey) }
     }
 
+    /// User-facing on/off switch for automatically reading every bot reply
+    /// aloud as it arrives (on top of the manual per-message "Đọc câu trả
+    /// lời" button, which still works regardless of this setting).
+    /// Persisted across launches.
+    @Published var isAutoReadEnabled: Bool {
+        didSet {
+            UserDefaults.standard.set(isAutoReadEnabled, forKey: Self.autoReadEnabledDefaultsKey)
+            if !isAutoReadEnabled { SpeechSynthesizer.shared.stop() }
+        }
+    }
+
     /// Stub for a future LLM-backed premium tier — see
     /// docs/superpowers/specs/2026-07-27-chatbox-assistant-design.md.
     /// Always false until a real subscription system exists.
@@ -26,6 +37,7 @@ class ChatViewModel: ObservableObject {
     }
 
     private static let aiEnabledDefaultsKey = "chat.isAIEnabled"
+    private static let autoReadEnabledDefaultsKey = "chat.isAutoReadEnabled"
 
     /// The task most recently created or edited via chat this session, so a
     /// bare follow-up like "thêm độ ưu tiên cao nhé" (no task name) can be
@@ -49,6 +61,7 @@ class ChatViewModel: ObservableObject {
         self.spendingViewModel = spendingViewModel
         self.localization = localization
         self.isAIEnabled = UserDefaults.standard.object(forKey: Self.aiEnabledDefaultsKey) as? Bool ?? true
+        self.isAutoReadEnabled = UserDefaults.standard.object(forKey: Self.autoReadEnabledDefaultsKey) as? Bool ?? false
         fetchMessages()
     }
 
@@ -199,6 +212,9 @@ class ChatViewModel: ObservableObject {
         repository.save()
         isWaitingForReply = false
         fetchMessages()
+        if isAutoReadEnabled {
+            SpeechSynthesizer.shared.speak(reply.text, language: localization.language)
+        }
     }
 
     func undo(_ message: ChatMessage) {

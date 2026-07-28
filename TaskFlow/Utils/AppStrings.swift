@@ -213,6 +213,7 @@ struct AppStrings: Sendable {
     let chatTaskUpdated: @Sendable (String, String) -> String
     let chatReadAloudAction: String
     let chatSeenAt: @Sendable (String) -> String
+    let chatAutoReadToggleLabel: String
 }
 
 // MARK: - Category / Priority helpers
@@ -422,7 +423,8 @@ nonisolated(unsafe) let viStrings = AppStrings(
     chatEditChangePriority: { priority in "độ ưu tiên: \(priority)" },
     chatTaskUpdated: { title, changes in "Đã cập nhật công việc \"\(title)\" — \(changes)." },
     chatReadAloudAction: "Đọc câu trả lời",
-    chatSeenAt: { time in "Đã xem \(time)" }
+    chatSeenAt: { time in "Đã xem \(time)" },
+    chatAutoReadToggleLabel: "Tự động đọc"
 )
 
 // MARK: - English
@@ -607,7 +609,8 @@ nonisolated(unsafe) let enStrings = AppStrings(
     chatEditChangePriority: { priority in "priority: \(priority)" },
     chatTaskUpdated: { title, changes in "Updated task \"\(title)\" — \(changes)." },
     chatReadAloudAction: "Read aloud",
-    chatSeenAt: { time in "Seen \(time)" }
+    chatSeenAt: { time in "Seen \(time)" },
+    chatAutoReadToggleLabel: "Auto-read"
 )
 
 // MARK: - Localization Manager

@@ -66,10 +66,17 @@ struct ChatView: View {
                 }
 
                 HStack(spacing: 10) {
-                    TextField(localization.strings.chatInputPlaceholder, text: $viewModel.draftText)
+                    // axis: .vertical lets the field grow with the text and
+                    // turns Return into a soft newline instead of trying to
+                    // submit, so longer messages don't get cut off or fire
+                    // send on every line break.
+                    TextField(localization.strings.chatInputPlaceholder, text: $viewModel.draftText, axis: .vertical)
                         .focused($inputFocused)
                         .textFieldStyle(.roundedBorder)
+                        .lineLimit(1...5)
                         .disabled(speechRecognizer.isRecording)
+
+                    voiceReplyToggle
 
                     micButton
 
@@ -95,7 +102,21 @@ struct ChatView: View {
                     Button(localization.strings.cancel) { dismiss() }
                 }
             }
+            .onDisappear {
+                SpeechSynthesizer.shared.stop()
+            }
         }
+    }
+
+    private var voiceReplyToggle: some View {
+        Button {
+            viewModel.isVoiceReplyEnabled.toggle()
+        } label: {
+            Image(systemName: viewModel.isVoiceReplyEnabled ? "speaker.wave.2.fill" : "speaker.slash.fill")
+                .font(.system(size: 18))
+                .foregroundStyle(viewModel.isVoiceReplyEnabled ? Color.tfPrimaryContainer : .secondary)
+        }
+        .accessibilityLabel(localization.strings.chatVoiceReplyToggleLabel)
     }
 
     private var micButton: some View {

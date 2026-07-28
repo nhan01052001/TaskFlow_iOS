@@ -82,6 +82,20 @@ final class IntentMatcherTests: XCTestCase {
         XCTAssertNotEqual(IntentMatcher.match("Chỉnh sửa việc nhận hàng tiktok thành 15h00").kind, .createTask)
     }
 
+    func testCreateSpendingFallsBackWhenAmountLooksLikeMoneyButNoVerbKeyword() {
+        // "ăn trưa" (having lunch) carries no "chi/tiêu/mua/trả" trigger
+        // word at all, so this never reached createSpending's amount gate
+        // — it just fell to unknown despite clearly being a spending log.
+        XCTAssertEqual(IntentMatcher.match("Hôm nay ăn trưa 50.000").kind, .createSpending)
+    }
+
+    func testCreateSpendingFallbackDoesNotMisfireOnBareNumbersLikeAYear() {
+        // A bare 4-digit number with no thousands separator, k/tr/m suffix,
+        // or currency marker (a year, an age, an hour) must not be mistaken
+        // for a spending amount.
+        XCTAssertEqual(IntentMatcher.match("Tôi sinh năm 1995").kind, .unknown)
+    }
+
     func testFAQMatch() {
         let result = IntentMatcher.match("làm sao để đổi ngôn ngữ")
         XCTAssertEqual(result.kind, .faq)

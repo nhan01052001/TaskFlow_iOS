@@ -56,6 +56,19 @@ final class ChatIntentHandlerTests: XCTestCase {
         XCTAssertEqual(spendingVM.transactions.first?.category, .food)
     }
 
+    func testCreateSpendingWithoutExplicitVerbButClearAmountStillCreatesEntry() throws {
+        let (taskVM, spendingVM) = try makeViewModels()
+        let reply = ChatIntentHandler.respond(
+            to: "Hôm nay ăn trưa 50.000",
+            taskViewModel: taskVM, spendingViewModel: spendingVM,
+            strings: LocalizationManager.shared.strings, language: "vi"
+        )
+        XCTAssertEqual(reply.actionType, "spending_created")
+        XCTAssertEqual(spendingVM.transactions.count, 1)
+        XCTAssertEqual(spendingVM.transactions.first?.amount, -50_000)
+        XCTAssertEqual(spendingVM.transactions.first?.category, .food)
+    }
+
     func testQueryTasksTodayReportsEmptyWhenNoneExist() throws {
         let (taskVM, spendingVM) = try makeViewModels()
         let reply = ChatIntentHandler.respond(

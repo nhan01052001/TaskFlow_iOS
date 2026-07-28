@@ -211,6 +211,7 @@ struct AppStrings: Sendable {
     let chatEditChangeDate: @Sendable (String) -> String
     let chatEditChangePriority: @Sendable (String) -> String
     let chatTaskUpdated: @Sendable (String, String) -> String
+    let chatVoiceReplyToggleLabel: String
 }
 
 // MARK: - Category / Priority helpers
@@ -418,7 +419,8 @@ nonisolated(unsafe) let viStrings = AppStrings(
     chatEditChangeTime: { time in "giờ: \(time)" },
     chatEditChangeDate: { date in "ngày: \(date)" },
     chatEditChangePriority: { priority in "độ ưu tiên: \(priority)" },
-    chatTaskUpdated: { title, changes in "Đã cập nhật công việc \"\(title)\" — \(changes)." }
+    chatTaskUpdated: { title, changes in "Đã cập nhật công việc \"\(title)\" — \(changes)." },
+    chatVoiceReplyToggleLabel: "Đọc câu trả lời"
 )
 
 // MARK: - English
@@ -601,7 +603,8 @@ nonisolated(unsafe) let enStrings = AppStrings(
     chatEditChangeTime: { time in "time: \(time)" },
     chatEditChangeDate: { date in "date: \(date)" },
     chatEditChangePriority: { priority in "priority: \(priority)" },
-    chatTaskUpdated: { title, changes in "Updated task \"\(title)\" — \(changes)." }
+    chatTaskUpdated: { title, changes in "Updated task \"\(title)\" — \(changes)." },
+    chatVoiceReplyToggleLabel: "Read replies aloud"
 )
 
 // MARK: - Localization Manager

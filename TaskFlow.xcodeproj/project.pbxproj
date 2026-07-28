@@ -17,6 +17,7 @@
 		17E2073D67682AA4227F4C50 /* SpendingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25B9338BAE6B7667046FA4D7 /* SpendingModel.swift */; };
 		1BF147A0496E71DDE72AF1B5 /* CategoryMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F890F365D0378D5D38A0B95 /* CategoryMatcher.swift */; };
 		2213EE3A028560A9B13E36E3 /* MigrationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D93BF8A5D3B49855891F9D /* MigrationManager.swift */; };
+		231C8442B845C6D6E79E94DA /* SpeechSynthesizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90D65F0CFA90D77DA1BA7F93 /* SpeechSynthesizer.swift */; };
 		277FA2B95A96C62A065B1517 /* AddTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98BD4AE8F5F141BD59AD7D4E /* AddTaskView.swift */; };
 		2A42C0FE50DD15DA98A236F6 /* AmountExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EB9F9A0D527062E8BF35D37 /* AmountExtractor.swift */; };
 		2FF789E6C2F581442FCE2DB1 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = D456F894FCC778F6F630FAAA /* Lottie */; };
@@ -162,6 +163,7 @@
 		88FFC228ECFD14F39C5B70A4 /* CircularProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularProgress.swift; sourceTree = "<group>"; };
 		8B109EFE44874CB6EBC058DC /* DateTimeExtractorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateTimeExtractorTests.swift; sourceTree = "<group>"; };
 		8F8CA09F17FA5669DB01D31E /* SpendingPDFExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendingPDFExporter.swift; sourceTree = "<group>"; };
+		90D65F0CFA90D77DA1BA7F93 /* SpeechSynthesizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechSynthesizer.swift; sourceTree = "<group>"; };
 		92FA46A97859DFFF2CD70DAE /* ChatTitleCleanerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTitleCleanerTests.swift; sourceTree = "<group>"; };
 		9323DA26B08B56AB418CED40 /* ChatCategoryData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatCategoryData.swift; sourceTree = "<group>"; };
 		98BD4AE8F5F141BD59AD7D4E /* AddTaskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTaskView.swift; sourceTree = "<group>"; };
@@ -464,6 +466,7 @@
 				B3D07C4A19B26C908043F455 /* IntentMatcher.swift */,
 				48B071945F62C1134A32B3C8 /* NetworkMonitor.swift */,
 				716321BF13F95DF75B18C63E /* SpeechRecognizer.swift */,
+				90D65F0CFA90D77DA1BA7F93 /* SpeechSynthesizer.swift */,
 				DC7EF47FF539F3D5A80F0FDF /* TaskMatcher.swift */,
 				C268B7F00CD127B67277D1E6 /* TextNormalizer.swift */,
 			);
@@ -742,6 +745,7 @@
 				5536F567E324939095BAEFDC /* ProfileView.swift in Sources */,
 				5B147F86DEFBF92E472CDE19 /* Repositories.swift in Sources */,
 				44F933578EFDA189A427E9E0 /* SpeechRecognizer.swift in Sources */,
+				231C8442B845C6D6E79E94DA /* SpeechSynthesizer.swift in Sources */,
 				131FABC49742EF8FFAF2C8BD /* SpendingDetailView.swift in Sources */,
 				17E2073D67682AA4227F4C50 /* SpendingModel.swift in Sources */,
 				75CDA13DE4F20A4619ABC598 /* SpendingPDFExporter.swift in Sources */,

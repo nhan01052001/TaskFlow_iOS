@@ -36,6 +36,18 @@ enum IntentMatcher {
             return MatchedIntent(kind: .faq, faqEntry: entry)
         }
 
+        // Last resort: nothing matched a keyword at all — e.g. "Hôm nay ăn
+        // trưa 50.000" has no "chi/tiêu/mua/trả" trigger word, so it never
+        // reached createSpending's amount-gated check above. If the message
+        // clearly carries a real money amount, treat it as a spending log
+        // rather than leaving it unknown. `looksLikeMoney` requires a
+        // thousands separator, a k/tr/triệu/m suffix, or a currency marker —
+        // a bare number alone (an hour, an age, a year) does not qualify —
+        // so this can't misfire on unrelated numeric mentions.
+        if AmountExtractor.looksLikeMoney(in: text) {
+            return MatchedIntent(kind: .createSpending, faqEntry: nil)
+        }
+
         return MatchedIntent(kind: .unknown, faqEntry: nil)
     }
 }

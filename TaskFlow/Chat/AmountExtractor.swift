@@ -32,4 +32,20 @@ enum AmountExtractor {
         }
         return value > 0 ? value : nil
     }
+
+    /// Stricter than `extract`: true only when a number in `text` is
+    /// unambiguously formatted as money — a thousands-separated group
+    /// ("50.000"), a k/tr/triệu/m suffix ("50k", "2tr"), or an explicit
+    /// currency marker ("50000đ", "500 vnd"). Used where there's no
+    /// spending-verb keyword to gate on, so a bare number that just
+    /// happens to appear in the message (an hour, an age, a year) must
+    /// not be mistaken for an amount.
+    static func looksLikeMoney(in text: String) -> Bool {
+        let folded = TextNormalizer.foldingDiacritics(TextNormalizer.normalize(text))
+        guard let regex = try? NSRegularExpression(
+            pattern: #"[0-9]+([.,][0-9]{3})+(k|tr|trieu|m)?|[0-9]+\s*(k|tr|trieu|m)\b|[0-9]+\s*(d|vnd|dong)\b"#
+        ) else { return false }
+        let range = NSRange(location: 0, length: (folded as NSString).length)
+        return regex.firstMatch(in: folded, range: range) != nil
+    }
 }

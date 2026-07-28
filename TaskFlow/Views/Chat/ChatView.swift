@@ -8,6 +8,7 @@ struct ChatView: View {
     @Environment(\.dismiss) private var dismiss
     @FocusState private var inputFocused: Bool
     @State private var isMicPressed = false
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         NavigationStack {
@@ -19,6 +20,7 @@ struct ChatView: View {
                                 ChatMessageRow(
                                     message: message,
                                     strings: localization.strings,
+                                    language: localization.language,
                                     onUndo: { viewModel.undo(message) }
                                 )
                                 .id(message.id)
@@ -66,30 +68,40 @@ struct ChatView: View {
                 }
 
                 HStack(spacing: 10) {
-                    // axis: .vertical lets the field grow with the text and
-                    // turns Return into a soft newline instead of trying to
-                    // submit, so longer messages don't get cut off or fire
-                    // send on every line break.
-                    TextField(localization.strings.chatInputPlaceholder, text: $viewModel.draftText, axis: .vertical)
-                        .focused($inputFocused)
-                        .textFieldStyle(.roundedBorder)
-                        .lineLimit(1...5)
-                        .disabled(speechRecognizer.isRecording)
+                    HStack(spacing: 8) {
+                        micButton
 
-                    voiceReplyToggle
-
-                    micButton
+                        // axis: .vertical lets the field grow with the text
+                        // and turns Return into a soft newline instead of
+                        // trying to submit, so longer messages don't get cut
+                        // off or fire send on every line break.
+                        TextField(localization.strings.chatInputPlaceholder, text: $viewModel.draftText, axis: .vertical)
+                            .focused($inputFocused)
+                            .textFieldStyle(.plain)
+                            .lineLimit(1...5)
+                            .disabled(speechRecognizer.isRecording)
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .background(
+                        Capsule().fill(colorScheme == .dark ? Color.tfSurfaceVariantDark : Color.tfSurfaceVariant)
+                    )
 
                     Button {
                         viewModel.sendDraft()
                     } label: {
-                        Image(systemName: "paperplane.fill")
-                            .foregroundStyle(Color.tfPrimaryContainer)
+                        Image(systemName: "arrow.up")
+                            .font(.system(size: 16, weight: .bold))
+                            .foregroundStyle(.white)
+                            .frame(width: 36, height: 36)
+                            .background(Circle().fill(Color.tfPrimaryContainer))
                     }
                     .disabled(viewModel.draftText.trimmingCharacters(in: .whitespaces).isEmpty)
+                    .opacity(viewModel.draftText.trimmingCharacters(in: .whitespaces).isEmpty ? 0.4 : 1)
                 }
                 .padding(12)
             }
+            .background(colorScheme == .dark ? Color.tfBackgroundDark : Color.tfBackground)
             .navigationTitle(localization.strings.chatTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -106,17 +118,6 @@ struct ChatView: View {
                 SpeechSynthesizer.shared.stop()
             }
         }
-    }
-
-    private var voiceReplyToggle: some View {
-        Button {
-            viewModel.isVoiceReplyEnabled.toggle()
-        } label: {
-            Image(systemName: viewModel.isVoiceReplyEnabled ? "speaker.wave.2.fill" : "speaker.slash.fill")
-                .font(.system(size: 18))
-                .foregroundStyle(viewModel.isVoiceReplyEnabled ? Color.tfPrimaryContainer : .secondary)
-        }
-        .accessibilityLabel(localization.strings.chatVoiceReplyToggleLabel)
     }
 
     private var micButton: some View {

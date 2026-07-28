@@ -39,6 +39,10 @@
 	<string>Cần camera để chụp ảnh đại diện</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Cần truy cập thư viện ảnh để chọn ảnh đại diện</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Cần micro để bạn có thể nói yêu cầu với trợ lý chat</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Cần nhận diện giọng nói để chuyển lời nói của bạn thành văn bản trong chat</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

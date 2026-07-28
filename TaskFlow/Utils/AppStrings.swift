@@ -198,6 +198,7 @@ struct AppStrings: Sendable {
     let periodMonth: String
     let chatAIToggleLabel: String
     let chatAIOfflineHint: String
+    let chatListeningPlaceholder: String
 }
 
 // MARK: - Category / Priority helpers
@@ -392,7 +393,8 @@ nonisolated(unsafe) let viStrings = AppStrings(
     periodWeek: "Tuần này",
     periodMonth: "Tháng này",
     chatAIToggleLabel: "Trợ lý AI",
-    chatAIOfflineHint: "Cần kết nối mạng"
+    chatAIOfflineHint: "Cần kết nối mạng",
+    chatListeningPlaceholder: "Đang nghe..."
 )
 
 // MARK: - English
@@ -562,7 +564,8 @@ nonisolated(unsafe) let enStrings = AppStrings(
     periodWeek: "This week",
     periodMonth: "This month",
     chatAIToggleLabel: "AI Assistant",
-    chatAIOfflineHint: "Requires internet connection"
+    chatAIOfflineHint: "Requires internet connection",
+    chatListeningPlaceholder: "Listening..."
 )
 
 // MARK: - Localization Manager

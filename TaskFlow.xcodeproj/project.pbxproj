@@ -24,6 +24,7 @@
 		3CC307D9700E91DF2D56A1D4 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BC759420D158D992ED4EE3 /* SplashView.swift */; };
 		400A91E9C4F588C32350398B /* GlobalFAB.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCA4C2A762D3288804078682 /* GlobalFAB.swift */; };
 		427B3094CE2E10BE8D337165 /* SpendingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1519090096418149D6ADB946 /* SpendingViewModel.swift */; };
+		44F933578EFDA189A427E9E0 /* SpeechRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 716321BF13F95DF75B18C63E /* SpeechRecognizer.swift */; };
 		46C41B336A69B149F0B6BBE2 /* ChatRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75BC9C53675470DF4B93052B /* ChatRepositoryTests.swift */; };
 		4BB03E2D43FAE1F422881B47 /* TaskDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 864A2A299E0276942454B5C3 /* TaskDetailView.swift */; };
 		54B0957B8C42B16882B01635 /* AmountExtractorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 305555EBC9BA3DD97604DAAE /* AmountExtractorTests.swift */; };
@@ -142,6 +143,7 @@
 		6B971A3D411C5E122C6D0EEF /* AppStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStrings.swift; sourceTree = "<group>"; };
 		6E4146DF7407A5AE1CB3266D /* WheelTimePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelTimePicker.swift; sourceTree = "<group>"; };
 		71139D95D2D281A5F3D8000F /* Repositories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Repositories.swift; sourceTree = "<group>"; };
+		716321BF13F95DF75B18C63E /* SpeechRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognizer.swift; sourceTree = "<group>"; };
 		72D93BF8A5D3B49855891F9D /* MigrationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MigrationManager.swift; sourceTree = "<group>"; };
 		742CD3A1E6BD9FF40FAA3B66 /* ProfileSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileSetupView.swift; sourceTree = "<group>"; };
 		75BC9C53675470DF4B93052B /* ChatRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatRepositoryTests.swift; sourceTree = "<group>"; };
@@ -442,6 +444,7 @@
 				AC2D95305FE31FC1B52A5E60 /* GeminiClient.swift */,
 				B3D07C4A19B26C908043F455 /* IntentMatcher.swift */,
 				48B071945F62C1134A32B3C8 /* NetworkMonitor.swift */,
+				716321BF13F95DF75B18C63E /* SpeechRecognizer.swift */,
 				C268B7F00CD127B67277D1E6 /* TextNormalizer.swift */,
 			);
 			path = Chat;
@@ -701,6 +704,7 @@
 				C0971B07F5A2D043B4A540AC /* ProfileSetupView.swift in Sources */,
 				5536F567E324939095BAEFDC /* ProfileView.swift in Sources */,
 				5B147F86DEFBF92E472CDE19 /* Repositories.swift in Sources */,
+				44F933578EFDA189A427E9E0 /* SpeechRecognizer.swift in Sources */,
 				131FABC49742EF8FFAF2C8BD /* SpendingDetailView.swift in Sources */,
 				17E2073D67682AA4227F4C50 /* SpendingModel.swift in Sources */,
 				75CDA13DE4F20A4619ABC598 /* SpendingPDFExporter.swift in Sources */,

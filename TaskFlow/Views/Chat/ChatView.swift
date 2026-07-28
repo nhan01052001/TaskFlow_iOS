@@ -3,9 +3,11 @@ import SwiftUI
 struct ChatView: View {
     @ObservedObject var viewModel: ChatViewModel
     @ObservedObject private var networkMonitor = NetworkMonitor.shared
+    @StateObject private var speechRecognizer = SpeechRecognizer()
     @EnvironmentObject var localization: LocalizationManager
     @Environment(\.dismiss) private var dismiss
     @FocusState private var inputFocused: Bool
+    @State private var isMicPressed = false
 
     var body: some View {
         NavigationStack {
@@ -52,10 +54,25 @@ struct ChatView: View {
 
                 Divider()
 
+                if speechRecognizer.isRecording {
+                    Text(speechRecognizer.transcript.isEmpty ? localization.strings.chatListeningPlaceholder : speechRecognizer.transcript)
+                        .font(.system(size: 14))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 16)
+                        .padding(.top, 8)
+                        .transition(.opacity)
+                }
+
                 HStack(spacing: 10) {
                     TextField(localization.strings.chatInputPlaceholder, text: $viewModel.draftText)
                         .focused($inputFocused)
                         .textFieldStyle(.roundedBorder)
+                        .disabled(speechRecognizer.isRecording)
+
+                    micButton
+
                     Button {
                         viewModel.sendDraft()
                     } label: {
@@ -79,6 +96,47 @@ struct ChatView: View {
                 }
             }
         }
+    }
+
+    private var micButton: some View {
+        Image(systemName: speechRecognizer.isRecording ? "mic.fill" : "mic")
+            .font(.system(size: 18))
+            .foregroundStyle(speechRecognizer.isRecording ? Color.tfError : Color.tfPrimaryContainer)
+            .padding(8)
+            .background(
+                Circle().fill(speechRecognizer.isRecording ? Color.tfError.opacity(0.15) : Color.clear)
+            )
+            .scaleEffect(speechRecognizer.isRecording ? 1.15 : 1)
+            .animation(.easeInOut(duration: 0.2), value: speechRecognizer.isRecording)
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { _ in
+                        guard !isMicPressed else { return }
+                        isMicPressed = true
+                        beginVoiceInput()
+                    }
+                    .onEnded { _ in
+                        isMicPressed = false
+                        endVoiceInput()
+                    }
+            )
+    }
+
+    private func beginVoiceInput() {
+        inputFocused = false
+        _Concurrency.Task {
+            let authorized = await speechRecognizer.requestAuthorization()
+            guard authorized else { return }
+            let locale = Locale(identifier: localization.language == "vi" ? "vi-VN" : "en-US")
+            speechRecognizer.startRecording(locale: locale)
+        }
+    }
+
+    private func endVoiceInput() {
+        guard speechRecognizer.isRecording else { return }
+        let text = speechRecognizer.stopRecording()
+        guard !text.isEmpty else { return }
+        viewModel.send(text)
     }
 
     private var aiToggle: some View {

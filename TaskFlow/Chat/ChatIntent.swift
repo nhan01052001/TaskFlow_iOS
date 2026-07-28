@@ -1,7 +1,7 @@
 import Foundation
 
 enum IntentKind {
-    case createTask, createSpending, queryTasksToday, querySpending, faq, unknown
+    case createTask, createSpending, queryTasksToday, querySpending, advice, faq, unknown
 }
 
 struct MatchedIntent {
@@ -20,6 +20,21 @@ enum ChatIntentRules {
     /// "create" phrasing, because a query like "chi tiêu tháng này bao nhiêu" would
     /// otherwise falsely match the createSpending rule's "chi " keyword.
     static let orderedRules: [IntentRule] = [
+        // Checked first: "phân tích chi tiêu tháng này" should be treated as
+        // a request for AI-explained insight, not a plain number lookup —
+        // and without this ahead of createSpending, "phân tích chi tiêu"
+        // would falsely match createSpending's bare "chi " keyword.
+        IntentRule(
+            kind: .advice,
+            vi: [
+                "phân tích", "tư vấn", "gợi ý tiết kiệm", "cách tiết kiệm",
+                "tiết kiệm hơn", "lời khuyên",
+            ],
+            en: [
+                "analyze", "analysis", "advice", "saving tips",
+                "how can i save", "insight",
+            ]
+        ),
         IntentRule(
             kind: .queryTasksToday,
             vi: [

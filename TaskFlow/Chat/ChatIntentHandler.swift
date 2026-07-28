@@ -31,6 +31,12 @@ enum ChatIntentHandler {
             return handleQueryTasksToday(taskViewModel: taskViewModel, strings: strings)
         case .querySpending:
             return handleQuerySpending(input: input, spendingViewModel: spendingViewModel, strings: strings)
+        case .advice:
+            // Local-only fallback when AI is unavailable — advice/analysis
+            // needs natural-language reasoning this rule engine can't do,
+            // so the best it can offer is the same plain numbers as
+            // querySpending rather than an actual recommendation.
+            return handleQuerySpending(input: input, spendingViewModel: spendingViewModel, strings: strings)
         case .faq:
             guard let entry = matched.faqEntry else { return handleUnknown(strings: strings) }
             return ChatBotReply(text: language == "vi" ? entry.answerVi : entry.answerEn)

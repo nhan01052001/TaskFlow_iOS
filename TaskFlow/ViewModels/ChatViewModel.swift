@@ -65,30 +65,40 @@ class ChatViewModel: ObservableObject {
 
         let matched = IntentMatcher.match(text)
 
-        // Task/spending creation always stays local — Gemini can only reply
-        // with text, it has no way to actually insert a record into the app,
-        // so routing these to AI would silently "create" nothing. Everything
-        // else (queries, FAQ, anything unmatched) prefers the networked AI
-        // when it's enabled, configured, and the device is online, falling
-        // back to the local rule-based reply otherwise.
-        let isActionable = matched.kind == .createTask || matched.kind == .createSpending
-        if canUseAI, !isActionable {
-            // Ground the AI's answer in the user's real local data instead of
-            // sending the bare question — e.g. "querySpending" without this
-            // context makes Gemini answer with generic app-navigation advice
-            // instead of actual numbers, since it has no other way to know
-            // what the user spent.
-            let context: String?
-            switch matched.kind {
-            case .querySpending:
-                context = ChatDataContext.spendingContext(spendingViewModel: spendingViewModel)
-            case .queryTasksToday:
-                context = ChatDataContext.tasksContext(taskViewModel: taskViewModel)
-            default:
-                context = nil
+        // AI architecture rule: Swift always owns arithmetic; AI only
+        // explains/advises using numbers Swift already computed — it is
+        // never asked to sum or count anything itself, and never sees raw
+        // per-transaction/per-task records.
+        //
+        // - createTask / createSpending: always local. Gemini can only
+        //   reply with text — it has no way to actually insert a record.
+        // - queryTasksToday / querySpending ("bao nhiêu", "tổng chi
+        //   tiêu"...): always local. These are exact-number lookups Swift
+        //   already computes correctly; there is nothing for AI to add.
+        // - advice ("phân tích", "tư vấn", "cách tiết kiệm"...): Swift
+        //   computes a compact stats summary first, then — only if AI is
+        //   enabled/online — sends that summary (never raw data) to Gemini
+        //   for a natural-language explanation/recommendation. Falls back
+        //   to the plain computed numbers if AI is unavailable.
+        // - faq / unknown: free-form AI when enabled (no data involved),
+        //   local canned reply otherwise.
+        switch matched.kind {
+        case .createTask, .createSpending, .queryTasksToday, .querySpending:
+            break // always local, handled below
+        case .advice:
+            let summary = [
+                ChatDataContext.spendingSummary(spendingViewModel: spendingViewModel),
+                ChatDataContext.tasksSummary(taskViewModel: taskViewModel),
+            ].joined(separator: "\n\n")
+            if canUseAI {
+                _Concurrency.Task { await respondWithGemini(to: text, context: summary) }
+                return
             }
-            _Concurrency.Task { await respondWithGemini(to: text, context: context) }
-            return
+        case .faq, .unknown:
+            if canUseAI {
+                _Concurrency.Task { await respondWithGemini(to: text, context: nil) }
+                return
+            }
         }
 
         let reply = ChatIntentHandler.respond(

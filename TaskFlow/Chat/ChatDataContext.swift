@@ -1,60 +1,69 @@
 import Foundation
 
-/// Builds compact, plain-text summaries of the user's real local data to
-/// send alongside a chat question when it's routed to the networked AI —
-/// so answers about spending/tasks are grounded in actual numbers instead
-/// of generic advice. Never sent unless the user explicitly enabled AI and
-/// the request was already going to be networked.
+/// Builds compact, ALREADY-COMPUTED summaries of the user's local data for
+/// the `.advice` intent — the only place the networked AI is given any data
+/// at all. This is deliberate: per the app's AI architecture, Swift is the
+/// only thing allowed to do arithmetic over the user's records (accurate,
+/// deterministic, free, works offline); AI never receives raw transaction
+/// or task lists and is never asked to sum/count anything itself — only to
+/// explain or advise on numbers Swift already computed.
+@MainActor
 enum ChatDataContext {
-    /// Caps how many raw transactions/tasks are listed, to keep the request
-    /// payload small — recent items matter most for "this week/month"
-    /// questions, so we take the most recent ones.
-    private static let maxItems = 120
+    static func spendingSummary(spendingViewModel: SpendingViewModel) -> String {
+        let cal = Calendar.current
+        let now = Date()
 
-    static func spendingContext(spendingViewModel: SpendingViewModel) -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "dd/MM/yyyy"
-
-        let recent = spendingViewModel.transactions
-            .filter { $0.isExpense }
-            .sorted { $0.date > $1.date }
-            .prefix(maxItems)
-
-        guard !recent.isEmpty else {
-            return "Người dùng chưa có giao dịch chi tiêu nào được ghi nhận."
+        let expensesThisMonth = spendingViewModel.transactions.filter {
+            let c = cal.dateComponents([.year, .month], from: $0.date)
+            let nowC = cal.dateComponents([.year, .month], from: now)
+            return c.year == nowC.year && c.month == nowC.month && $0.isExpense
         }
 
-        let lines = recent.map { tx in
-            "\(formatter.string(from: tx.date)) | \(tx.category.rawValue) | \(Int(abs(tx.amount)))đ"
-        }.joined(separator: "\n")
+        let totalThisWeek = spendingViewModel.totalThisWeek
+        let totalThisMonth = spendingViewModel.totalThisMonth
 
-        return """
-        Danh sách chi tiêu gần đây của người dùng (ngày | danh mục | số tiền), mới nhất trước:
-        \(lines)
-        """
+        let byCategory = Dictionary(grouping: expensesThisMonth, by: { $0.category.rawValue })
+            .mapValues { $0.reduce(0) { $0 + abs($1.amount) } }
+        let topCategory = byCategory.max { $0.value < $1.value }
+
+        let dayOfMonth = max(cal.component(.day, from: now), 1)
+        let avgPerDay = totalThisMonth / Double(dayOfMonth)
+
+        var lines = [
+            "Tổng chi tiêu tuần này: \(Int(totalThisWeek))đ",
+            "Tổng chi tiêu tháng này: \(Int(totalThisMonth))đ",
+            "Trung bình mỗi ngày trong tháng: \(Int(avgPerDay))đ",
+        ]
+        if let topCategory {
+            lines.append("Danh mục chi nhiều nhất tháng này: \(topCategory.key) (\(Int(topCategory.value))đ)")
+        }
+        if expensesThisMonth.isEmpty {
+            lines.append("Chưa có giao dịch chi tiêu nào trong tháng này.")
+        }
+        return lines.joined(separator: "\n")
     }
 
-    static func tasksContext(taskViewModel: TaskViewModel) -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "dd/MM/yyyy"
+    static func tasksSummary(taskViewModel: TaskViewModel) -> String {
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: Date())
 
-        let recent = taskViewModel.allTasks
-            .sorted { $0.dueDate > $1.dueDate }
-            .prefix(maxItems)
+        let all = taskViewModel.allTasks
+        let completed = all.filter(\.isCompleted).count
+        let pending = all.count - completed
+        let overdue = all.filter { !$0.isCompleted && cal.startOfDay(for: $0.dueDate) < today }.count
 
-        guard !recent.isEmpty else {
-            return "Người dùng chưa có công việc nào được tạo."
+        let byCategory = Dictionary(grouping: all, by: { $0.category }).mapValues(\.count)
+        let topCategory = byCategory.max { $0.value < $1.value }
+
+        var lines = [
+            "Tổng số công việc: \(all.count)",
+            "Đã hoàn thành: \(completed)",
+            "Chưa hoàn thành: \(pending)",
+            "Quá hạn: \(overdue)",
+        ]
+        if let topCategory {
+            lines.append("Danh mục có nhiều việc nhất: \(topCategory.key) (\(topCategory.value) việc)")
         }
-
-        let lines = recent.map { task in
-            let status = task.isCompleted ? "Đã xong" : "Chưa xong"
-            let time = task.timeStr.isEmpty ? "" : " \(task.timeStr)"
-            return "\(formatter.string(from: task.dueDate))\(time) | \(task.title) | \(task.category) | \(status)"
-        }.joined(separator: "\n")
-
-        return """
-        Danh sách công việc của người dùng (ngày giờ | tên việc | danh mục | trạng thái):
-        \(lines)
-        """
+        return lines.joined(separator: "\n")
     }
 }

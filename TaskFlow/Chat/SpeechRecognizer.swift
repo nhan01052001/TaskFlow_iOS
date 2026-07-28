@@ -68,8 +68,18 @@ final class SpeechRecognizer: ObservableObject {
         let inputNode = audioEngine.inputNode
         let recordingFormat = inputNode.outputFormat(forBus: 0)
         inputNode.removeTap(onBus: 0)
-        inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { [weak self] buffer, _ in
-            self?.request?.append(buffer)
+        // This block runs on AVAudioEngine's real-time render thread, not
+        // the main thread. `self?.request` reads a @MainActor-isolated
+        // property from that thread with no synchronization at all —
+        // racing against the main thread reassigning `request` in
+        // startRecording()/handleRecognition() (torn/garbage pointer read).
+        // That's an unsynchronized data race, which explains why every
+        // crash so far has had a different internal assertion — undefined
+        // behavior surfaces differently run to run. Capturing `newRequest`
+        // directly closes over a stable object reference instead, so the
+        // real-time thread never touches `self`/the actor at all.
+        inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { buffer, _ in
+            newRequest.append(buffer)
         }
 
         audioEngine.prepare()

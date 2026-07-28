@@ -22,8 +22,15 @@ enum ChatIntentRules {
     static let orderedRules: [IntentRule] = [
         IntentRule(
             kind: .queryTasksToday,
-            vi: ["có việc gì", "làm gì hôm nay", "việc hôm nay"],
-            en: ["what's on today", "tasks today", "today's tasks", "what do i have today"]
+            vi: [
+                "có việc gì", "làm gì hôm nay", "việc hôm nay",
+                "kiểm tra công việc", "xem công việc", "danh sách công việc",
+                "công việc chưa hoàn thành", "việc chưa hoàn thành", "chưa hoàn thành",
+            ],
+            en: [
+                "what's on today", "tasks today", "today's tasks", "what do i have today",
+                "check tasks", "check my tasks", "pending tasks", "unfinished tasks", "incomplete tasks",
+            ]
         ),
         IntentRule(
             kind: .querySpending,

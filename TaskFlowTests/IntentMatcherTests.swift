@@ -38,6 +38,14 @@ final class IntentMatcherTests: XCTestCase {
         XCTAssertEqual(IntentMatcher.match("Kiểm tra chi tiêu trong tháng").kind, .querySpending)
     }
 
+    func testQueryTasksTodayCheckUnfinishedTasksDoesNotFalsePositiveAsCreateSpending() {
+        XCTAssertEqual(IntentMatcher.match("Kiểm tra công việc chưa hoàn thành hôm nay").kind, .queryTasksToday)
+    }
+
+    func testCreateSpendingTraKeywordStillWorksOutsideKiemTraContext() {
+        XCTAssertEqual(IntentMatcher.match("tôi vừa trả 50k tiền điện").kind, .createSpending)
+    }
+
     func testFAQMatch() {
         let result = IntentMatcher.match("làm sao để đổi ngôn ngữ")
         XCTAssertEqual(result.kind, .faq)
